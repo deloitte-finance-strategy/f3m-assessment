@@ -30,7 +30,7 @@ import {
   titulosDeCasos,
   ubicacionDeFuente,
   urlDeDocumento,
-} from "../core/biblioteca.js?v=38";
+} from "../core/biblioteca.js?v=39";
 
 
 function dossier(extra = {}) {

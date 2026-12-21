@@ -33,11 +33,11 @@ navegador. Cualquier servidor estático equivalente sirve.
 
 | Archivo | Rol | Líneas |
 |---|---|---|
-| `index.html` | Maquetación, `<template>` de la tarjeta de assessment, modales | 1.568 |
+| `index.html` | Maquetación, `<template>` de la tarjeta de assessment, modales | 1.722 |
 | `tema.js` | Resuelve tema y densidad **antes del primer pintado**. Síncrono en `<head>` | 59 |
 | `arranque.js` | Pide ya los tres JSON del arranque y **dice en pantalla si la aplicación no llega a arrancar**. Síncrono en `<head>` | 111 |
 | `sw.js` | **El service worker**: guarda la herramienta en el navegador para abrirla sin red | 172 |
-| `app.js` | Raíz de composición: `init()`, el cableado y el escenario | 2.230 |
+| `app.js` | Raíz de composición: `init()`, el cableado y el escenario | 2.262 |
 | `app/estado.js` | El estado compartido y las constantes que lo describen | 249 |
 | `app/avisos.js` | El banner de avisos y el diálogo de confirmación | 552 |
 | `app/almacenamiento.js` | `localStorage`, que puede fallar y no es motivo para caerse | 111 |
@@ -52,7 +52,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `app/identidad.js` | La sesión anónima y el nombre de quien edita | 249 |
 | `app/copias.js` | **Si el trabajo local tiene copia.** Cuándo fue la última y el punto del aviso | 143 |
 | `app/indicador.js` | **El chip de guardado.** La única señal de si el trabajo está a salvo | 158 |
-| `app/persistencia.js` | **Guardar y recibir.** Escrituras granulares y suscripción remota | 991 |
+| `app/persistencia.js` | **Guardar y recibir.** Escrituras granulares y suscripción remota | 1.024 |
 | `app/repintado.js` | El cortacircuitos, para no cerrar un ciclo con el orquestador | 40 |
 | `app/sin-conexion.js` | Registra `sw.js` y avisa cuando se va la red, diciendo qué sigue funcionando | 89 |
 | `app/movimiento.js` | **El movimiento**: cifras que cuentan, barras que se deslizan, paneles que se despliegan | 380 |
@@ -62,7 +62,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `app/dominios-del-cliente.js` | **Los dominios del cliente**: elegir cuáles de los nueve aplican y decirlo en pantalla | 233 |
 | `app/celdas.js` | Los fragmentos de HTML que comparten varias vistas, fichas de IA incluidas | 454 |
 | `app/modales.js` | Los criterios F3M y la ficha de caso de IA, con su foco | 250 |
-| `app/informe.js` | Lo que la aplicación le pasa al informe, al resumen, a la preparación y al acta | 1.013 |
+| `app/informe.js` | Lo que la aplicación le pasa al informe, al resumen, a la preparación y al acta | 1.026 |
 | `app/buscador.js` | El buscador de Ctrl+K: un `<dialog>` que lleva a cualquier subcapacidad | 197 |
 | `app/exportar.js` | **«Exportar Excel»**: el Excel y el CSV del dominio o de todo el proyecto, y su menú | 293 |
 | `app/taller.js` | **El modo taller**: una subcapacidad a pantalla completa, para proyectar | 1.304 |
@@ -71,13 +71,15 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `app/proximos-pasos.js` | **Los próximos pasos acordados**: la pantalla que sigue al cierre, y su guardado | 285 |
 | `app/cierre.js` | **El cierre del taller**: la última pantalla del modo taller, con las cifras del acta | 224 |
 | `app/biblioteca.js` | **La biblioteca de IA**: la carga y el visor que abre «Más información» | 436 |
+| `app/coherencia.js` | **Los avisos de coherencia**: la franja de la tarjeta y la lista «Revisar antes del acta» | 257 |
+| `app/rellenar.js` | **Rellenar desde la grabación**: las instrucciones para Copilot y la revisión fila a fila | 858 |
 | `app/vistas/overview.js` | Los nueve dominios a la vez. **La vista que no aplica filtros** | 421 |
 | `app/vistas/dashboard.js` | El dominio abierto: KPIs, titulares y tabla resumen | 228 |
-| `app/vistas/assessment.js` | Puntuar, con la captura y restauración de foco | 1.447 |
+| `app/vistas/assessment.js` | Puntuar, con la captura y restauración de foco | 1.543 |
 | `app/vistas/heatmap.js` | Una fila por capacidad, desplegable a subcapacidad, que lleva a su tarjeta | 323 |
 | `app/vistas/roadmap.js` | Las iniciativas y sus campos editables, con guardado diferido | 437 |
 | `app/vistas/ia.js` | La pestaña IA: biblioteca y catálogo de casos. **Tampoco aplica filtros** | 697 |
-| `styles.css` | Estilos, tokens de color y escalas de tipografía y densidad | 8.238 |
+| `styles.css` | Estilos, tokens de color y escalas de tipografía y densidad | 9.018 |
 | `core/calculo.js` | **Motor de cálculo F3M.** Reglas de negocio puras | 540 |
 | `core/objetivos.js` | **Objetivos por capacidad y palanca.** La mitad de todo gap | 137 |
 | `core/coincidencias.js` | **Reconocer el trabajo guardado.** Si falla, se pierde en silencio | 259 |
@@ -87,6 +89,8 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `core/presentacion.js` | Escapado, formato de números y fechas, y colores de marca | 295 |
 | `core/busqueda.js` | Qué subcapacidades casan con lo que se escribe, y qué resaltar | 152 |
 | `core/biblioteca.js` | **Dónde está cada caso.** Referencias comprobadas, etiquetas y filtros | 510 |
+| `core/coherencia.js` | **Las reglas de coherencia** de una subcapacidad y sus umbrales | 220 |
+| `core/propuesta.js` | **Leer lo que contesta Copilot**: el bloque `f3m-propuesta-1`, compararlo y la nota | 595 |
 | `informe/pdf.js` | **El informe.** Orquestador: qué diapositivas y en qué orden | 504 |
 | `informe/secciones.js` | Una función por diapositiva | 1.472 |
 | `informe/graficos.js` | Primitivas SVG puras: bullet, anillo, escala de madurez | 316 |
@@ -95,6 +99,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `informe/preparacion.js` | **La preparación del taller**: el documento que el cliente recibe antes | 664 |
 | `informe/acta.js` | **El acta del taller**: lo que el cliente recibe después, con lo puntuado y las notas | 798 |
 | `informe/resumen.js` | **El resumen de una página**: la función financiera en una diapositiva, para el comité | 573 |
+| `informe/instrucciones.js` | **Las instrucciones para Copilot** de un dominio, en Markdown | 210 |
 | `tests/` | Pruebas de `core/`, de `informe/` y del espejo con las reglas | — |
 | `.github/workflows/` | CI: las pruebas y `check_domains_sync.py` en cada PR | — |
 | `data/domains.json` | **Fuente única de la lista de dominios** | — |
@@ -160,7 +165,7 @@ filtros, subcapacidad, escenario, Firebase, identidad, indicador, copias, persis
 repintado y edición—, las
 vistas en `app/vistas/`, `app/celdas.js` con lo que comparten, `app/modales.js`, `app/informe.js`,
 `app/biblioteca.js`, `app/buscador.js`, `app/exportar.js`, `app/logo.js`, `app/dominios-del-cliente.js`, `app/sin-conexion.js`, `app/movimiento.js`, `app/impresion.js`, `app/taller.js`,
-`app/apertura.js`, `app/guia.js`, `app/cierre.js` y `app/proximos-pasos.js`. Lo nuevo nace ya en `app/`, no en
+`app/apertura.js`, `app/guia.js`, `app/cierre.js`, `app/proximos-pasos.js`, `app/coherencia.js` y `app/rellenar.js`. Lo nuevo nace ya en `app/`, no en
 `app.js`. Mover código entre módulos se verifica igual que un refactor: consola en silencio, las pruebas, el informe y el A/B contra
 `main` sobre los nueve dominios.
 
@@ -822,6 +827,63 @@ Un SVG con `viewBox` y `height: auto` mide lo que diga su proporción **por anch
 ocupa 4mm en una celda de tabla y 20mm en una tarjeta. Cada uso fija su altura en `estilos.js`; si
 se añade un gráfico nuevo, hay que fijársela también.
 
+### Rellenar desde la grabación, con Copilot
+
+La idea de los socios: grabar la sesión en Teams y que, con la transcripción y el acta del
+facilitador, la herramienta se rellene sola. **Sin servidor y sin claves**: la IA es Copilot, con la
+cuenta de Deloitte, y la herramienta solo le prepara el encargo y lee lo que contesta. La
+transcripción **nunca pasa por la herramienta**: es del cliente y va solo a Copilot. Está en
+**Sesión → Rellenar desde la grabación** (`app/rellenar.js`), en dos pasos:
+
+- **Preparar.** «Descargar las instrucciones» baja `F3M-instrucciones-<dominio>.md`
+  (`instruccionesParaCopilot()` de `informe/instrucciones.js`): las subcapacidades del dominio
+  abierto con sus niveles, preguntas y documentación, la escala de `RUBRICA_GENERAL`, lo ya
+  puntuado con sus notas y el formato de la respuesta. **Va como archivo y no para pegar**: el chat
+  de Copilot corta lo largo, y FP&A son unos 31 KB. Se adjunta a Copilot con la transcripción en
+  Word (Copilot no lee `.vtt`) y el acta, y se le escribe la frase que da la pantalla.
+- **Revisar.** Se pega la respuesta entera —pegar ya la lee— y `leerPropuesta()` de
+  `core/propuesta.js` busca el bloque JSON `f3m-propuesta-1`. Es tolerante a lo que hace un chat
+  (texto alrededor, comillas tipográficas, comas de más, el bloque partido en dos) y estricto con
+  lo que entra: un score que no es un entero del 1 al 5 o una subcapacidad de otro dominio se
+  dejan fuera **y se dice** en una línea encima de la tabla. Una respuesta de otro dominio ofrece
+  abrirlo. La tabla enseña, por subcapacidad, cada palanca de antes a después, la confianza, la
+  primera cita con quién y en qué minuto, la nota propuesta y los avisos: en ámbar los de Copilot y
+  en azul los de las reglas de coherencia, calculados sobre **cómo quedaría** si se acepta.
+
+**Nada se guarda sin aceptarlo**, fila a fila, y **Deshacer** lo devuelve mientras nadie lo haya
+vuelto a cambiar. La nota de Copilot **se añade** a las notas del taller en un párrafo aparte,
+nunca las sustituye, y si no cabe en el límite del campo no se toca nada (`notaCombinada()`).
+«Aceptar las de confianza alta» solo coge las filas que se pueden aceptar sin mirarlas
+(`seAceptaDeGolpe()`): confianza alta, con algo que cambiar, **sin pisar una palanca ya
+puntuada** y sin ningún aviso, ni de Copilot ni de las reglas. Lo demás, una a una. Lo aceptado
+pasa por `aplicarCambiosDeSubcapacidades()` de `app/vistas/assessment.js`, que apunta cada
+palanca para Ctrl+Z y respeta la retención del filtro de prioridad, como puntuar a mano.
+
+**La propuesta vive solo en memoria**, por dominio, mientras la pestaña esté abierta: ni en
+`localStorage` ni en Firebase. Cerrar el diálogo y volver a abrirlo la conserva; recargar la
+pierde, y basta con volver a pegar.
+
+### Los avisos de coherencia
+
+Reglas fijas, sin IA, en `core/coherencia.js`: palancas a 3 niveles o más de distancia, Tecnología
+2 o más por encima de Procesos («automatizar un proceso que aún no está definido»), una
+subcapacidad a 2 o más del resto de su capacidad (con al menos dos hermanas puntuadas), un 4 o un
+5 sin notas del taller y una subcapacidad a medias. Los umbrales están en
+`UMBRALES_DE_COHERENCIA` y **son una propuesta pendiente de confirmar con los socios**.
+
+Salen en dos sitios y **nunca en lo que se proyecta**:
+
+- **En la tarjeta del Assessment**, una franja «A revisar antes del acta» debajo de los scores, con
+  todas menos «a medias»: puntuando palanca a palanca, saldría y se iría a cada clic. Lee las notas
+  del campo mientras se escriben. No sale con la letra grande —es la densidad de proyectar—, ni en
+  el modo taller, ni al imprimir.
+- **En «Exportar PDF → Para el equipo → Revisar antes del acta · N»**, la lista entera del ámbito,
+  agrupada por capacidad, cada una con un botón a su tarjeta. El aviso que sale al exportar el acta
+  dice cuántas hay y lleva a esa lista.
+
+Son avisos, no errores: la combinación puede ser la realidad del cliente, y entonces basta con que
+la nota del taller lo explique. No bloquean nada.
+
 ## Reglas de negocio F3M
 
 La fuente de verdad es `core/calculo.js`, y está cubierta por las pruebas. El README coincide.
@@ -926,6 +988,9 @@ Al tocar el flujo de guardado, tener en cuenta:
   aplicarlo después en vez de descartarlo.
 - Las escrituras normales son **granulares por ruta** (`persistGranularChange()`), no del payload
   completo. Las únicas escrituras completas son crear escenario, importar y restaurar.
+  Lo aceptado en «Rellenar desde la grabación» va por `persistCambiosDeSubcapacidades()`: las
+  mismas rutas que puntuar a mano (`scores/<palanca>`, `comentario` y `lastEditedBy`), pero todas
+  en **una sola escritura**, para que «Aceptar las de confianza alta» no deje la mitad guardada.
 - El **nombre del cliente** (`cliente`, en la raíz del escenario) viaja siempre en su propia
   escritura, `persistCliente()`, y nunca dentro de una completa. Es el campo más nuevo de las
   reglas: si las publicadas en la consola aún no lo conocen, una escritura completa que lo llevara
@@ -1124,8 +1189,10 @@ de negocio, los objetivos, la coincidencia de subcapacidades, el contrato de esc
 con `database.rules.json`, el formato de presentación, la exportación a CSV y a Excel —el .xlsx leído de vuelta—, la biblioteca de IA
 —que una fuente rota no llegue a la pantalla—, el buscador, el informe —el deck que arma `informe/pdf.js`, las
 primitivas SVG y la lectura de las medidas de desborde—, la preparación del taller, con su rúbrica
-comparada con la de `index.html`, el acta, con sus cifras comparadas con las del Dashboard, y el
-resumen de una página, con las suyas comparadas con las del panorama del informe.
+comparada con la de `index.html`, el acta, con sus cifras comparadas con las del Dashboard, el
+resumen de una página, con las suyas comparadas con las del panorama del informe, las reglas de
+coherencia a un lado y otro de cada umbral, y la lectura de la respuesta de Copilot —lo que se
+tolera, lo que se rechaza y que el ejemplo de las propias instrucciones se lee sin un problema—.
 
 - **En el navegador**: con el servidor en marcha, abrir `http://localhost:8000/tests/`. Es la forma
   que funciona en cualquier equipo, sin instalar nada.
@@ -1317,6 +1384,17 @@ pruebas no ven porque no cargan el navegador. No hay linter, y el resto se compr
    puntuado, cambia de dominio y «Más información» abre su documento. Al volver la red, el aviso se
    va. Con `?scenario=` y sin red, el chip se pone rojo y el aviso dice que el equipo no ve los
    cambios.
+18. **Rellenar desde la grabación y los avisos de coherencia.** Puntuar Procesos 1 y Tecnología 4
+   en una subcapacidad: su tarjeta enseña «A revisar antes del acta»; con la letra grande y en el
+   modo taller, no. «Exportar PDF → Para el equipo → Revisar antes del acta · N» lista las mismas y
+   cada botón lleva a su tarjeta. «Sesión → Rellenar desde la grabación»: la descarga es el `.md`
+   del dominio abierto; pegar un texto sin bloque dice por qué no se lee, y una respuesta de otro
+   dominio ofrece abrirlo. Con una respuesta buena (se puede escribir a mano siguiendo el ejemplo
+   del final de las instrucciones): aceptar una fila guarda sus scores y **añade** la nota a las
+   que había; Deshacer la devuelve; «Aceptar las de confianza alta» no toca ninguna fila que pise
+   lo puntuado o tenga avisos. Escape cierra y deja el foco en «Sesión», y volver a abrir enseña
+   la misma propuesta. En un escenario compartido, cada aceptación es **una** escritura y el chip
+   se queda en verde. A 1366×768 con letra grande la tabla deja ver más de una fila.
 
 ### Comparación A/B, para refactorizaciones
 

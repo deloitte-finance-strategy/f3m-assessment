@@ -1,0 +1,326 @@
+/**
+ * Pruebas de core/propuesta.js y de informe/instrucciones.js: lo que se le
+ * pide a Copilot y como se lee lo que contesta.
+ *
+ * Lo que se pega viene de un chat, y llega como llega: con texto delante, sin
+ * las comillas del bloque, partido en dos, con comillas tipograficas. Cada una
+ * de esas formas esta aqui porque es como lo va a pegar alguien en un taller.
+ */
+
+import {
+  FORMATO_DE_PROPUESTA,
+  bloquesDePropuesta,
+  codigoDe,
+  compararFila,
+  leerPropuesta,
+  notaCombinada,
+  seAceptaDeGolpe,
+} from "../core/propuesta.js?v=39";
+import {
+  ejemploDeRespuesta,
+  instruccionesParaCopilot,
+  mensajeParaCopilot,
+  nombreDeLasInstrucciones,
+} from "../informe/instrucciones.js?v=39";
+import { RUBRICA_GENERAL } from "../informe/preparacion.js?v=39";
+
+
+const DOMINIO = { id: "fpa", label: "FP&A", title: "Planificación y análisis financiero / FP&A" };
+
+const nivelesDe = (nombre) => ({
+  1: `${nombre} inicial`,
+  2: `${nombre} estructurado`,
+  3: `${nombre} estandarizado`,
+  4: `${nombre} optimizado`,
+  5: `${nombre} avanzado`,
+});
+
+const ITEMS = [
+  {
+    id: "fpa-1-1",
+    capacidad: "Presupuestos y previsiones",
+    subcapacidad: "1.1 Gobierno del presupuesto",
+    objetivo: "Que el presupuesto tenga calendario.",
+    maturity: nivelesDe("Presupuesto"),
+    preguntas: ["¿Hay calendario?", "¿Quién lo aprueba?"],
+    evidencias: "Calendario; RACI",
+    scores: { procesos: 2, tecnologia: 2, organizacion: null },
+    comentario: "Cada área entrega en su formato.\nRevisar RACI.",
+  },
+  {
+    id: "fpa-1-2",
+    capacidad: "Presupuestos y previsiones",
+    subcapacidad: "1.2 Forecast",
+    objetivo: "Forecast recurrente.",
+    maturity: nivelesDe("Forecast"),
+    preguntas: [],
+    evidencias: "",
+    scores: { procesos: null, tecnologia: null, organizacion: null },
+    comentario: "",
+  },
+  {
+    id: "fpa-2-1",
+    capacidad: "Reporting",
+    subcapacidad: "2.1 Cuadros de mando",
+    objetivo: "Cuadros de mando para dirección.",
+    maturity: nivelesDe("Reporting"),
+    preguntas: ["¿Qué ve el comité?"],
+    evidencias: "Cuadro de mando",
+    scores: { procesos: 3, tecnologia: 3, organizacion: 3 },
+    comentario: "",
+  },
+];
+
+
+const fila = (id, scores, extra = {}) => ({
+  id,
+  scores: { procesos: null, tecnologia: null, organizacion: null, ...scores },
+  confianza: "alta",
+  evidencias: [{ palanca: "procesos", minuto: "00:12:40", quien: "Controller", fuente: "transcripcion", cita: "Lo mandamos por correo." }],
+  nota: "",
+  incoherencias: [],
+  ...extra,
+});
+
+const bloque = (subcapacidades, extra = {}) =>
+  JSON.stringify({ formato: FORMATO_DE_PROPUESTA, dominio: "fpa", subcapacidades, ...extra }, null, 2);
+
+const leer = (texto) => leerPropuesta(texto, { dominio: "fpa", items: ITEMS });
+
+
+export const casos = [
+  {
+    grupo: "Propuesta de Copilot · leerla",
+    nombre: "encuentra el bloque al final de la respuesta, con o sin las comillas del código",
+    ejecutar: (t) => {
+      const json = bloque([fila("fpa-1-2", { procesos: 3 })]);
+      const respuesta = `**Resumen**\nSe habló del forecast {sic}.\n\n\`\`\`json\n${json}\n\`\`\`\n`;
+
+      t.igual(leer(respuesta).ok, true, "con el bloque de código");
+      t.igual(leer(`Aquí va: ${json} y eso es todo`).ok, true, "sin las comillas, copiado del chat");
+      t.igual(leer(respuesta).filas[0].scores.procesos, 3, "lee el score");
+      t.igual(leer(respuesta).problemas.length, 0, "sin problemas");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · leerla",
+    nombre: "dice por qué no se puede leer, sin confundir los casos",
+    ejecutar: (t) => {
+      t.igual(leer("").motivo, "vacio", "nada pegado");
+      t.igual(leer("La sesión fue bien, gracias.").motivo, "sin-bloque", "solo texto");
+      t.igual(leer(bloque([fila("fpa-1-2", { procesos: 3 })]).slice(0, 200)).motivo, "roto", "cortado a la mitad");
+      t.igual(leer(bloque([], { formato: "f3m-propuesta-9" })).motivo, "otro-formato", "otra versión");
+
+      const otro = leer(bloque([fila("tes-1-1", { procesos: 3 })], { dominio: "tesoreria" }));
+
+      t.igual(otro.motivo, "otro-dominio", "de otro dominio");
+      t.igual(otro.dominio, "tesoreria", "y dice de cuál");
+      t.igual(leer(bloque([fila("fpa-9-9", { procesos: 3 })])).motivo, "sin-subcapacidades", "ids que no existen");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · leerla",
+    nombre: "admite lo que mete un chat o un Word al copiar",
+    ejecutar: (t) => {
+      const json = bloque([fila("fpa-1-2", { procesos: 3 })]);
+      const tipografico = json.replace(/"/g, (_, i) => (i % 2 ? "\u201C" : "\u201D"));
+      const conComaDeMas = json.replace(/"incoherencias": \[\]/, "\"incoherencias\": [],");
+      const conEspaciosRaros = json.replace(/ {2}/g, "\u00A0\u00A0");
+
+      t.igual(leer(tipografico).ok, true, "comillas tipográficas");
+      t.igual(leer(conComaDeMas).ok, true, "una coma de más");
+      t.igual(leer(conEspaciosRaros).ok, true, "espacios de no separación");
+      t.igual(leer(`\uFEFF${json}`).ok, true, "una marca de orden de bytes delante");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · leerla",
+    nombre: "junta dos bloques si Copilot lo partió, y una llave en una cita no lo confunde",
+    ejecutar: (t) => {
+      const primero = bloque([fila("fpa-1-1", { procesos: 2 })]);
+      const segundo = bloque([fila("fpa-2-1", { tecnologia: 4 }, { nota: "Usan {Power BI} y un PDF." })]);
+      const leido = leer(`Primera parte:\n${primero}\n\nSigue:\n${segundo}`);
+
+      t.igual(leido.filas.map((f) => f.id).join(), "fpa-1-1,fpa-2-1", "las dos, en el orden del dominio");
+      t.igual(leido.filas[1].nota, "Usan {Power BI} y un PDF.", "la llave de la nota no corta el bloque");
+      t.igual(leido.ausentes.join(), "fpa-1-2", "la que no viene");
+      t.igual(bloquesDePropuesta(`${primero}${segundo}`).length, 2, "pegados sin nada entre medias");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · leerla",
+    nombre: "lo que no vale se deja fuera y se dice, sin corregirlo en silencio",
+    ejecutar: (t) => {
+      const leido = leer(bloque([
+        fila("fpa-1-1", { procesos: 6, tecnologia: "3", organizacion: true }),
+        fila("fpa-1-1", { procesos: 1 }),
+        fila("fpa-9-1", { procesos: 2 }),
+        { ...fila("FPA-1.2", { procesos: 2.5, tecnologia: "sin información" }), confianza: "altísima" },
+      ]));
+
+      t.igual(leido.ok, true, "se lee lo que se puede");
+      t.igual(leido.filas[0].scores.procesos, null, "un 6 no es un score");
+      t.igual(leido.filas[0].scores.tecnologia, 3, "un \"3\" escrito como texto sí");
+      t.igual(leido.filas[0].scores.organizacion, null, "true no es un 1");
+      t.igual(leido.filas[1].id, "fpa-1-2", "el id escrito de otra forma se reconoce");
+      t.igual(leido.filas[1].scores.procesos, null, "2,5 no es un score");
+      t.igual(leido.filas[1].scores.tecnologia, null, "«sin información» es null, sin queja");
+      t.igual(leido.filas[1].confianza, null, "una confianza que no existe");
+      t.igual(leido.problemas.length, 3, "la ajena, la repetida y los scores raros");
+      t.igual(leido.problemas[0], "Una subcapacidad que no es de este dominio se ha dejado fuera (fpa-9-1).", "la ajena");
+      t.igual(leido.problemas[1], "Venían repetidas y se ha leído solo la primera vez: 1.1.", "la repetida");
+      t.igual(
+        leido.problemas[2],
+        "No son un score del 1 al 5 y esa palanca queda sin propuesta: Procesos de 1.1 («6»), Organización de 1.1 («true»), Procesos de 1.2 («2.5»).",
+        "los scores raros, con su valor",
+      );
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · leerla",
+    nombre: "reconoce la subcapacidad por el prefijo de su nombre si falta el id",
+    ejecutar: (t) => {
+      const leido = leer(bloque([{ subcapacidad: "2.1 Cuadros de mando", scores: { procesos: 2 } }]));
+
+      t.igual(leido.filas[0].id, "fpa-2-1", "por «2.1»");
+      t.igual(leido.filas[0].confianza, null, "sin confianza");
+      t.igual(leido.filas[0].evidencias.length, 0, "sin evidencias");
+      t.igual(codigoDe(ITEMS[2]), "2.1", "el código");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · leerla",
+    nombre: "recorta los textos larguísimos y quita lo que no se ve",
+    ejecutar: (t) => {
+      const leido = leer(bloque([fila("fpa-1-2", { procesos: 3 }, {
+        nota: `Uno\u0007 dos ${"x".repeat(3000)}`,
+        evidencias: [
+          { palanca: "Tecnología", minuto: "01:02:03", quien: "CFO", fuente: "ACTA", cita: "y".repeat(900) },
+          { palanca: "procesos", cita: "" },
+        ],
+        incoherencias: [{ tipo: "inventada", detalle: "Algo raro." }, { tipo: "otra" }],
+      })]));
+      const [filaLeida] = leido.filas;
+
+      t.igual(filaLeida.nota.length, 2000, "la nota, al límite de las reglas");
+      t.igual(filaLeida.nota.startsWith("Uno dos"), true, "sin el carácter de control");
+      t.igual(filaLeida.nota.endsWith("…"), true, "y dice que se ha recortado");
+      t.igual(filaLeida.evidencias.length, 1, "una cita vacía no es evidencia");
+      t.igual(filaLeida.evidencias[0].palanca, "tecnologia", "la palanca con tilde y mayúscula");
+      t.igual(filaLeida.evidencias[0].fuente, "acta", "la fuente en mayúsculas");
+      t.igual(filaLeida.evidencias[0].cita.length, 600, "la cita, recortada");
+      t.igual(filaLeida.incoherencias.length, 1, "una incoherencia sin tipo ni detalle no dice nada");
+      t.igual(filaLeida.incoherencias[0].tipo, "otra", "un tipo inventado queda como «otra»");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · compararla",
+    nombre: "cada palanca: nueva, cambia, coincide o sin propuesta",
+    ejecutar: (t) => {
+      const comparacion = compararFila(fila("fpa-1-1", { procesos: 2, tecnologia: 1, organizacion: 3 }), ITEMS[0]);
+
+      t.igual(comparacion.palancas.procesos.estado, "coincide", "2 y 2");
+      t.igual(comparacion.palancas.tecnologia.estado, "cambia", "2 a 1");
+      t.igual(comparacion.palancas.organizacion.estado, "nueva", "sin puntuar a 3");
+      t.igual(comparacion.clase, "cambia", "la fila, como la peor");
+      t.igual(comparacion.pisaLoPuntuado, true, "pisa lo puntuado");
+      t.igual(JSON.stringify(comparacion.cambios.scores), "{\"tecnologia\":1,\"organizacion\":3}", "solo lo que cambia");
+      t.igual(comparacion.resultado.scores.tecnologia, 1, "el resultado");
+      t.igual(ITEMS[0].scores.tecnologia, 2, "sin tocar la subcapacidad");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · compararla",
+    nombre: "la fila entera: nueva, completa, coincide o sin información",
+    ejecutar: (t) => {
+      t.igual(compararFila(fila("fpa-1-2", { procesos: 3 }), ITEMS[1]).clase, "nueva", "estaba entera sin puntuar");
+      t.igual(compararFila(fila("fpa-1-1", { organizacion: 3 }), ITEMS[0]).clase, "completa", "rellena lo que faltaba");
+      t.igual(compararFila(fila("fpa-2-1", { procesos: 3 }), ITEMS[2]).clase, "coincide", "lo mismo que había");
+      t.igual(compararFila(fila("fpa-2-1", {}), ITEMS[2]).clase, "sin-informacion", "sin scores ni nota");
+      t.igual(compararFila(fila("fpa-2-1", {}), ITEMS[2]).hayCambios, false, "nada que aceptar");
+
+      const soloNota = compararFila(fila("fpa-2-1", {}, { nota: "Usan Power BI." }), ITEMS[2]);
+
+      t.igual(soloNota.clase, "coincide", "una nota sin scores no es «sin información»");
+      t.igual(soloNota.hayCambios, true, "y se puede aceptar");
+      t.igual(soloNota.cambios.comentario, "Usan Power BI.", "con la nota");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · compararla",
+    nombre: "la nota se añade a la que hay, nunca la sustituye",
+    ejecutar: (t) => {
+      t.igual(notaCombinada("", "Nueva.").texto, "Nueva.", "sin nota previa");
+      t.igual(notaCombinada("Previa.", "Nueva.").texto, "Previa.\n\nNueva.", "en un párrafo aparte");
+      t.igual(notaCombinada("Previa.", "Nueva.").anadida, true, "y lo dice");
+      t.igual(notaCombinada("Previa. Nueva.", "nueva.").cambia, false, "si ya está, no se repite");
+      t.igual(notaCombinada("Previa.", "").cambia, false, "sin nota propuesta, nada");
+
+      const larga = notaCombinada("a".repeat(1900), "b".repeat(300));
+
+      t.igual(larga.texto.length, 2000, "al límite");
+      t.igual(larga.recortada, true, "recortada, y lo dice");
+      t.igual(larga.texto.startsWith("a".repeat(1900)), true, "sin tocar la previa");
+      t.igual(notaCombinada("a".repeat(1990), "b".repeat(300)).sinSitio, true, "sin sitio no se toca nada");
+      t.igual(notaCombinada("a".repeat(1990), "b".repeat(300)).texto, "a".repeat(1990), "ni se recorta la previa");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · compararla",
+    nombre: "de golpe solo se acepta lo de confianza alta que no pisa nada ni tiene avisos",
+    ejecutar: (t) => {
+      const nueva = fila("fpa-1-2", { procesos: 3 });
+
+      t.igual(seAceptaDeGolpe(nueva, compararFila(nueva, ITEMS[1])), true, "alta, nueva y limpia");
+      t.igual(seAceptaDeGolpe({ ...nueva, confianza: "media" }, compararFila(nueva, ITEMS[1])), false, "media");
+      t.igual(seAceptaDeGolpe(nueva, compararFila(nueva, ITEMS[1]), [{ tipo: "alto-sin-nota" }]), false, "con un aviso de las reglas");
+
+      const conAviso = { ...nueva, incoherencias: [{ tipo: "contradiccion-entre-personas" }] };
+
+      t.igual(seAceptaDeGolpe(conAviso, compararFila(conAviso, ITEMS[1])), false, "con un aviso de Copilot");
+
+      const pisa = fila("fpa-1-1", { tecnologia: 1 });
+
+      t.igual(seAceptaDeGolpe(pisa, compararFila(pisa, ITEMS[0])), false, "cambia algo puntuado en la sala");
+
+      const igual = fila("fpa-2-1", { procesos: 3 });
+
+      t.igual(seAceptaDeGolpe(igual, compararFila(igual, ITEMS[2])), false, "no cambia nada");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · las instrucciones",
+    nombre: "llevan cada subcapacidad con lo puntuado y las notas, y la escala de la rúbrica",
+    ejecutar: (t) => {
+      const texto = instruccionesParaCopilot({ dominio: DOMINIO, items: ITEMS });
+
+      t.igual(texto.startsWith("# F3M · Instrucciones para Copilot · FP&A"), true, "el título");
+      t.igual(texto.includes("#### `fpa-1-1` · 1.1 Gobierno del presupuesto"), true, "cada subcapacidad con su id");
+      t.igual(texto.includes("- **Puntuación actual**: Procesos 2 · Tecnología 2 · Organización sin puntuar"), true, "lo puntuado");
+      t.igual(texto.includes("- **Notas actuales del equipo**: Cada área entrega en su formato. / Revisar RACI."), true, "las notas, en una línea");
+      t.igual(texto.includes("- **Notas actuales del equipo**: ninguna"), true, "sin notas lo dice");
+      t.igual(texto.includes("  - 4: Forecast optimizado"), true, "los niveles");
+      t.igual(texto.includes(RUBRICA_GENERAL.tecnologia.map((paso, i) => `${i + 1} ${paso}`).join(" · ")), true, "la escala de la rúbrica");
+      t.igual(texto.includes("### Capacidad: Reporting"), true, "agrupadas por capacidad");
+      t.igual(texto.includes("cuenta de Deloitte (nunca con una personal)"), true, "con qué cuenta");
+      t.igual(nombreDeLasInstrucciones(DOMINIO), "F3M-instrucciones-fpa.md", "el nombre del archivo");
+      t.igual(texto.includes(mensajeParaCopilot(DOMINIO)), true, "y el mensaje que se escribe en Copilot");
+    },
+  },
+  {
+    grupo: "Propuesta de Copilot · las instrucciones",
+    nombre: "el ejemplo que llevan se lee sin un solo problema",
+    ejecutar: (t) => {
+      const texto = instruccionesParaCopilot({ dominio: DOMINIO, items: ITEMS });
+      const leido = leer(texto);
+
+      t.igual(leido.ok, true, "las instrucciones mismas se leen como propuesta");
+      t.igual(leido.problemas.length, 0, "sin problemas");
+      t.igual(leido.filas[0].id, "fpa-1-1", "con la primera subcapacidad del dominio");
+      t.igual(leido.filas[0].confianza, "alta", "la confianza");
+      t.igual(leido.filas[0].evidencias.length, 1, "la evidencia");
+      t.igual(leido.filas[0].incoherencias[0].tipo, "puntuacion-vs-sesion", "y la incoherencia");
+      t.igual(ejemploDeRespuesta(DOMINIO, ITEMS).formato, FORMATO_DE_PROPUESTA, "el formato es el que se lee");
+    },
+  },
+];

@@ -9,7 +9,7 @@
  * getDominiosDelOverview() y la consulta, y salen los resultados.
  */
 
-import { normalizarTextoDeBusqueda } from "./biblioteca.js?v=38";
+import { normalizarTextoDeBusqueda } from "./biblioteca.js?v=39";
 
 
 export const MAXIMO_DE_RESULTADOS = 8;

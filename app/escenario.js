@@ -12,7 +12,7 @@ import {
   DEFAULT_TARGET_MATURITY,
   normalizeTargetValue,
   toScore,
-} from "../core/calculo.js?v=38";
+} from "../core/calculo.js?v=39";
 
 import {
   dominiosExcluidosParaGuardar,
@@ -24,19 +24,19 @@ import {
   normalizarLogo,
   normalizarProximosPasos,
   recortarAlLimite,
-} from "../core/escenario.js?v=38";
+} from "../core/escenario.js?v=39";
 
 import {
   normalizeDomainTargets,
   serializeTargetsForFirebase,
-} from "../core/objetivos.js?v=38";
+} from "../core/objetivos.js?v=39";
 
 import {
   findMatchingScenarioItem,
   getSavedField,
   getSavedScore,
   getScenarioItemsFromPayload,
-} from "../core/coincidencias.js?v=38";
+} from "../core/coincidencias.js?v=39";
 
 import {
   LEVERS,
@@ -45,9 +45,9 @@ import {
   primerDominioQueAplica,
   state,
   syncActiveDomainState,
-} from "./estado.js?v=38";
-import { leerAlmacenamiento } from "./almacenamiento.js?v=38";
-import { setActiveDomain } from "./dominios.js?v=38";
+} from "./estado.js?v=39";
+import { leerAlmacenamiento } from "./almacenamiento.js?v=39";
+import { setActiveDomain } from "./dominios.js?v=39";
 
 
 

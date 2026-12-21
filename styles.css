@@ -8088,6 +8088,785 @@ height: 100% !important;
   display: none;
 }
 
+/* ==================================================
+   COHERENCIA DE LAS PUNTUACIONES Y «RELLENAR DESDE LA GRABACIÓN»
+   ================================================== */
+
+/*
+  La franja «A revisar» de la tarjeta, en el azul de «lo detecta la
+  herramienta»: el mismo que en la revision de lo que propone Copilot, donde el
+  ambar es lo que señala la IA. Discreta a proposito, porque es para el equipo:
+  con la letra grande, que es para proyectar, no sale, ni al imprimir.
+*/
+.avisos-de-coherencia {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--info-panel);
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+.avisos-de-coherencia[hidden],
+:root[data-densidad="presentacion"] .avisos-de-coherencia {
+  display: none;
+}
+
+.avisos-de-coherencia-titulo {
+  margin: 0 0 2px;
+  color: var(--blue);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.avisos-de-coherencia ul,
+.coherencia-avisos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avisos-de-coherencia li + li,
+.coherencia-avisos li + li {
+  margin-top: 2px;
+}
+
+.avisos-de-coherencia strong,
+.coherencia-avisos strong {
+  color: var(--ink-2);
+}
+
+/* La lista de antes del acta. */
+.coherencia-modal {
+  width: min(900px, 100%);
+}
+
+.coherencia-cuerpo {
+  padding: 16px 24px 24px;
+}
+
+.coherencia-grupo h3 {
+  margin: 20px 0 8px;
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.coherencia-filas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coherencia-fila {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--info-panel);
+}
+
+.coherencia-fila + .coherencia-fila {
+  margin-top: 8px;
+}
+
+.coherencia-nombre {
+  margin: 0 0 4px;
+  color: var(--ink-2);
+  font-weight: var(--fw-bold);
+}
+
+.coherencia-avisos {
+  color: var(--ink-3);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+/*
+  La revision de lo que propone Copilot. Ocupa casi toda la pantalla: es una
+  tabla de siete columnas que se lee fila a fila, y en un modal estrecho cada
+  cita se partia en seis lineas. La cabecera, el resumen y el pie se quedan;
+  lo que se desplaza es la tabla.
+*/
+.rellenar-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(1280px, 100%);
+  max-height: min(94vh, 1000px);
+  overflow: hidden;
+  border: 1px solid var(--line-velo);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.24);
+  color: var(--ink);
+}
+
+.rellenar-cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 28px 14px;
+  border-bottom: 1px solid var(--line-tenue);
+}
+
+.rellenar-cabecera h2 {
+  margin: 0 0 4px;
+  color: var(--ink-2);
+  font-size: var(--fs-xl);
+}
+
+.rellenar-cabecera h2:focus {
+  outline: none;
+}
+
+.rellenar-cabecera h2:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+.rellenar-preparar,
+.rellenar-cuerpo {
+  min-height: 0;
+  overflow: auto;
+}
+
+.rellenar-preparar {
+  padding: 18px 28px 22px;
+}
+
+.rellenar-revisar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.rellenar-revisar[hidden],
+.rellenar-preparar[hidden] {
+  display: none;
+}
+
+/* Los tres pasos, numerados como en el boceto del diseño. */
+.rellenar-pasos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.rellenar-pasos > li {
+  position: relative;
+  padding: 0 0 18px 44px;
+  counter-increment: paso;
+}
+
+.rellenar-pasos > li + li {
+  padding-top: 16px;
+  border-top: 1px solid var(--line-tenue);
+}
+
+.rellenar-pasos > li::before {
+  position: absolute;
+  left: 0;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--sobre-marca);
+  content: counter(paso);
+  font-weight: var(--fw-bold);
+}
+
+.rellenar-pasos h3 {
+  margin: 4px 0 6px;
+  color: var(--ink-2);
+  font-size: var(--fs-md);
+}
+
+.rellenar-pasos p {
+  margin: 0 0 10px;
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.rellenar-acciones,
+.rellenar-mensaje,
+.rellenar-pie-acciones,
+.rellenar-resumen-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.rellenar-mensaje {
+  margin: 0 0 10px;
+}
+
+.rellenar-mensaje code {
+  flex: 1 1 420px;
+  padding: 9px 12px;
+  border: 1px dashed var(--line-fuerte);
+  border-radius: var(--r-sm);
+  background: var(--surface-hundida);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: var(--fs-sm);
+}
+
+.rellenar-pasos .rellenar-advertencia {
+  margin: 0;
+  color: var(--aviso-fg);
+  font-weight: var(--fw-medium);
+}
+
+#rellenarRespuesta {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 130px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-fuerte);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+  resize: vertical;
+}
+
+.rellenar-error {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border-left: 3px solid var(--red);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--error-panel);
+  color: var(--error-fg);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.rellenar-error[hidden] {
+  display: none;
+}
+
+/* .secondary-button no trae borde: en la cabecera y en las tarjetas lo pone
+   cada boton. En estos dos dialogos van sobre el blanco del modal, y sin borde
+   «Aceptar», «Copiar» o «Cerrar» se leian como texto suelto: llevan el mismo
+   que «Cancelar» del dialogo de siempre. */
+.rellenar-modal .secondary-button,
+.coherencia-modal .secondary-button {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.rellenar-modal .secondary-button:hover,
+.coherencia-modal .secondary-button:hover {
+  border-color: var(--line-fuerte);
+  background: var(--surface-muted);
+}
+
+/* Apagado como «Confirmar» del diálogo de siempre, y sin el saltito del hover:
+   un botón verde que no hace nada se pulsa dos veces y se da por roto. */
+.rellenar-modal .primary-button:disabled {
+  background: var(--line-tenue);
+  color: var(--neutral);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.rellenar-error .secondary-button {
+  margin-left: 6px;
+  min-height: 32px;
+}
+
+.rellenar-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--line-tenue);
+  background: var(--surface-hundida);
+}
+
+.rellenar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rellenar-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+}
+
+.rellenar-chip.nueva,
+.rellenar-chip.aceptada {
+  background: var(--exito-chip);
+  color: var(--exito-fg);
+}
+
+.rellenar-chip.cambia {
+  background: var(--aviso-chip);
+  color: var(--aviso-fg);
+}
+
+.rellenar-chip.aviso {
+  background: var(--error-chip);
+  color: var(--error-fg);
+}
+
+.rellenar-resumen-acciones {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.rellenar-resumen-nota {
+  max-width: 340px;
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+  line-height: 1.35;
+}
+
+.rellenar-problemas {
+  margin: 14px 0 6px;
+  padding: 9px 14px;
+  border-radius: var(--r-sm);
+  background: var(--aviso-panel);
+  color: var(--aviso-fg);
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+
+.rellenar-problemas[hidden],
+.rellenar-sin[hidden] {
+  display: none;
+}
+
+.rellenar-cuerpo {
+  padding: 0 28px;
+}
+
+.rellenar-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-xs);
+}
+
+.rellenar-tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 8px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.rellenar-tabla td,
+.rellenar-tabla tbody th {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line-tenue);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rellenar-tabla tr.aceptada > * {
+  background: var(--exito-panel);
+}
+
+.rellenar-sub {
+  width: 21%;
+  font-weight: inherit;
+}
+
+.rellenar-sub b {
+  display: block;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+
+.rellenar-sub > span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+}
+
+.rellenar-sub .rellenar-clase {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  font-weight: var(--fw-medium);
+}
+
+.rellenar-sub .rellenar-clase.nueva,
+.rellenar-sub .rellenar-clase.completa {
+  background: var(--exito-chip);
+  color: var(--exito-fg);
+}
+
+.rellenar-sub .rellenar-clase.cambia {
+  background: var(--aviso-chip);
+  color: var(--aviso-fg);
+}
+
+.rellenar-palanca {
+  white-space: nowrap;
+}
+
+.rellenar-par {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rellenar-viejo {
+  color: var(--muted);
+}
+
+.rellenar-par.cambia .rellenar-viejo {
+  text-decoration: line-through;
+}
+
+.rellenar-flecha {
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+}
+
+/* El nombre de la palanca solo hace falta cuando la tabla se apila y pierde su
+   cabecera; para el lector de pantalla ya va en el texto oculto de la celda. */
+.rellenar-nombre-de-palanca {
+  display: none;
+}
+
+.rellenar-nuevo {
+  display: inline-grid;
+  min-width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 7px;
+  font-weight: var(--fw-bold);
+}
+
+.rellenar-nuevo.nivel-1 { background: var(--score-1); color: var(--score-1-fg); }
+.rellenar-nuevo.nivel-2 { background: var(--score-2); color: var(--score-2-fg); }
+.rellenar-nuevo.nivel-3 { background: var(--score-3); color: var(--score-3-fg); }
+.rellenar-nuevo.nivel-4 { background: var(--score-4); color: var(--score-4-fg); }
+.rellenar-nuevo.nivel-5 { background: var(--score-5); color: var(--score-5-fg); }
+
+/* Lo que cambia algo puntuado en la sala, con el borde ambar: es lo que hay que mirar. */
+.rellenar-par.cambia .rellenar-nuevo {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.rellenar-par.sin-propuesta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.rellenar-se-queda {
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+}
+
+.rellenar-confianza {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+.rellenar-confianza.alta {
+  background: var(--exito-chip);
+  color: var(--exito-fg);
+}
+
+.rellenar-confianza.media {
+  background: var(--aviso-chip);
+  color: var(--aviso-fg);
+}
+
+.rellenar-confianza.baja {
+  background: var(--error-chip);
+  color: var(--error-fg);
+}
+
+.rellenar-sesion {
+  width: 38%;
+}
+
+.rellenar-cita,
+.rellenar-nota,
+.rellenar-sin-cita {
+  margin: 0;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+
+.rellenar-cita + .rellenar-cita {
+  margin-top: 8px;
+}
+
+.rellenar-cita q {
+  font-style: italic;
+}
+
+.rellenar-quien {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+}
+
+.rellenar-sin-cita {
+  color: var(--muted);
+}
+
+.rellenar-mas-citas {
+  margin-top: 6px;
+}
+
+.rellenar-mas-citas summary {
+  color: var(--green-dark);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+}
+
+.rellenar-mas-citas[open] summary {
+  margin-bottom: 6px;
+}
+
+.rellenar-nota {
+  margin-top: 8px;
+}
+
+.rellenar-nota-rotulo {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rellenar-nota-marca {
+  display: block;
+  color: var(--muted);
+  font-size: var(--fs-3xs);
+}
+
+.rellenar-aviso {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--aviso-panel);
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.rellenar-aviso b {
+  color: var(--aviso-fg);
+}
+
+.rellenar-aviso.regla {
+  border-left-color: var(--blue);
+  background: var(--info-panel);
+}
+
+.rellenar-aviso.regla b {
+  color: var(--blue);
+}
+
+.rellenar-accion {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.rellenar-accion .primary-button,
+.rellenar-accion .secondary-button {
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.rellenar-hecho {
+  display: block;
+  color: var(--exito-fg);
+  font-weight: var(--fw-bold);
+}
+
+.rellenar-deshacer {
+  margin-top: 4px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--green-dark);
+  font: inherit;
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.rellenar-nada {
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+}
+
+.rellenar-vacio,
+.rellenar-sin {
+  padding: 14px 8px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.rellenar-sin {
+  margin: 0;
+}
+
+.rellenar-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 28px;
+  border-top: 1px solid var(--line-tenue);
+  background: var(--surface-hundida);
+}
+
+.rellenar-pie p {
+  flex: 1 1 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  line-height: 1.45;
+}
+
+/* En un portatil pequeño, la tabla se lee mejor con la cita debajo. */
+@media screen and (max-width: 900px) {
+  .rellenar-cabecera,
+  .rellenar-preparar,
+  .rellenar-resumen,
+  .rellenar-cuerpo,
+  .rellenar-pie,
+  .rellenar-problemas {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .rellenar-tabla thead {
+    display: none;
+  }
+
+  .rellenar-tabla,
+  .rellenar-tabla tbody,
+  .rellenar-tabla tr {
+    display: block;
+  }
+
+  .rellenar-tabla tr {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 4px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-tenue);
+  }
+
+  .rellenar-tabla td,
+  .rellenar-tabla tbody th {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .rellenar-sub,
+  .rellenar-sesion {
+    grid-column: 1 / -1;
+  }
+
+  .rellenar-par {
+    flex-wrap: wrap;
+  }
+
+  .rellenar-nombre-de-palanca {
+    display: block;
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: var(--fs-3xs);
+    font-weight: var(--fw-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .rellenar-resumen-acciones {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+/* Un portátil de 768 px de alto, y más con la letra grande, dejaba la tabla en
+   una sola fila: la cabecera, el resumen y el pie se comían el resto. Lo que
+   sobra en esas alturas es aire, no contenido. */
+@media screen and (max-height: 820px) {
+  .rellenar-cabecera {
+    padding-top: 14px;
+    padding-bottom: 10px;
+  }
+
+  .rellenar-resumen,
+  .rellenar-pie {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .rellenar-modal {
+    max-height: 96vh;
+  }
+}
+
+
 @media print {
   /*
     Apaisado: las tablas son anchas. El numero de pagina no se pone aqui: lo
@@ -8126,6 +8905,7 @@ height: 100% !important;
   dialog,
   .scoring-criteria-button,
   .targets-panel-acciones,
+  .avisos-de-coherencia,
   .esqueleto {
     display: none !important;
   }

@@ -15,7 +15,7 @@
  * que algo se ha roto.
  */
 
-import { normalizeMatchKey } from "./coincidencias.js?v=38";
+import { normalizeMatchKey } from "./coincidencias.js?v=39";
 
 
 /**

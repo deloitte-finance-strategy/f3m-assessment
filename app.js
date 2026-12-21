@@ -13,14 +13,14 @@ import {
   resumenGlobal,
   toScore,
   unique,
-} from "./core/calculo.js?v=38";
+} from "./core/calculo.js?v=39";
 
 // Objetivos de madurez por capacidad y palanca: la mitad de todo gap.
 import {
   createDefaultTargets,
   normalizeDomainTargets,
   serializeTargetsForFirebase,
-} from "./core/objetivos.js?v=38";
+} from "./core/objetivos.js?v=39";
 
 // Reconocer el trabajo guardado. Si esto falla, una puntuacion no aparece y no
 // se rompe nada visiblemente, que es la peor forma de fallar.
@@ -29,7 +29,7 @@ import {
   getSavedField,
   getSavedScore,
   getScenarioItemsFromPayload,
-} from "./core/coincidencias.js?v=38";
+} from "./core/coincidencias.js?v=39";
 
 
 // El contrato de un escenario: que campos admite Firebase y con que limites.
@@ -46,7 +46,7 @@ import {
   normalizarItemCargado,
   recortarAlLimite,
   revisarEscenario,
-} from "./core/escenario.js?v=38";
+} from "./core/escenario.js?v=39";
 
 // Escapado, formato y colores de marca. Los comparten la aplicacion y el
 // informe PDF, que desde que vive aparte ya no puede leerlos de aqui.
@@ -58,14 +58,14 @@ import {
   formatNumber,
   losDominios,
   priorityColor,
-} from "./core/presentacion.js?v=38";
+} from "./core/presentacion.js?v=39";
 
 // El informe PDF: entra el objeto de datos, sale el documento imprimible.
-import { buildEnhancedPdfReportHtml } from "./informe/pdf.js?v=38";
+import { buildEnhancedPdfReportHtml } from "./informe/pdf.js?v=39";
 
 // La red que impide que una diapositiva recorte contenido en silencio. Se
 // dispara con ?comprobar=desbordes; ver informe/desbordes.js.
-import { medirDiapositivas, resumenDeDesbordes } from "./informe/desbordes.js?v=38";
+import { medirDiapositivas, resumenDeDesbordes } from "./informe/desbordes.js?v=39";
 
 // El estado compartido y las constantes que lo describen.
 import {
@@ -87,7 +87,7 @@ import {
   state,
   syncActiveDomainState,
   tarjetasConDetalleAbierto,
-} from "./app/estado.js?v=38";
+} from "./app/estado.js?v=39";
 
 // El banner de avisos y el dialogo de confirmacion.
 import {
@@ -97,7 +97,7 @@ import {
   showNotice,
   updateModalOpenState,
   vigilarErroresInesperados,
-} from "./app/avisos.js?v=38";
+} from "./app/avisos.js?v=39";
 
 // El almacenamiento del navegador, que puede fallar y no es motivo para caerse.
 import {
@@ -106,7 +106,7 @@ import {
   escribirEnLaPestana,
   leerAlmacenamiento,
   leerDeLaPestana,
-} from "./app/almacenamiento.js?v=38";
+} from "./app/almacenamiento.js?v=39";
 
 // Las dos preferencias de vista: el tema y la densidad.
 import {
@@ -120,7 +120,7 @@ import {
   seguirAlSistemaSiNoHayEleccion,
   tamanoDeLetraDeGrafico,
   temaActual,
-} from "./app/preferencias.js?v=38";
+} from "./app/preferencias.js?v=39";
 
 // Los seis radares de Chart.js: tres por capacidad y tres por dominio.
 import {
@@ -132,18 +132,18 @@ import {
   redimensionarRadares,
   renderCapabilityRadar,
   renderOverviewRadar,
-} from "./app/graficos.js?v=38";
+} from "./app/graficos.js?v=39";
 
 // El motor atado al estado: objetivos por dominio y metricas con cache.
 import {
   agregarPorCapacidad,
   calculate,
   getCapabilityTargets,
-} from "./app/metricas.js?v=38";
+} from "./app/metricas.js?v=39";
 
 // El cortacircuitos: quien necesite repintar lo pide por aqui, no al
 // orquestador de vistas, para no cerrar un ciclo con el.
-import { configurarRepintado } from "./app/repintado.js?v=38";
+import { configurarRepintado } from "./app/repintado.js?v=39";
 
 // «Exportar Excel»: el .xlsx y el CSV, del dominio o de todo el proyecto.
 import {
@@ -152,7 +152,7 @@ import {
   exportarDatosDelProyecto,
   partesDelNombre,
   pintarMenuDeDatos,
-} from "./app/exportar.js?v=38";
+} from "./app/exportar.js?v=39";
 
 // La conexion con Firebase.
 import {
@@ -162,7 +162,7 @@ import {
   enEscenarioCompartido,
   getScenarioShareUrl,
   getScenarioShortLabel,
-} from "./app/firebase.js?v=38";
+} from "./app/firebase.js?v=39";
 
 // El chip de guardado, que es la unica senal permanente de si el trabajo esta
 // a salvo. Va aparte de la persistencia para que la identidad pueda marcarlo
@@ -173,7 +173,7 @@ import {
   marcarEscrituraCorrecta,
   marcarFalloDeSincronia,
   updateSaveStatus,
-} from "./app/indicador.js?v=38";
+} from "./app/indicador.js?v=39";
 
 // Quien edita: la sesion anonima y el nombre que se elige.
 import {
@@ -183,7 +183,7 @@ import {
   inicializarIdentidad,
   marcaDeAutoria,
   pedirNombreEditor,
-} from "./app/identidad.js?v=38";
+} from "./app/identidad.js?v=39";
 
 // Un escenario como dato: leerlo, volcarlo y volver a armarlo.
 import {
@@ -192,7 +192,7 @@ import {
   buildScenarioPayload,
   getStoredScenario,
   sanitizeScenarioForFirebase,
-} from "./app/escenario.js?v=38";
+} from "./app/escenario.js?v=39";
 
 // Los nueve dominios: catalogo, carga y conmutador.
 import {
@@ -207,7 +207,7 @@ import {
   setActiveDomain,
   switchDomain,
   volverAlDominioDeEstaPestana,
-} from "./app/dominios.js?v=38";
+} from "./app/dominios.js?v=39";
 
 // Los tres filtros y el ambito de datos que sale de ellos.
 import {
@@ -221,7 +221,7 @@ import {
   populateCapacityFilter,
   removeActiveFilter,
   updateActiveFiltersUi,
-} from "./app/filtros.js?v=38";
+} from "./app/filtros.js?v=39";
 
 // Leer los campos de una subcapacidad, que llegan del Excel en dos formas.
 import {
@@ -230,7 +230,7 @@ import {
   getItemObjective,
   getItemQuestions,
   toList,
-} from "./app/subcapacidad.js?v=38";
+} from "./app/subcapacidad.js?v=39";
 
 // Guardar y recibir: el escenario compartido, las escrituras granulares por
 // ruta y la suscripcion remota.
@@ -242,19 +242,19 @@ import {
   persistItemChange,
   persistScenario,
   persistTargetsDelDominioActivo,
-} from "./app/persistencia.js?v=38";
+} from "./app/persistencia.js?v=39";
 
 // Los fragmentos de HTML que comparten varias vistas.
-import { buildFilteredEmptyState, pintarEsqueletos, priorityBadge, quitarEsqueletos } from "./app/celdas.js?v=38";
+import { buildFilteredEmptyState, pintarEsqueletos, priorityBadge, quitarEsqueletos } from "./app/celdas.js?v=39";
 
 // El Heatmap, primera vista que sale de aqui.
-import { handleHeatmapExpandToggleAll, renderHeatmap } from "./app/vistas/heatmap.js?v=38";
+import { handleHeatmapExpandToggleAll, renderHeatmap } from "./app/vistas/heatmap.js?v=39";
 
 // El Overview: los nueve dominios a la vez, sin aplicar los filtros.
-import { getDominiosDelOverview, renderOverview } from "./app/vistas/overview.js?v=38";
+import { getDominiosDelOverview, renderOverview } from "./app/vistas/overview.js?v=39";
 
 // El Dashboard: el dominio abierto, con sus KPIs y su tabla resumen.
-import { renderDashboard } from "./app/vistas/dashboard.js?v=38";
+import { renderDashboard } from "./app/vistas/dashboard.js?v=39";
 
 // El Assessment: puntuar cada subcapacidad en las tres palancas.
 import {
@@ -265,20 +265,20 @@ import {
   renderAssessments,
   renderCapabilityTargets,
   setupSiguientePendiente,
-} from "./app/vistas/assessment.js?v=38";
+} from "./app/vistas/assessment.js?v=39";
 
 // El Roadmap: las iniciativas priorizadas y sus campos editables.
-import { hayGuardadosPendientes } from "./app/edicion.js?v=38";
-import { renderRoadmap, setupCajaDelRoadmap } from "./app/vistas/roadmap.js?v=38";
+import { hayGuardadosPendientes } from "./app/edicion.js?v=39";
+import { renderRoadmap, setupCajaDelRoadmap } from "./app/vistas/roadmap.js?v=39";
 
 // Los dos modales: criterios de puntuacion y ficha de caso de IA.
-import { setupAiInitiativeModal, setupScoringCriteriaModal } from "./app/modales.js?v=38";
+import { setupAiInitiativeModal, setupScoringCriteriaModal } from "./app/modales.js?v=39";
 
 // La pestana IA: el catalogo de casos y la biblioteca de documentos.
-import { renderIa, setupVistaIa } from "./app/vistas/ia.js?v=38";
+import { renderIa, setupVistaIa } from "./app/vistas/ia.js?v=39";
 
 // La biblioteca de IA y el visor que abre «Más información».
-import { cargarBiblioteca, setupVisorDeDocumentos } from "./app/biblioteca.js?v=38";
+import { cargarBiblioteca, setupVisorDeDocumentos } from "./app/biblioteca.js?v=39";
 
 // Lo que la aplicacion le pasa al informe: datos, radares y tema claro.
 import {
@@ -288,7 +288,7 @@ import {
   exportarActa,
   exportarPreparacion,
   exportarResumen,
-} from "./app/informe.js?v=38";
+} from "./app/informe.js?v=39";
 
 // Si el trabajo en modo local tiene una copia fuera del navegador.
 import {
@@ -296,24 +296,29 @@ import {
   iniciarAvisoDeCopia,
   olvidarCambiosSinCopia,
   pintarAvisoDeCopia,
-} from "./app/copias.js?v=38";
+} from "./app/copias.js?v=39";
 
 // Ctrl+K: ir a cualquier subcapacidad de los nueve dominios.
-import { setupBuscador } from "./app/buscador.js?v=38";
+import { setupBuscador } from "./app/buscador.js?v=39";
 
 // Una subcapacidad a pantalla completa, para proyectarla en el taller.
-import { refrescarModoTaller, setupModoTaller } from "./app/taller.js?v=38";
-import { pintarLogoEnElMenu, setupLogoDelCliente } from "./app/logo.js?v=38";
-import { pedirDominiosDelCliente, pintarDominiosDelCliente } from "./app/dominios-del-cliente.js?v=38";
+import { refrescarModoTaller, setupModoTaller } from "./app/taller.js?v=39";
+import { pintarLogoEnElMenu, setupLogoDelCliente } from "./app/logo.js?v=39";
+import { pedirDominiosDelCliente, pintarDominiosDelCliente } from "./app/dominios-del-cliente.js?v=39";
+
+// Lo que propone Copilot con la transcripcion y el acta, y los avisos de
+// coherencia de las puntuaciones, que se ven tambien sin IA.
+import { abrirRellenar, refrescarRellenar, setupRellenar } from "./app/rellenar.js?v=39";
+import { abrirListaDeCoherencia, contarAvisosDeCoherencia, setupListaDeCoherencia } from "./app/coherencia.js?v=39";
 
 // Que se abra sin red: el service worker y el aviso de que se ha ido.
-import { setupSinConexion } from "./app/sin-conexion.js?v=38";
+import { setupSinConexion } from "./app/sin-conexion.js?v=39";
 
 // Ctrl+P: la pantalla en papel, limpia y en claro.
-import { setupImpresion } from "./app/impresion.js?v=38";
+import { setupImpresion } from "./app/impresion.js?v=39";
 
 // Fundidos, cifras que cuentan y paneles que se despliegan.
-import { activarDesplieguesSuaves, fundir } from "./app/movimiento.js?v=38";
+import { activarDesplieguesSuaves, fundir } from "./app/movimiento.js?v=39";
 
 
 document.addEventListener("DOMContentLoaded", init);
@@ -659,6 +664,10 @@ function cacheElements() {
     "informeActaNota",
     "informeCorreoButton",
     "informeCorreoNota",
+    "informeCoherenciaButton",
+    "informeCoherenciaLabel",
+    "informeCoherenciaNota",
+    "rellenarButton",
     "resetButton",
     "scenarioMenuButton",
     "scenarioMenu",
@@ -794,6 +803,8 @@ function bindGlobalEvents() {
   enganchar("informePreparacionButton", "click", () => exportarPreparacion());
   enganchar("informeActaButton", "click", () => exportarActa());
   enganchar("informeCorreoButton", "click", () => copiarTextoDelCorreo());
+  enganchar("informeCoherenciaButton", "click", () => abrirListaDeCoherencia());
+  enganchar("rellenarButton", "click", abrirRellenar);
   enganchar("resetButton", "click", resetScenario);
   enganchar("createScenarioButton", "click", createSharedScenario);
   enganchar("copyScenarioLinkButton", "click", copyScenarioLink);
@@ -829,6 +840,8 @@ function bindGlobalEvents() {
   setupLoMasUrgente();
   setupFilasDelHeatmap();
   setupBuscador({ alElegir: abrirTarjetaEnSuDominio });
+  setupListaDeCoherencia({ alElegir: abrirTarjetaEnSuDominio });
+  setupRellenar();
   setupSiguientePendiente();
   setupSiguienteSinPuntuar();
   setupModoTaller({
@@ -1462,6 +1475,21 @@ function pintarMenuDeInforme() {
         : "Lo puntuado y las notas de la sesión, para enviar al cliente después";
   }
 
+  // La revision de antes del acta lleva el mismo alcance que el acta.
+  const revisar = contarAvisosDeCoherencia(getVisibleItems());
+
+  if (els.informeCoherenciaLabel) {
+    els.informeCoherenciaLabel.textContent = revisar.subcapacidades
+      ? `Revisar antes del acta · ${revisar.subcapacidades}`
+      : "Revisar antes del acta";
+  }
+
+  if (els.informeCoherenciaNota) {
+    els.informeCoherenciaNota.textContent = revisar.subcapacidades
+      ? `${revisar.subcapacidades === 1 ? "Una subcapacidad tiene" : `${revisar.subcapacidades} subcapacidades tienen`} puntuaciones que no cuadran entre sí`
+      : "Ninguna puntuación se sale de las reglas de coherencia";
+  }
+
   if (els.informeProyectoNota) {
     els.informeProyectoNota.textContent = !evaluados
       ? "Todavía no hay ningún dominio puntuado"
@@ -1651,6 +1679,10 @@ function renderAll(opciones = {}) {
   // Va antes del corte: si el dominio se queda sin subcapacidades, el modo
   // taller tiene que enterarse para cerrarse.
   refrescarModoTaller();
+
+  // Lo mismo la revision de lo que propone Copilot: compara con lo que hay
+  // hoy, y lo de hoy puede haber cambiado por lo aceptado o por otra persona.
+  refrescarRellenar();
 
   if (!state.items.length) {
     return;

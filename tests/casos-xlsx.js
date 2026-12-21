@@ -8,7 +8,7 @@
  * que podria acabar evaluandose como formula.
  */
 
-import { crc32, crearLibro, escaparXml, letraDeColumna, nombreDeHoja } from "../core/xlsx.js?v=38";
+import { crc32, crearLibro, escaparXml, letraDeColumna, nombreDeHoja } from "../core/xlsx.js?v=39";
 
 
 /** Los archivos de un ZIP almacenado, { nombre: texto }, leyendo sus cabeceras. */

@@ -13,7 +13,7 @@
  *   que escribe el usuario llega sin escapar.
  */
 
-import { buildEnhancedPdfReportHtml } from "../informe/pdf.js?v=38";
+import { buildEnhancedPdfReportHtml } from "../informe/pdf.js?v=39";
 import {
   comentarios,
   deTantas,
@@ -25,8 +25,8 @@ import {
   repartirComentarios,
   repartirRoadmap,
   roadmapPorOleadas,
-} from "../informe/secciones.js?v=38";
-import { resumenDeDesbordes } from "../informe/desbordes.js?v=38";
+} from "../informe/secciones.js?v=39";
+import { resumenDeDesbordes } from "../informe/desbordes.js?v=39";
 
 
 /** Una subcapacidad y sus metricas, lo minimo que el informe necesita. */

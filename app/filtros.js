@@ -14,16 +14,16 @@
  * estos filtros son del dominio abierto.
  */
 
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=38";
-import { unique } from "../core/calculo.js?v=38";
-import { els, state } from "./estado.js?v=38";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=39";
+import { unique } from "../core/calculo.js?v=39";
+import { els, state } from "./estado.js?v=39";
 import {
   getItemEvidenceText,
   getItemObjective,
   getItemQuestions,
-} from "./subcapacidad.js?v=38";
-import { calculate, objetivosDistintos } from "./metricas.js?v=38";
-import { repintarTodo } from "./repintado.js?v=38";
+} from "./subcapacidad.js?v=39";
+import { calculate, objetivosDistintos } from "./metricas.js?v=39";
+import { repintarTodo } from "./repintado.js?v=39";
 
 
 

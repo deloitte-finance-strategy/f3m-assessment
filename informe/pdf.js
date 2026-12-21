@@ -21,9 +21,9 @@
  * reescalar, que es lo mas cerca de una ppt sin generar una ppt.
  */
 
-import { MINIMO_DE_EJES_DE_UN_RADAR, escapeHtml } from "../core/presentacion.js?v=38";
+import { MINIMO_DE_EJES_DE_UN_RADAR, escapeHtml } from "../core/presentacion.js?v=39";
 
-import { getEnhancedPdfReportStyles } from "./estilos.js?v=38";
+import { getEnhancedPdfReportStyles } from "./estilos.js?v=39";
 
 import {
   POR_DIAPOSITIVA,
@@ -51,7 +51,7 @@ import {
   roadmap,
   roadmapPorOleadas,
   separador,
-} from "./secciones.js?v=38";
+} from "./secciones.js?v=39";
 
 
 const PARTE_GLOBAL = "La función financiera";
