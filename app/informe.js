@@ -15,42 +15,43 @@ import {
   rankingDeBrechas,
   rankingDePalancas,
   resumenGlobal,
-} from "../core/calculo.js?v=38";
-import { brechasDeCasos, ordenarPorBrechas } from "../core/biblioteca.js?v=38";
-import { filasDeResumen } from "../core/exportacion.js?v=38";
-import { medirDiapositivas, resumenDeDesbordes } from "../informe/desbordes.js?v=38";
-import { MINIMO_DE_EJES_DE_UN_RADAR, diaLegible, fechaLegible, fechaParaArchivo } from "../core/presentacion.js?v=38";
-import { documentoDeActa, textoDelCorreo } from "../informe/acta.js?v=38";
-import { buildEnhancedPdfReportHtml } from "../informe/pdf.js?v=38";
-import { BRECHAS_EN_EL_RESUMEN, documentoDelResumen } from "../informe/resumen.js?v=38";
-import { documentoDePreparacion } from "../informe/preparacion.js?v=38";
-import { leerAlmacenamiento, escribirAlmacenamiento } from "./almacenamiento.js?v=38";
-import { abrirDialogo, showNotice } from "./avisos.js?v=38";
-import { getActiveDomainConfig } from "./dominios.js?v=38";
-import { DOMAINS, dominiosQueAplican, els, scenarioId, state } from "./estado.js?v=38";
-import { getVisibleItems } from "./filtros.js?v=38";
+} from "../core/calculo.js?v=39";
+import { brechasDeCasos, ordenarPorBrechas } from "../core/biblioteca.js?v=39";
+import { filasDeResumen } from "../core/exportacion.js?v=39";
+import { medirDiapositivas, resumenDeDesbordes } from "../informe/desbordes.js?v=39";
+import { MINIMO_DE_EJES_DE_UN_RADAR, diaLegible, fechaLegible, fechaParaArchivo } from "../core/presentacion.js?v=39";
+import { documentoDeActa, textoDelCorreo } from "../informe/acta.js?v=39";
+import { buildEnhancedPdfReportHtml } from "../informe/pdf.js?v=39";
+import { BRECHAS_EN_EL_RESUMEN, documentoDelResumen } from "../informe/resumen.js?v=39";
+import { documentoDePreparacion } from "../informe/preparacion.js?v=39";
+import { leerAlmacenamiento, escribirAlmacenamiento } from "./almacenamiento.js?v=39";
+import { abrirDialogo, showNotice } from "./avisos.js?v=39";
+import { abrirListaDeCoherencia, contarAvisosDeCoherencia } from "./coherencia.js?v=39";
+import { getActiveDomainConfig } from "./dominios.js?v=39";
+import { DOMAINS, dominiosQueAplican, els, scenarioId, state } from "./estado.js?v=39";
+import { getVisibleItems } from "./filtros.js?v=39";
 import {
   capturarRadarDelResumen,
   getOverviewRadarImagesForPdf,
   getRadarImagesForPdf,
   redimensionarRadares,
   renderCapabilityRadar,
-} from "./graficos.js?v=38";
+} from "./graficos.js?v=39";
 import {
   agregarPorCapacidad,
   agregarPorDominio,
   calculate,
   objetivosDistintos,
-} from "./metricas.js?v=38";
+} from "./metricas.js?v=39";
 import {
   getAiDataForItem,
   getItemEvidenceText,
   getItemObjective,
   getItemQuestions,
-} from "./subcapacidad.js?v=38";
-import { renderDashboard } from "./vistas/dashboard.js?v=38";
-import { getOrdenDeCasosDeIa } from "./vistas/ia.js?v=38";
-import { getDominiosDelOverview, renderOverview } from "./vistas/overview.js?v=38";
+} from "./subcapacidad.js?v=39";
+import { renderDashboard } from "./vistas/dashboard.js?v=39";
+import { getOrdenDeCasosDeIa } from "./vistas/ia.js?v=39";
+import { getDominiosDelOverview, renderOverview } from "./vistas/overview.js?v=39";
 
 
 /**
@@ -344,10 +345,22 @@ export function exportarActa({ items = getVisibleItems() } = {}) {
   // Las notas salen tal cual se escribieron, y el acta va al cliente.
   const conNotas = items.some((item) => String(item.comentario || "").trim());
 
+  // Y antes de enviarla, lo que no cuadra. Desde el modo taller la lista no se
+  // abre encima —taparia lo proyectado—: se dice donde esta.
+  const revisar = contarAvisosDeCoherencia(items).subcapacidades;
+  const enElTaller = Boolean(document.querySelector(".modo-taller:not([hidden])"));
+  const coherencia = !revisar
+    ? ""
+    : `${revisar === 1 ? "Una subcapacidad tiene" : `${revisar} subcapacidades tienen`} puntuaciones que no cuadran entre sí`
+      + `${enElTaller ? ": al salir, míralas en «Exportar PDF → Para el equipo»" : ""}. `;
+
   showNotice(
     `Acta del taller generada. ${alcance}${conNotas ? "Lleva las notas del taller tal cual: revísalas antes de enviarla. " : ""}`
+      + coherencia
       + "En el diálogo de impresión, elige «Guardar como PDF» y activa «Gráficos de fondo» para que salgan los colores.",
-    alcance || conNotas ? "aviso" : "info",
+    alcance || conNotas || revisar ? "aviso" : "info",
+    null,
+    revisar && !enElTaller ? { texto: "Revisar", alHacerClic: () => abrirListaDeCoherencia({ items }) } : null,
   );
 
   setTimeout(() => {
@@ -427,7 +440,7 @@ export function datosDelActa(items) {
  * Ahi se copia con execCommand, que esta obsoleto pero sigue funcionando en
  * los tres navegadores.
  */
-async function copiarAlPortapapeles(texto) {
+export async function copiarAlPortapapeles(texto) {
   try {
     if (navigator.clipboard?.writeText && window.isSecureContext) {
       await navigator.clipboard.writeText(texto);

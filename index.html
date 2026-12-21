@@ -77,7 +77,7 @@
     -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23012169'/%3E%3Crect x='7' y='19' width='5' height='7' rx='1.5' fill='%2386BC25'/%3E%3Crect x='13.5' y='14' width='5' height='12' rx='1.5' fill='%2386BC25'/%3E%3Crect x='20' y='8' width='5' height='18' rx='1.5' fill='%2386BC25'/%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="styles.css?v=38">
+    <link rel="stylesheet" href="styles.css?v=39">
 
     <!--
       Resuelve el tema y la densidad antes del primer pintado. Va aqui, sincrono
@@ -87,7 +87,7 @@
       En linea no puede ir: la CSP no admite scripts sin archivo, que es
       justamente la directiva que cierra la inyeccion de codigo.
     -->
-    <script src="tema.js?v=38"></script>
+    <script src="tema.js?v=39"></script>
 
     <!--
       Pide ya los tres JSON del arranque, sin esperar a que lleguen los modulos
@@ -95,7 +95,7 @@
       Sincrono y en un archivo por lo mismo que tema.js. Por que no son tres
       <link rel="preload">: en la cabecera de arranque.js.
     -->
-    <script src="arranque.js?v=38"></script>
+    <script src="arranque.js?v=39"></script>
 
     <!--
       Todo el codigo que app.js va a necesitar, pedido de golpe al llegar el
@@ -120,62 +120,67 @@
       gstatic, una precarga fallida deja un error en la consola, que tiene que
       arrancar en silencio.
     -->
-    <link rel="modulepreload" href="app/almacenamiento.js?v=38">
-    <link rel="modulepreload" href="app/avisos.js?v=38">
-    <link rel="modulepreload" href="app/biblioteca.js?v=38">
-    <link rel="modulepreload" href="app/buscador.js?v=38">
-    <link rel="modulepreload" href="app/celdas.js?v=38">
-    <link rel="modulepreload" href="app/copias.js?v=38">
-    <link rel="modulepreload" href="app/dominios.js?v=38">
-    <link rel="modulepreload" href="app/edicion.js?v=38">
-    <link rel="modulepreload" href="app/escenario.js?v=38">
-    <link rel="modulepreload" href="app/estado.js?v=38">
-    <link rel="modulepreload" href="app/exportar.js?v=38">
-    <link rel="modulepreload" href="app/filtros.js?v=38">
-    <link rel="modulepreload" href="app/firebase.js?v=38">
-    <link rel="modulepreload" href="app/graficos.js?v=38">
-    <link rel="modulepreload" href="app/identidad.js?v=38">
-    <link rel="modulepreload" href="app/impresion.js?v=38">
-    <link rel="modulepreload" href="app/indicador.js?v=38">
-    <link rel="modulepreload" href="app/informe.js?v=38">
-    <link rel="modulepreload" href="app/metricas.js?v=38">
-    <link rel="modulepreload" href="app/modales.js?v=38">
-    <link rel="modulepreload" href="app/movimiento.js?v=38">
-    <link rel="modulepreload" href="app/persistencia.js?v=38">
-    <link rel="modulepreload" href="app/preferencias.js?v=38">
-    <link rel="modulepreload" href="app/repintado.js?v=38">
-    <link rel="modulepreload" href="app/subcapacidad.js?v=38">
-    <link rel="modulepreload" href="app/taller.js?v=38">
-    <link rel="modulepreload" href="app/guia.js?v=38">
-    <link rel="modulepreload" href="app/cierre.js?v=38">
-    <link rel="modulepreload" href="app/apertura.js?v=38">
-    <link rel="modulepreload" href="app/proximos-pasos.js?v=38">
-    <link rel="modulepreload" href="app/logo.js?v=38">
-    <link rel="modulepreload" href="app/dominios-del-cliente.js?v=38">
-    <link rel="modulepreload" href="app/sin-conexion.js?v=38">
-    <link rel="modulepreload" href="app/vistas/assessment.js?v=38">
-    <link rel="modulepreload" href="app/vistas/dashboard.js?v=38">
-    <link rel="modulepreload" href="app/vistas/heatmap.js?v=38">
-    <link rel="modulepreload" href="app/vistas/ia.js?v=38">
-    <link rel="modulepreload" href="app/vistas/overview.js?v=38">
-    <link rel="modulepreload" href="app/vistas/roadmap.js?v=38">
-    <link rel="modulepreload" href="core/biblioteca.js?v=38">
-    <link rel="modulepreload" href="core/busqueda.js?v=38">
-    <link rel="modulepreload" href="core/calculo.js?v=38">
-    <link rel="modulepreload" href="core/coincidencias.js?v=38">
-    <link rel="modulepreload" href="core/escenario.js?v=38">
-    <link rel="modulepreload" href="core/exportacion.js?v=38">
-    <link rel="modulepreload" href="core/objetivos.js?v=38">
-    <link rel="modulepreload" href="core/presentacion.js?v=38">
-    <link rel="modulepreload" href="core/xlsx.js?v=38">
-    <link rel="modulepreload" href="informe/acta.js?v=38">
-    <link rel="modulepreload" href="informe/desbordes.js?v=38">
-    <link rel="modulepreload" href="informe/estilos.js?v=38">
-    <link rel="modulepreload" href="informe/graficos.js?v=38">
-    <link rel="modulepreload" href="informe/pdf.js?v=38">
-    <link rel="modulepreload" href="informe/preparacion.js?v=38">
-    <link rel="modulepreload" href="informe/resumen.js?v=38">
-    <link rel="modulepreload" href="informe/secciones.js?v=38">
+    <link rel="modulepreload" href="app/almacenamiento.js?v=39">
+    <link rel="modulepreload" href="app/avisos.js?v=39">
+    <link rel="modulepreload" href="app/biblioteca.js?v=39">
+    <link rel="modulepreload" href="app/buscador.js?v=39">
+    <link rel="modulepreload" href="app/celdas.js?v=39">
+    <link rel="modulepreload" href="app/copias.js?v=39">
+    <link rel="modulepreload" href="app/coherencia.js?v=39">
+    <link rel="modulepreload" href="app/dominios.js?v=39">
+    <link rel="modulepreload" href="app/edicion.js?v=39">
+    <link rel="modulepreload" href="app/escenario.js?v=39">
+    <link rel="modulepreload" href="app/estado.js?v=39">
+    <link rel="modulepreload" href="app/exportar.js?v=39">
+    <link rel="modulepreload" href="app/filtros.js?v=39">
+    <link rel="modulepreload" href="app/firebase.js?v=39">
+    <link rel="modulepreload" href="app/graficos.js?v=39">
+    <link rel="modulepreload" href="app/identidad.js?v=39">
+    <link rel="modulepreload" href="app/impresion.js?v=39">
+    <link rel="modulepreload" href="app/indicador.js?v=39">
+    <link rel="modulepreload" href="app/informe.js?v=39">
+    <link rel="modulepreload" href="app/metricas.js?v=39">
+    <link rel="modulepreload" href="app/modales.js?v=39">
+    <link rel="modulepreload" href="app/movimiento.js?v=39">
+    <link rel="modulepreload" href="app/persistencia.js?v=39">
+    <link rel="modulepreload" href="app/preferencias.js?v=39">
+    <link rel="modulepreload" href="app/repintado.js?v=39">
+    <link rel="modulepreload" href="app/subcapacidad.js?v=39">
+    <link rel="modulepreload" href="app/taller.js?v=39">
+    <link rel="modulepreload" href="app/guia.js?v=39">
+    <link rel="modulepreload" href="app/cierre.js?v=39">
+    <link rel="modulepreload" href="app/apertura.js?v=39">
+    <link rel="modulepreload" href="app/proximos-pasos.js?v=39">
+    <link rel="modulepreload" href="app/logo.js?v=39">
+    <link rel="modulepreload" href="app/dominios-del-cliente.js?v=39">
+    <link rel="modulepreload" href="app/rellenar.js?v=39">
+    <link rel="modulepreload" href="app/sin-conexion.js?v=39">
+    <link rel="modulepreload" href="app/vistas/assessment.js?v=39">
+    <link rel="modulepreload" href="app/vistas/dashboard.js?v=39">
+    <link rel="modulepreload" href="app/vistas/heatmap.js?v=39">
+    <link rel="modulepreload" href="app/vistas/ia.js?v=39">
+    <link rel="modulepreload" href="app/vistas/overview.js?v=39">
+    <link rel="modulepreload" href="app/vistas/roadmap.js?v=39">
+    <link rel="modulepreload" href="core/biblioteca.js?v=39">
+    <link rel="modulepreload" href="core/busqueda.js?v=39">
+    <link rel="modulepreload" href="core/coherencia.js?v=39">
+    <link rel="modulepreload" href="core/calculo.js?v=39">
+    <link rel="modulepreload" href="core/coincidencias.js?v=39">
+    <link rel="modulepreload" href="core/escenario.js?v=39">
+    <link rel="modulepreload" href="core/exportacion.js?v=39">
+    <link rel="modulepreload" href="core/objetivos.js?v=39">
+    <link rel="modulepreload" href="core/presentacion.js?v=39">
+    <link rel="modulepreload" href="core/propuesta.js?v=39">
+    <link rel="modulepreload" href="core/xlsx.js?v=39">
+    <link rel="modulepreload" href="informe/acta.js?v=39">
+    <link rel="modulepreload" href="informe/desbordes.js?v=39">
+    <link rel="modulepreload" href="informe/estilos.js?v=39">
+    <link rel="modulepreload" href="informe/graficos.js?v=39">
+    <link rel="modulepreload" href="informe/instrucciones.js?v=39">
+    <link rel="modulepreload" href="informe/pdf.js?v=39">
+    <link rel="modulepreload" href="informe/preparacion.js?v=39">
+    <link rel="modulepreload" href="informe/resumen.js?v=39">
+    <link rel="modulepreload" href="informe/secciones.js?v=39">
   </head>
   <body>
     <!--
@@ -252,7 +257,7 @@
               <details class="header-menu-grupo" id="informeEquipo">
                 <summary>
                   Para el equipo
-                  <span>Preparación, acta y correo del taller</span>
+                  <span>Preparación, revisión, acta y correo del taller</span>
                 </summary>
 
                 <!--
@@ -262,6 +267,16 @@
                 <button class="header-menu-item" id="informePreparacionButton" type="button" aria-haspopup="dialog">
                   <span id="informePreparacionLabel">Preparación del taller</span>
                   <span id="informePreparacionNota">Preguntas y documentación para enviar al cliente antes de la sesión</span>
+                </button>
+
+                <!--
+                  Antes del acta, lo que no cuadra: palancas muy separadas, un
+                  4 sin nota... Reglas fijas, sin IA. No abre ventana: es una
+                  lista que lleva a cada tarjeta. Ver app/coherencia.js.
+                -->
+                <button class="header-menu-item" id="informeCoherenciaButton" type="button" aria-haspopup="dialog">
+                  <span id="informeCoherenciaLabel">Revisar antes del acta</span>
+                  <span id="informeCoherenciaNota">Las puntuaciones que no cuadran entre sí, para repasarlas</span>
                 </button>
 
                 <!--
@@ -440,6 +455,17 @@
               <button class="header-menu-item" id="dominiosDelClienteButton" type="button" aria-haspopup="dialog">
                 <span id="dominiosDelClienteLabel">Dominios del cliente</span>
                 <span>Quita los que no aplican: dejan de salir en la herramienta y en los informes</span>
+              </button>
+
+              <!--
+                Lo que propone Copilot con la transcripcion de Teams y el acta,
+                para aceptarlo fila a fila. La herramienta no graba ni llama a
+                ninguna IA: prepara las instrucciones y lee lo que se pega.
+                Ver app/rellenar.js.
+              -->
+              <button class="header-menu-item" id="rellenarButton" type="button" aria-haspopup="dialog">
+                Rellenar desde la grabación
+                <span>Copilot propone scores y notas con la transcripción y el acta; tú aceptas fila a fila</span>
               </button>
 
               <hr class="header-menu-separator">
@@ -1090,6 +1116,15 @@
           <div class="score-controls" aria-label="Scores por palanca"></div>
           <div class="score-result"></div>
         </div>
+        <!--
+          Los avisos de coherencia: lo que no cuadra entre las palancas, con su
+          capacidad o sin nota. Para el equipo, no para proyectar: no sale con
+          la letra grande ni al imprimir. Lo pinta app/coherencia.js.
+        -->
+        <div class="avisos-de-coherencia" hidden>
+          <p class="avisos-de-coherencia-titulo">A revisar antes del acta</p>
+          <ul></ul>
+        </div>
         <details>
           <summary>
             <span class="detail-summary-text">Ver detalle de evaluación</span>
@@ -1390,6 +1425,125 @@
 
 
 <!--
+  «Sesión → Rellenar desde la grabación». Dos pasos en el mismo modal:
+  preparar —las instrucciones para Copilot y pegar lo que conteste— y revisar
+  fila a fila. Nada se guarda hasta que se acepta. Lo pinta app/rellenar.js.
+-->
+<div class="modal-backdrop" id="rellenarModal" role="dialog" aria-modal="true" aria-labelledby="rellenarTitulo" hidden>
+  <div class="rellenar-modal" role="document">
+    <div class="rellenar-cabecera">
+      <div>
+        <p class="eyebrow">Sesión · Rellenar desde la grabación</p>
+        <h2 id="rellenarTitulo" tabindex="-1">Rellenar desde la sesión</h2>
+        <p class="small-note" id="rellenarSubtitulo"></p>
+      </div>
+      <button class="modal-close-button" type="button" data-rellenar-cerrar aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="rellenar-preparar" data-rellenar-paso="preparar">
+      <ol class="rellenar-pasos">
+        <li>
+          <h3>Descarga las instrucciones para Copilot</h3>
+          <p data-rellenar-instrucciones></p>
+          <div class="rellenar-acciones">
+            <button class="primary-button" type="button" data-rellenar="descargar">Descargar las instrucciones</button>
+            <button class="secondary-button" type="button" data-rellenar="copiar-instrucciones">Copiarlas</button>
+          </div>
+        </li>
+        <li>
+          <h3>Llévalas a Copilot, con la cuenta de Deloitte</h3>
+          <p>
+            Abre una conversación nueva y adjunta tres archivos: las instrucciones, la transcripción de la
+            reunión de Teams en Word y el acta o las notas del facilitador. Después escribe:
+          </p>
+          <div class="rellenar-mensaje">
+            <code id="rellenarMensaje"></code>
+            <button class="secondary-button" type="button" data-rellenar="copiar-mensaje">Copiar</button>
+          </div>
+          <p class="rellenar-advertencia">
+            Nunca con una cuenta personal: la transcripción es del cliente.
+          </p>
+        </li>
+        <li>
+          <h3><label for="rellenarRespuesta">Pega aquí lo que conteste</label></h3>
+          <textarea
+            id="rellenarRespuesta"
+            rows="6"
+            spellcheck="false"
+            placeholder="Pega la respuesta entera de Copilot, con el bloque de código del final."
+          ></textarea>
+          <p class="rellenar-error" id="rellenarError" role="alert" hidden></p>
+          <div class="rellenar-acciones">
+            <button class="primary-button" type="button" data-rellenar="revisar">Revisar la propuesta</button>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="rellenar-revisar" data-rellenar-paso="revisar" hidden>
+      <div class="rellenar-resumen">
+        <div class="rellenar-chips" id="rellenarChips"></div>
+        <div class="rellenar-resumen-acciones">
+          <button class="primary-button" type="button" data-rellenar="aceptar-alta">Aceptar las de confianza alta</button>
+          <span class="rellenar-resumen-nota">Las que no cambian nada ya puntuado ni tienen avisos. El resto, una a una.</span>
+        </div>
+      </div>
+      <div class="rellenar-cuerpo">
+        <p class="rellenar-problemas" id="rellenarProblemas" hidden></p>
+        <table class="rellenar-tabla">
+          <caption class="solo-lectores">Propuesta de Copilot por subcapacidad, frente a lo puntuado hoy</caption>
+          <thead>
+            <tr>
+              <th scope="col">Subcapacidad</th>
+              <th scope="col">Procesos</th>
+              <th scope="col">Tecnología</th>
+              <th scope="col">Organización</th>
+              <th scope="col">Confianza</th>
+              <th scope="col">Lo que se dijo en la sesión</th>
+              <th scope="col"><span class="solo-lectores">Aceptar</span></th>
+            </tr>
+          </thead>
+          <tbody id="rellenarFilas"></tbody>
+        </table>
+        <p class="rellenar-sin" id="rellenarSinInformacion" hidden></p>
+      </div>
+    </div>
+
+    <div class="rellenar-pie">
+      <p id="rellenarPie"></p>
+      <div class="rellenar-pie-acciones">
+        <button class="secondary-button" type="button" data-rellenar="descartar" hidden>Descartar la propuesta</button>
+        <button class="secondary-button" type="button" data-rellenar-cerrar>Cerrar</button>
+      </div>
+    </div>
+    <p class="solo-lectores" id="rellenarAnuncio" role="status"></p>
+  </div>
+</div>
+
+
+<!--
+  «Exportar PDF → Para el equipo → Revisar antes del acta»: las puntuaciones
+  que no cuadran entre si, cada una con un boton a su tarjeta. Lo pinta
+  app/coherencia.js.
+-->
+<div class="modal-backdrop" id="coherenciaModal" role="dialog" aria-modal="true" aria-labelledby="coherenciaTitulo" hidden>
+  <div class="criteria-modal coherencia-modal" role="document">
+    <div class="criteria-modal-header">
+      <div>
+        <p class="eyebrow">Para el equipo · Coherencia de las puntuaciones</p>
+        <h2 id="coherenciaTitulo">Antes de enviar el acta</h2>
+      </div>
+      <button class="modal-close-button" type="button" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <div class="coherencia-cuerpo">
+      <p class="small-note" data-coherencia-resumen></p>
+      <div data-coherencia-lista></div>
+    </div>
+  </div>
+</div>
+
+
+<!--
   El modo taller: una subcapacidad a pantalla completa, para proyectarla.
   Es un modal mas y no un <dialog>: el <dialog> va por encima de todo y taparia
   el chip de guardado y los avisos. Por eso lleva su propio z-index, por debajo
@@ -1562,7 +1716,7 @@
       NUMERO AQUI Y EN TODOS LOS IMPORTS. Lo comprueba el CI:
       python scripts/check_module_version.py
     -->
-    <script type="module" src="app.js?v=38"></script>
+    <script type="module" src="app.js?v=39"></script>
   </body>
 </html>
 

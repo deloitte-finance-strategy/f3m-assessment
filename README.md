@@ -50,6 +50,16 @@ Si `python` no está disponible en tu equipo, puedes usar cualquier servidor est
   ámbar.
 - Ajustar los objetivos de madurez capacidad a capacidad, o los de **todas las capacidades** de
   un dominio de una vez, y llevarlos a **los nueve dominios** con un clic.
+- **Rellenar desde la grabación**, en **Sesión → Rellenar desde la grabación**: la herramienta
+  prepara unas instrucciones del dominio para **Copilot, con la cuenta de Deloitte**, que se le
+  adjuntan con la transcripción de Teams y el acta del facilitador. Lo que contesta se pega en la
+  herramienta, que enseña fila a fila qué propone, con la cita de quién lo dijo y en qué minuto, y
+  solo se guarda lo que se acepta. La nota de Copilot se añade a las notas del taller, nunca las
+  sustituye. La transcripción no pasa por la herramienta.
+- Ver **qué puntuaciones no cuadran entre sí** antes de enviar el acta: palancas muy separadas,
+  Tecnología muy por encima de Procesos, una subcapacidad que desentona con su capacidad o un 4 sin
+  notas. Salen en la tarjeta y en **Exportar PDF → Para el equipo → Revisar antes del acta**, nunca
+  en lo que se proyecta.
 - Elegir **qué dominios aplican a cada cliente**, en **Sesión → Dominios del cliente**. Los que no
   aplican dejan de salir en el conmutador, el Overview, el buscador, la pestaña IA, el modo taller
   y los informes, y no cuentan en ninguna media; lo puntuado en ellos no se borra y vuelve si se

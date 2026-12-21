@@ -17,17 +17,17 @@ import {
   normalizeTargetValue,
   toScore,
   unique,
-} from "../../core/calculo.js?v=38";
-import { LIMITES_DE_TEXTO } from "../../core/escenario.js?v=38";
-import { createDefaultTargets } from "../../core/objetivos.js?v=38";
-import { escapeAttr, escapeHtml, formatMedia, losDominios } from "../../core/presentacion.js?v=38";
-import { abrirDialogo, showNotice } from "../avisos.js?v=38";
+} from "../../core/calculo.js?v=39";
+import { LIMITES_DE_TEXTO, recortarAlLimite } from "../../core/escenario.js?v=39";
+import { createDefaultTargets } from "../../core/objetivos.js?v=39";
+import { escapeAttr, escapeHtml, formatMedia, losDominios } from "../../core/presentacion.js?v=39";
+import { abrirDialogo, showNotice } from "../avisos.js?v=39";
 import {
   aiCaseCards,
   buildFilteredEmptyState,
   pintarContadorDeCasos,
   priorityBadge,
-} from "../celdas.js?v=38";
+} from "../celdas.js?v=39";
 import {
   DOMAINS,
   LEVERS,
@@ -37,33 +37,35 @@ import {
   state,
   syncActiveDomainState,
   tarjetasConDetalleAbierto,
-} from "../estado.js?v=38";
+} from "../estado.js?v=39";
 import {
   actualizarContadorDeComentario,
   guardarCampoAhora,
   programarGuardado,
-} from "../edicion.js?v=38";
+} from "../edicion.js?v=39";
 import {
   describirObjetivos,
   getVisibleItems,
   prioridadQueYaNoCumple,
   retenerMientrasDureElFiltro,
-} from "../filtros.js?v=38";
-import { calculate, getCapabilityTargets } from "../metricas.js?v=38";
+} from "../filtros.js?v=39";
+import { calculate, getCapabilityTargets } from "../metricas.js?v=39";
+import { pintarAvisosEnLasTarjetas } from "../coherencia.js?v=39";
 import {
+  persistCambiosDeSubcapacidades,
   persistItemChange,
   persistTargetsDeDominios,
   persistTargetsDelDominioActivo,
-} from "../persistencia.js?v=38";
-import { comportamientoDeDesplazamiento } from "../preferencias.js?v=38";
-import { repintarTodo } from "../repintado.js?v=38";
-import { entrar, repintarConMovimiento, sinMovimiento } from "../movimiento.js?v=38";
+} from "../persistencia.js?v=39";
+import { comportamientoDeDesplazamiento } from "../preferencias.js?v=39";
+import { repintarTodo } from "../repintado.js?v=39";
+import { entrar, repintarConMovimiento, sinMovimiento } from "../movimiento.js?v=39";
 import {
   getAiDataForItem,
   getItemEvidenceText,
   getItemObjective,
   getItemQuestions,
-} from "../subcapacidad.js?v=38";
+} from "../subcapacidad.js?v=39";
 
 
 export function renderCapabilityTargets() {
@@ -741,6 +743,7 @@ export function renderAssessments() {
   });
 
   conectarPuntuacion(els.assessmentList);
+  pintarAvisosEnLasTarjetas(els.assessmentList);
 
   restaurarFocoDeAssessment(foco);
 }
@@ -927,6 +930,8 @@ function prepararNotasDelTaller(fragment, item) {
     marcar();
     actualizarContadorDeComentario(notas, bloque);
     programarGuardado(item, "comentario", notas);
+    // «Un 4 sin notas del taller» se va al empezar a escribir la nota, no al guardarla.
+    pintarAvisosEnLasTarjetas(els.assessmentList);
   });
 
   notas.addEventListener("change", () => guardarCampoAhora(item, "comentario", notas));
@@ -1239,6 +1244,94 @@ function aplicarScore(itemId, leverKey, score, { deshaciendo = false } = {}) {
 
 
 /**
+ * Varias subcapacidades de una vez: lo que se acepta en «Rellenar desde la
+ * grabacion».
+ *
+ * Por el mismo camino que una puntuacion de la tarjeta —se apunta para
+ * Ctrl+Z, retiene la tarjeta si hay filtro de prioridad, repinta y guarda—,
+ * pero en una sola escritura: ver persistCambiosDeSubcapacidades().
+ *
+ * `cambios` es [{ itemId, scores: { procesos: 3 }, comentario }], con solo las
+ * palancas que cambian; `comentario` es opcional y se recorta al limite de las
+ * reglas. Con `deshaciendo` no se apunta nada, y lo apuntado al aceptar se
+ * olvida: es el «Deshacer» de la pantalla de revision, que ya restaura la fila
+ * entera, y un Ctrl+Z despues desharia algo que ya no esta.
+ *
+ * Devuelve cuantos campos han cambiado de verdad.
+ */
+export function aplicarCambiosDeSubcapacidades(cambios, { deshaciendo = false } = {}) {
+  const escrituras = [];
+  const palancas = LEVERS.map((lever) => lever.key);
+
+  cambios.forEach(({ itemId, scores = {}, comentario }) => {
+    const item = state.items.find((entry) => entry.id === itemId);
+
+    if (!item) {
+      return;
+    }
+
+    item.scores = item.scores || {};
+
+    Object.entries(scores).forEach(([leverKey, valor]) => {
+      const score = valor === null ? null : toScore(valor);
+      const antes = item.scores[leverKey] ?? null;
+
+      if (!palancas.includes(leverKey) || antes === score) {
+        return;
+      }
+
+      if (deshaciendo) {
+        olvidarParaDeshacer(item.id, leverKey, antes);
+      } else {
+        apuntarParaDeshacer(item, leverKey, score);
+      }
+
+      retenerMientrasDureElFiltro(item);
+      item.scores[leverKey] = score;
+      escrituras.push({ itemId: item.id, campo: `scores/${leverKey}`, valor: score });
+    });
+
+    if (comentario !== undefined) {
+      const valor = recortarAlLimite("comentario", String(comentario ?? ""));
+
+      if ((item.comentario || "") !== valor) {
+        item.comentario = valor;
+        escrituras.push({ itemId: item.id, campo: "comentario", valor });
+      }
+    }
+  });
+
+  if (!escrituras.length) {
+    return 0;
+  }
+
+  syncActiveDomainState();
+  repintarTodo();
+  persistCambiosDeSubcapacidades(escrituras);
+
+  return escrituras.length;
+}
+
+
+/** Quita de lo que deshace Ctrl+Z la puntuacion que se acaba de deshacer por otro lado. */
+function olvidarParaDeshacer(itemId, leverKey, valor) {
+  for (let i = puntuacionesRecientes.length - 1; i >= 0; i -= 1) {
+    const entrada = puntuacionesRecientes[i];
+
+    if (
+      entrada.domainId === state.activeDomainId
+      && entrada.itemId === itemId
+      && entrada.leverKey === leverKey
+      && entrada.despues === valor
+    ) {
+      puntuacionesRecientes.splice(i, 1);
+      return;
+    }
+  }
+}
+
+
+/**
  * Deshacer la ultima puntuacion (Ctrl+Z).
  *
  * En un taller se puntua deprisa y un clic se va a la fila de al lado. Sin
@@ -1444,4 +1537,7 @@ function actualizarTarjetaDeAssessment(item, { animar = false, palanca = null } 
       etiqueta.remove();
     }
   });
+
+  // Puntuar esta puede cambiar los avisos de sus hermanas: se repasan todas.
+  pintarAvisosEnLasTarjetas(els.assessmentList);
 }

@@ -27,7 +27,7 @@ import {
   round2,
   toScore,
   unique,
-} from "../core/calculo.js?v=38";
+} from "../core/calculo.js?v=39";
 
 
 // --- utilidades de los casos ------------------------------------------------

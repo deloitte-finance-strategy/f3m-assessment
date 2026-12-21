@@ -14,23 +14,23 @@
  * rama intacta en vez de desaparecer para todo el equipo.
  */
 
-import { DEFAULT_TARGET_MATURITY, normalizeTargetValue } from "../core/calculo.js?v=38";
-import { serializeTargetsForFirebase } from "../core/objetivos.js?v=38";
-import { dominiosExcluidosParaGuardar } from "../core/escenario.js?v=38";
+import { DEFAULT_TARGET_MATURITY, normalizeTargetValue } from "../core/calculo.js?v=39";
+import { serializeTargetsForFirebase } from "../core/objetivos.js?v=39";
+import { dominiosExcluidosParaGuardar } from "../core/escenario.js?v=39";
 
-import { STORAGE_KEY, state, syncActiveDomainState } from "./estado.js?v=38";
-import { escribirAlmacenamiento } from "./almacenamiento.js?v=38";
-import { ocultarAviso, showNotice } from "./avisos.js?v=38";
+import { STORAGE_KEY, state, syncActiveDomainState } from "./estado.js?v=39";
+import { escribirAlmacenamiento } from "./almacenamiento.js?v=39";
+import { ocultarAviso, showNotice } from "./avisos.js?v=39";
 import {
   conLimiteDeEspera,
   conectarFirebase,
   enEscenarioCompartido,
   getConexion,
-} from "./firebase.js?v=38";
-import { getUsuarioActual, inicializarIdentidad, marcaDeAutoria } from "./identidad.js?v=38";
-import { repintarTodo } from "./repintado.js?v=38";
-import { populateCapacityFilter } from "./filtros.js?v=38";
-import { anotarCambioLocal } from "./copias.js?v=38";
+} from "./firebase.js?v=39";
+import { getUsuarioActual, inicializarIdentidad, marcaDeAutoria } from "./identidad.js?v=39";
+import { repintarTodo } from "./repintado.js?v=39";
+import { populateCapacityFilter } from "./filtros.js?v=39";
+import { anotarCambioLocal } from "./copias.js?v=39";
 
 import {
   hayCanalDeVuelta,
@@ -38,14 +38,14 @@ import {
   marcarEscrituraCorrecta,
   marcarFalloDeSincronia,
   updateSaveStatus,
-} from "./indicador.js?v=38";
+} from "./indicador.js?v=39";
 
 import {
   applyScenarioPayload,
   buildScenarioPayload,
   getStoredScenario,
   sanitizeScenarioForFirebase,
-} from "./escenario.js?v=38";
+} from "./escenario.js?v=39";
 
 
 
@@ -849,6 +849,39 @@ export function persistItemChange(itemId, campo, valor) {
   if (autoria) {
     rutas[rutaDeItem(itemId, "lastEditedBy")] = autoria;
   }
+
+  persistGranularChange(rutas);
+}
+
+
+/**
+ * Cambios en varias subcapacidades del dominio abierto, en una sola escritura.
+ *
+ * Es lo que se acepta en «Rellenar desde la grabacion»: con «Aceptar las de
+ * confianza alta» pueden ser diez subcapacidades con sus tres palancas y su
+ * nota. Una escritura por campo serian cuarenta, y si fallara la vigesima el
+ * escenario compartido se quedaria con media propuesta aceptada sin que nadie
+ * supiera cual. Asi, o llega entera o el chip se pone en rojo.
+ *
+ * `cambios` es [{ itemId, campo, valor }], con el campo como en
+ * persistItemChange(): "scores/procesos", "comentario". La autoria va una vez
+ * por subcapacidad, en la misma escritura.
+ */
+export function persistCambiosDeSubcapacidades(cambios) {
+  if (!cambios.length) {
+    return;
+  }
+
+  const rutas = {};
+  const autoria = marcaDeAutoria();
+
+  cambios.forEach(({ itemId, campo, valor }) => {
+    rutas[rutaDeItem(itemId, campo)] = valor;
+
+    if (autoria) {
+      rutas[rutaDeItem(itemId, "lastEditedBy")] = autoria;
+    }
+  });
 
   persistGranularChange(rutas);
 }

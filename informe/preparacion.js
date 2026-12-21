@@ -16,10 +16,10 @@
  * documento entero, sin scripts, por lo mismo que el informe.
  */
 
-import { PALANCAS } from "../core/calculo.js?v=38";
-import { normalizarLogo } from "../core/escenario.js?v=38";
-import { COLOR_DE_PALANCA, ESCALA_DE_CALOR, escapeAttr, escapeHtml } from "../core/presentacion.js?v=38";
-import { PALETA } from "./estilos.js?v=38";
+import { PALANCAS } from "../core/calculo.js?v=39";
+import { normalizarLogo } from "../core/escenario.js?v=39";
+import { COLOR_DE_PALANCA, ESCALA_DE_CALOR, escapeAttr, escapeHtml } from "../core/presentacion.js?v=39";
+import { PALETA } from "./estilos.js?v=39";
 
 
 /**

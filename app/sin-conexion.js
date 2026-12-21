@@ -11,8 +11,8 @@
  * escenario compartido, que sin red no llega al resto del equipo.
  */
 
-import { ocultarAvisoSiDice, showNotice } from "./avisos.js?v=38";
-import { enEscenarioCompartido } from "./firebase.js?v=38";
+import { ocultarAvisoSiDice, showNotice } from "./avisos.js?v=39";
+import { enEscenarioCompartido } from "./firebase.js?v=39";
 
 
 let avisoDado = "";

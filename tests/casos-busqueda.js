@@ -5,7 +5,7 @@
  * taller se teclea deprisa y sin tildes.
  */
 
-import { buscarSubcapacidades, trozosResaltados } from "../core/busqueda.js?v=38";
+import { buscarSubcapacidades, trozosResaltados } from "../core/busqueda.js?v=39";
 
 
 const DOMINIOS = [

@@ -12,8 +12,8 @@
  * quien conoce el deck entero. Cada seccion solo sabe pintar su cuerpo.
  */
 
-import { average } from "../core/calculo.js?v=38";
-import { normalizarLogo } from "../core/escenario.js?v=38";
+import { average } from "../core/calculo.js?v=39";
+import { normalizarLogo } from "../core/escenario.js?v=39";
 
 import {
   COLOR_DE_OLEADA,
@@ -24,9 +24,9 @@ import {
   formatMedia,
   formatNumber,
   priorityColor,
-} from "../core/presentacion.js?v=38";
+} from "../core/presentacion.js?v=39";
 
-import { barrasHtml, estiloDeCalor, svgBullet, svgDonut, svgEscalaDeMadurez } from "./graficos.js?v=38";
+import { barrasHtml, estiloDeCalor, svgBullet, svgDonut, svgEscalaDeMadurez } from "./graficos.js?v=39";
 
 
 /**

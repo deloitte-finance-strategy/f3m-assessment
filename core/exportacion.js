@@ -6,9 +6,9 @@
  * necesita ni DOM ni estado: solo recibe filas y devuelve texto.
  */
 
-import { titulosDeCasos } from "./biblioteca.js?v=38";
-import { getMaturityLevel } from "./calculo.js?v=38";
-import { COLOR_DE_OLEADA, colorDeCalor } from "./presentacion.js?v=38";
+import { titulosDeCasos } from "./biblioteca.js?v=39";
+import { getMaturityLevel } from "./calculo.js?v=39";
+import { COLOR_DE_OLEADA, colorDeCalor } from "./presentacion.js?v=39";
 
 
 // Excel con configuración regional española espera punto y coma, no coma: con
