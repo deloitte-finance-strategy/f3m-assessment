@@ -50,6 +50,12 @@ Si `python` no está disponible en tu equipo, puedes usar cualquier servidor est
   ámbar.
 - Ajustar los objetivos de madurez capacidad a capacidad, o los de **todas las capacidades** de
   un dominio de una vez, y llevarlos a **los nueve dominios** con un clic.
+- **Preparar con la documentación**, en **Sesión → Preparar con la documentación**: antes del
+  taller, las instrucciones previas del dominio se le adjuntan a **Deloitte AI** con los documentos
+  que ha mandado el cliente. Devuelve una hipótesis de puntuación con la cita de cada documento y
+  su página, las preguntas ajustadas a lo leído, lo que falta pedir y el foco de la sesión. La
+  hipótesis se revisa y se acepta fila a fila, igual que lo de la grabación; los documentos no
+  pasan por la herramienta.
 - **Rellenar desde la grabación**, en **Sesión → Rellenar desde la grabación**: la herramienta
   prepara unas instrucciones del dominio para **Deloitte AI, con la cuenta de Deloitte**, que se le
   adjuntan con la transcripción de Teams y el acta del facilitador. Lo que contesta se pega en la

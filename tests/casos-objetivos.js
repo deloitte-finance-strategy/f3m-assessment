@@ -9,7 +9,7 @@ import {
   createDefaultTargets,
   normalizeDomainTargets,
   serializeTargetsForFirebase,
-} from "../core/objetivos.js?v=40";
+} from "../core/objetivos.js?v=41";
 
 
 const ITEMS = [

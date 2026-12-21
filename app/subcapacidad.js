@@ -9,8 +9,8 @@
  * texto o como lista: toList() acepta las dos formas y devuelve siempre una.
  */
 
-import { titulosDeCasos } from "../core/biblioteca.js?v=40";
-import { CASOS_DE_IA } from "./estado.js?v=40";
+import { titulosDeCasos } from "../core/biblioteca.js?v=41";
+import { CASOS_DE_IA } from "./estado.js?v=41";
 
 
 

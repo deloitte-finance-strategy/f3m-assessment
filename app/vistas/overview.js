@@ -6,8 +6,8 @@
  * via getDominiosDelOverview() y no getScopedItems().
  */
 
-import { masUrgentes, rankingDePalancas, resumenGlobal, unique } from "../../core/calculo.js?v=40";
-import { MINIMO_DE_EJES_DE_UN_RADAR, escapeAttr, escapeHtml, formatMedia } from "../../core/presentacion.js?v=40";
+import { masUrgentes, rankingDePalancas, resumenGlobal, unique } from "../../core/calculo.js?v=41";
+import { MINIMO_DE_EJES_DE_UN_RADAR, escapeAttr, escapeHtml, formatMedia } from "../../core/presentacion.js?v=41";
 import {
   celdaDeAvance,
   gapClass,
@@ -16,8 +16,8 @@ import {
   priorityBadge,
   renderLeverBars,
   renderPriorityBars,
-} from "../celdas.js?v=40";
-import { repintarConMovimiento } from "../movimiento.js?v=40";
+} from "../celdas.js?v=41";
+import { repintarConMovimiento } from "../movimiento.js?v=41";
 import {
   DOMAINS,
   GRUPOS_DE_DOMINIO,
@@ -27,9 +27,9 @@ import {
   els,
   state,
   syncActiveDomainState,
-} from "../estado.js?v=40";
-import { renderOverviewRadar } from "../graficos.js?v=40";
-import { agregarPorDominio, getCapabilityTargets } from "../metricas.js?v=40";
+} from "../estado.js?v=41";
+import { renderOverviewRadar } from "../graficos.js?v=41";
+import { agregarPorDominio, getCapabilityTargets } from "../metricas.js?v=41";
 
 
 /**

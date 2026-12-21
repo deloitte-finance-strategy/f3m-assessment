@@ -16,7 +16,7 @@ import {
   documentoDePreparacion,
   listaDeEvidencias,
   tituloDelDocumentoHtml,
-} from "../informe/preparacion.js?v=40";
+} from "../informe/preparacion.js?v=41";
 
 
 const RAIZ = new URL("../", import.meta.url);

@@ -17,8 +17,8 @@
  * solo se elige, se guarda y se dice en pantalla.
  */
 
-import { normalizarDominiosExcluidos } from "../core/escenario.js?v=40";
-import { losDominios } from "../core/presentacion.js?v=40";
+import { normalizarDominiosExcluidos } from "../core/escenario.js?v=41";
+import { losDominios } from "../core/presentacion.js?v=41";
 
 import {
   DOMAINS,
@@ -28,13 +28,13 @@ import {
   primerDominioQueAplica,
   state,
   syncActiveDomainState,
-} from "./estado.js?v=40";
+} from "./estado.js?v=41";
 
-import { abrirDialogo, showNotice } from "./avisos.js?v=40";
-import { avanceDeDominio, renderDomainSwitcher, switchDomain } from "./dominios.js?v=40";
-import { enEscenarioCompartido } from "./firebase.js?v=40";
-import { persistDominiosExcluidos } from "./persistencia.js?v=40";
-import { repintarTodo } from "./repintado.js?v=40";
+import { abrirDialogo, showNotice } from "./avisos.js?v=41";
+import { avanceDeDominio, renderDomainSwitcher, switchDomain } from "./dominios.js?v=41";
+import { enEscenarioCompartido } from "./firebase.js?v=41";
+import { persistDominiosExcluidos } from "./persistencia.js?v=41";
+import { repintarTodo } from "./repintado.js?v=41";
 
 
 /** Para quien, en una frase: el nombre del cliente si lo hay. */

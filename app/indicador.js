@@ -12,10 +12,10 @@
  * herramienta.
  */
 
-import { els } from "./estado.js?v=40";
-import { showNotice } from "./avisos.js?v=40";
-import { enEscenarioCompartido } from "./firebase.js?v=40";
-import { ocultarConSalida } from "./movimiento.js?v=40";
+import { els } from "./estado.js?v=41";
+import { showNotice } from "./avisos.js?v=41";
+import { enEscenarioCompartido } from "./firebase.js?v=41";
+import { ocultarConSalida } from "./movimiento.js?v=41";
 
 
 // Para retirar el chip de guardado cuando el estado ya no pide nada.

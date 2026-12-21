@@ -12,8 +12,8 @@
  * hayGuardadosPendientes() para frenar el cierre.
  */
 
-import { LIMITES_DE_TEXTO, recortarAlLimite } from "../core/escenario.js?v=40";
-import { persistItemChange } from "./persistencia.js?v=40";
+import { LIMITES_DE_TEXTO, recortarAlLimite } from "../core/escenario.js?v=41";
+import { persistItemChange } from "./persistencia.js?v=41";
 
 
 const GUARDADO_DIFERIDO_MS = 600;

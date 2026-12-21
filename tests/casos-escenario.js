@@ -29,7 +29,7 @@ import {
   normalizarProximosPasos,
   recortarAlLimite,
   revisarEscenario,
-} from "../core/escenario.js?v=40";
+} from "../core/escenario.js?v=41";
 
 
 /** Serializador de objetivos de mentira: aqui solo importa que se le llame. */

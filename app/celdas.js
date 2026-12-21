@@ -15,17 +15,17 @@
  * las pedia prestadas el modal del Roadmap; con la pestana IA ya son tres sitios.
  */
 
-import { average, getMaturityLevelNumber, priorityFromGap } from "../core/calculo.js?v=40";
+import { average, getMaturityLevelNumber, priorityFromGap } from "../core/calculo.js?v=41";
 import {
   escapeAttr,
   escapeHtml,
   formatMedia,
   priorityColor,
-} from "../core/presentacion.js?v=40";
-import { pieDeFuente } from "./biblioteca.js?v=40";
-import { LEVERS, els, state } from "./estado.js?v=40";
-import { getScopedItems } from "./filtros.js?v=40";
-import { repintarConMovimiento } from "./movimiento.js?v=40";
+} from "../core/presentacion.js?v=41";
+import { pieDeFuente } from "./biblioteca.js?v=41";
+import { LEVERS, els, state } from "./estado.js?v=41";
+import { getScopedItems } from "./filtros.js?v=41";
+import { repintarConMovimiento } from "./movimiento.js?v=41";
 
 
 export function buildFilteredEmptyState() {

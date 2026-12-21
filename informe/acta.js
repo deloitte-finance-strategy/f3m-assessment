@@ -26,7 +26,7 @@ import {
   normalizeTargetValue,
   ordenarPorPrioridadYGap,
   resumenGlobal,
-} from "../core/calculo.js?v=40";
+} from "../core/calculo.js?v=41";
 import {
   CALOR_SIN_DATO,
   COLOR_DE_PALANCA,
@@ -35,8 +35,8 @@ import {
   formatMedia,
   formatNumber,
   priorityColor,
-} from "../core/presentacion.js?v=40";
-import { PALETA } from "./estilos.js?v=40";
+} from "../core/presentacion.js?v=41";
+import { PALETA } from "./estilos.js?v=41";
 import {
   NIVELES_DE_LA_RUBRICA,
   capacidadesDePreparacion,
@@ -44,7 +44,7 @@ import {
   logoDelDocumento,
   tituloDelDocumento,
   tituloDelDocumentoHtml,
-} from "./preparacion.js?v=40";
+} from "./preparacion.js?v=41";
 
 
 /** Cuantas subcapacidades lleva la portada en «Dónde está la mayor distancia». */
