@@ -1,6 +1,6 @@
 /**
  * Pruebas de core/propuesta.js y de informe/instrucciones.js: lo que se le
- * pide a Copilot y como se lee lo que contesta.
+ * pide a la IA y como se lee lo que contesta.
  *
  * Lo que se pega viene de un chat, y llega como llega: con texto delante, sin
  * las comillas del bloque, partido en dos, con comillas tipograficas. Cada una
@@ -9,20 +9,46 @@
 
 import {
   FORMATO_DE_PROPUESTA,
+  NOMBRE_DE_LA_IA,
   bloquesDePropuesta,
   codigoDe,
   compararFila,
   leerPropuesta,
   notaCombinada,
   seAceptaDeGolpe,
-} from "../core/propuesta.js?v=39";
+} from "../core/propuesta.js?v=40";
 import {
   ejemploDeRespuesta,
-  instruccionesParaCopilot,
-  mensajeParaCopilot,
+  instruccionesParaLaIa,
+  mensajeParaLaIa,
   nombreDeLasInstrucciones,
-} from "../informe/instrucciones.js?v=39";
-import { RUBRICA_GENERAL } from "../informe/preparacion.js?v=39";
+} from "../informe/instrucciones.js?v=40";
+import { RUBRICA_GENERAL } from "../informe/preparacion.js?v=40";
+
+
+const RAIZ = new URL("../", import.meta.url);
+
+
+/** Lee un archivo de texto del repositorio, en Node y en el navegador. */
+async function leerTexto(nombre) {
+  const url = new URL(nombre, RAIZ);
+
+  if (typeof window === "undefined") {
+    const { readFileSync } = await import("node:fs");
+    return readFileSync(url, "utf8");
+  }
+
+  const respuesta = await fetch(url);
+
+  if (!respuesta.ok) {
+    throw new Error(`No se pudo leer ${nombre}: ${respuesta.status}`);
+  }
+
+  return respuesta.text();
+}
+
+
+const indexHtml = await leerTexto("index.html");
 
 
 const DOMINIO = { id: "fpa", label: "FP&A", title: "Planificación y análisis financiero / FP&A" };
@@ -90,7 +116,7 @@ const leer = (texto) => leerPropuesta(texto, { dominio: "fpa", items: ITEMS });
 
 export const casos = [
   {
-    grupo: "Propuesta de Copilot · leerla",
+    grupo: "Propuesta de la IA · leerla",
     nombre: "encuentra el bloque al final de la respuesta, con o sin las comillas del código",
     ejecutar: (t) => {
       const json = bloque([fila("fpa-1-2", { procesos: 3 })]);
@@ -103,7 +129,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · leerla",
+    grupo: "Propuesta de la IA · leerla",
     nombre: "dice por qué no se puede leer, sin confundir los casos",
     ejecutar: (t) => {
       t.igual(leer("").motivo, "vacio", "nada pegado");
@@ -119,7 +145,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · leerla",
+    grupo: "Propuesta de la IA · leerla",
     nombre: "admite lo que mete un chat o un Word al copiar",
     ejecutar: (t) => {
       const json = bloque([fila("fpa-1-2", { procesos: 3 })]);
@@ -134,8 +160,8 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · leerla",
-    nombre: "junta dos bloques si Copilot lo partió, y una llave en una cita no lo confunde",
+    grupo: "Propuesta de la IA · leerla",
+    nombre: "junta dos bloques si la IA lo partió, y una llave en una cita no lo confunde",
     ejecutar: (t) => {
       const primero = bloque([fila("fpa-1-1", { procesos: 2 })]);
       const segundo = bloque([fila("fpa-2-1", { tecnologia: 4 }, { nota: "Usan {Power BI} y un PDF." })]);
@@ -148,7 +174,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · leerla",
+    grupo: "Propuesta de la IA · leerla",
     nombre: "lo que no vale se deja fuera y se dice, sin corregirlo en silencio",
     ejecutar: (t) => {
       const leido = leer(bloque([
@@ -177,7 +203,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · leerla",
+    grupo: "Propuesta de la IA · leerla",
     nombre: "reconoce la subcapacidad por el prefijo de su nombre si falta el id",
     ejecutar: (t) => {
       const leido = leer(bloque([{ subcapacidad: "2.1 Cuadros de mando", scores: { procesos: 2 } }]));
@@ -189,7 +215,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · leerla",
+    grupo: "Propuesta de la IA · leerla",
     nombre: "recorta los textos larguísimos y quita lo que no se ve",
     ejecutar: (t) => {
       const leido = leer(bloque([fila("fpa-1-2", { procesos: 3 }, {
@@ -214,7 +240,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · compararla",
+    grupo: "Propuesta de la IA · compararla",
     nombre: "cada palanca: nueva, cambia, coincide o sin propuesta",
     ejecutar: (t) => {
       const comparacion = compararFila(fila("fpa-1-1", { procesos: 2, tecnologia: 1, organizacion: 3 }), ITEMS[0]);
@@ -230,7 +256,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · compararla",
+    grupo: "Propuesta de la IA · compararla",
     nombre: "la fila entera: nueva, completa, coincide o sin información",
     ejecutar: (t) => {
       t.igual(compararFila(fila("fpa-1-2", { procesos: 3 }), ITEMS[1]).clase, "nueva", "estaba entera sin puntuar");
@@ -247,7 +273,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · compararla",
+    grupo: "Propuesta de la IA · compararla",
     nombre: "la nota se añade a la que hay, nunca la sustituye",
     ejecutar: (t) => {
       t.igual(notaCombinada("", "Nueva.").texto, "Nueva.", "sin nota previa");
@@ -266,7 +292,7 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · compararla",
+    grupo: "Propuesta de la IA · compararla",
     nombre: "de golpe solo se acepta lo de confianza alta que no pisa nada ni tiene avisos",
     ejecutar: (t) => {
       const nueva = fila("fpa-1-2", { procesos: 3 });
@@ -277,7 +303,7 @@ export const casos = [
 
       const conAviso = { ...nueva, incoherencias: [{ tipo: "contradiccion-entre-personas" }] };
 
-      t.igual(seAceptaDeGolpe(conAviso, compararFila(conAviso, ITEMS[1])), false, "con un aviso de Copilot");
+      t.igual(seAceptaDeGolpe(conAviso, compararFila(conAviso, ITEMS[1])), false, "con un aviso de la IA");
 
       const pisa = fila("fpa-1-1", { tecnologia: 1 });
 
@@ -289,12 +315,14 @@ export const casos = [
     },
   },
   {
-    grupo: "Propuesta de Copilot · las instrucciones",
+    grupo: "Propuesta de la IA · las instrucciones",
     nombre: "llevan cada subcapacidad con lo puntuado y las notas, y la escala de la rúbrica",
     ejecutar: (t) => {
-      const texto = instruccionesParaCopilot({ dominio: DOMINIO, items: ITEMS });
+      const texto = instruccionesParaLaIa({ dominio: DOMINIO, items: ITEMS });
 
-      t.igual(texto.startsWith("# F3M · Instrucciones para Copilot · FP&A"), true, "el título");
+      t.igual(texto.startsWith(`# F3M · Instrucciones para ${NOMBRE_DE_LA_IA} · FP&A`), true, "el título");
+      t.igual(texto.includes(`En ${NOMBRE_DE_LA_IA}, con la cuenta de Deloitte`), true, "con su nombre en cómo se usa");
+      t.igual(texto.includes("Copilot"), false, "y sin el nombre de antes");
       t.igual(texto.includes("#### `fpa-1-1` · 1.1 Gobierno del presupuesto"), true, "cada subcapacidad con su id");
       t.igual(texto.includes("- **Puntuación actual**: Procesos 2 · Tecnología 2 · Organización sin puntuar"), true, "lo puntuado");
       t.igual(texto.includes("- **Notas actuales del equipo**: Cada área entrega en su formato. / Revisar RACI."), true, "las notas, en una línea");
@@ -304,14 +332,14 @@ export const casos = [
       t.igual(texto.includes("### Capacidad: Reporting"), true, "agrupadas por capacidad");
       t.igual(texto.includes("cuenta de Deloitte (nunca con una personal)"), true, "con qué cuenta");
       t.igual(nombreDeLasInstrucciones(DOMINIO), "F3M-instrucciones-fpa.md", "el nombre del archivo");
-      t.igual(texto.includes(mensajeParaCopilot(DOMINIO)), true, "y el mensaje que se escribe en Copilot");
+      t.igual(texto.includes(mensajeParaLaIa(DOMINIO)), true, "y el mensaje que se escribe en la IA");
     },
   },
   {
-    grupo: "Propuesta de Copilot · las instrucciones",
+    grupo: "Propuesta de la IA · las instrucciones",
     nombre: "el ejemplo que llevan se lee sin un solo problema",
     ejecutar: (t) => {
-      const texto = instruccionesParaCopilot({ dominio: DOMINIO, items: ITEMS });
+      const texto = instruccionesParaLaIa({ dominio: DOMINIO, items: ITEMS });
       const leido = leer(texto);
 
       t.igual(leido.ok, true, "las instrucciones mismas se leen como propuesta");
@@ -321,6 +349,18 @@ export const casos = [
       t.igual(leido.filas[0].evidencias.length, 1, "la evidencia");
       t.igual(leido.filas[0].incoherencias[0].tipo, "puntuacion-vs-sesion", "y la incoherencia");
       t.igual(ejemploDeRespuesta(DOMINIO, ITEMS).formato, FORMATO_DE_PROPUESTA, "el formato es el que se lee");
+    },
+  },
+  {
+    grupo: "Propuesta de la IA · su nombre",
+    nombre: "index.html dice el mismo nombre que la herramienta, y ninguno anterior",
+    ejecutar: (t) => {
+      const nombres = [...indexHtml.matchAll(/<span data-nombre-de-la-ia>([^<]*)<\/span>/g)].map((m) => m[1]);
+      const visible = indexHtml.replace(/<!--[\s\S]*?-->/g, "");
+
+      t.igual(nombres.length >= 4, true, "el menú, los dos pasos y la tabla llevan el nombre");
+      t.igual(nombres.every((nombre) => nombre === NOMBRE_DE_LA_IA), true, `todos dicen «${NOMBRE_DE_LA_IA}»`);
+      t.igual(/Copilot|IA de Deloitte/.test(visible), false, "fuera de los comentarios no queda el nombre de antes");
     },
   },
 ];

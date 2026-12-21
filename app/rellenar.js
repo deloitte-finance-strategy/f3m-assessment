@@ -1,5 +1,7 @@
 /**
- * «Sesión → Rellenar desde la grabación»: lo que propone Copilot, fila a fila.
+ * «Sesión → Rellenar desde la grabación»: lo que propone la IA, fila a fila.
+ * En pantalla se llama NOMBRE_DE_LA_IA («Deloitte AI»); por debajo es Copilot
+ * con la cuenta de Deloitte.
  *
  * La herramienta no graba ni llama a ninguna IA. Prepara las instrucciones del
  * dominio abierto (informe/instrucciones.js), el consultor las lleva a Copilot
@@ -20,30 +22,31 @@
  * pegar desde Copilot.
  */
 
-import { avisosDeCoherencia, avisosParaLaTarjeta } from "../core/coherencia.js?v=39";
-import { toScore } from "../core/calculo.js?v=39";
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=39";
+import { avisosDeCoherencia, avisosParaLaTarjeta } from "../core/coherencia.js?v=40";
+import { toScore } from "../core/calculo.js?v=40";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=40";
 import {
   TIPOS_DE_INCOHERENCIA,
   codigoDe,
   compararFila,
   leerPropuesta,
+  NOMBRE_DE_LA_IA,
   seAceptaDeGolpe,
-} from "../core/propuesta.js?v=39";
+} from "../core/propuesta.js?v=40";
 import {
-  instruccionesParaCopilot,
-  mensajeParaCopilot,
+  instruccionesParaLaIa,
+  mensajeParaLaIa,
   nombreDeLasInstrucciones,
-} from "../informe/instrucciones.js?v=39";
+} from "../informe/instrucciones.js?v=40";
 
-import { atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=39";
-import { getActiveDomainConfig, switchDomain } from "./dominios.js?v=39";
-import { DOMAINS, LEVERS, dominioAplica, state } from "./estado.js?v=39";
-import { descargarArchivo } from "./exportar.js?v=39";
-import { enEscenarioCompartido } from "./firebase.js?v=39";
-import { copiarAlPortapapeles } from "./informe.js?v=39";
-import { getItemEvidenceText, getItemObjective, getItemQuestions } from "./subcapacidad.js?v=39";
-import { aplicarCambiosDeSubcapacidades } from "./vistas/assessment.js?v=39";
+import { atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=40";
+import { getActiveDomainConfig, switchDomain } from "./dominios.js?v=40";
+import { DOMAINS, LEVERS, dominioAplica, state } from "./estado.js?v=40";
+import { descargarArchivo } from "./exportar.js?v=40";
+import { enEscenarioCompartido } from "./firebase.js?v=40";
+import { copiarAlPortapapeles } from "./informe.js?v=40";
+import { getItemEvidenceText, getItemObjective, getItemQuestions } from "./subcapacidad.js?v=40";
+import { aplicarCambiosDeSubcapacidades } from "./vistas/assessment.js?v=40";
 
 
 /** domainId → { lectura, aceptadas: Map(itemId → { antes, despues }) } */
@@ -230,14 +233,14 @@ function mostrarPreparacion() {
 
   parte("#rellenarTitulo").textContent = `Rellenar ${dominio.label} desde la sesión`;
   parte("#rellenarSubtitulo").textContent = `${state.items.length} subcapacidades · `
-    + (puntuadas ? `${puntuadas} ya puntuadas: Copilot las contrasta con lo que se dijo` : "ninguna puntuada todavía");
+    + (puntuadas ? `${puntuadas} ya puntuadas: ${NOMBRE_DE_LA_IA} las contrasta con lo que se dijo` : "ninguna puntuada todavía");
 
   parte("[data-rellenar-instrucciones]").textContent = `Llevan las ${state.items.length} subcapacidades de ${dominio.label} `
     + "con sus niveles y preguntas, la escala de las tres palancas, lo ya puntuado con sus notas y el formato en que "
-    + "Copilot tiene que contestar.";
+    + `${NOMBRE_DE_LA_IA} tiene que contestar.`;
 
-  parte("#rellenarMensaje").textContent = mensajeParaCopilot(dominio);
-  parte("#rellenarPie").textContent = "La transcripción no pasa por esta herramienta: va solo a Copilot. "
+  parte("#rellenarMensaje").textContent = mensajeParaLaIa(dominio);
+  parte("#rellenarPie").textContent = `La transcripción no pasa por esta herramienta: va solo a ${NOMBRE_DE_LA_IA}. `
     + "Aquí llega lo que pegues, y se guarda solo lo que aceptes.";
   parte("[data-rellenar='descartar']").hidden = true;
 
@@ -257,7 +260,7 @@ function subcapacidadesParaLasInstrucciones() {
 
 
 function instrucciones() {
-  return instruccionesParaCopilot({
+  return instruccionesParaLaIa({
     dominio: getActiveDomainConfig(),
     items: subcapacidadesParaLasInstrucciones(),
   });
@@ -268,7 +271,7 @@ function descargarInstrucciones() {
   const dominio = getActiveDomainConfig();
 
   descargarArchivo(nombreDeLasInstrucciones(dominio), instrucciones(), "text/markdown;charset=utf-8");
-  anunciar(`Instrucciones descargadas: ${nombreDeLasInstrucciones(dominio)}. Adjúntalas en Copilot.`);
+  anunciar(`Instrucciones descargadas: ${nombreDeLasInstrucciones(dominio)}. Adjúntalas en ${NOMBRE_DE_LA_IA}.`);
 }
 
 
@@ -329,13 +332,13 @@ function explicarPorQueNo(lectura, dominio) {
   }
 
   const motivos = {
-    vacio: "Pega primero la respuesta de Copilot.",
+    vacio: `Pega primero la respuesta de ${NOMBRE_DE_LA_IA}.`,
     "sin-bloque": "No encuentro el bloque para la herramienta en lo que has pegado. Copia la respuesta entera de "
-      + "Copilot, con el bloque de código del final, y vuelve a pegarla.",
-    roto: "El bloque del final está incompleto: a veces Copilot corta las respuestas largas. Pídele «Repite solo el "
+      + `${NOMBRE_DE_LA_IA}, con el bloque de código del final, y vuelve a pegarla.`,
+    roto: `El bloque del final está incompleto: a veces ${NOMBRE_DE_LA_IA} corta las respuestas largas. Pídele «Repite solo el `
       + "bloque json, completo» y pega lo que conteste.",
-    "otro-formato": "Ese bloque es de otra versión de las instrucciones. Descarga las de ahora y vuelve a pedírselo a Copilot.",
-    "sin-subcapacidades": `Ninguna subcapacidad de la respuesta es de ${dominio.label}. Comprueba que en Copilot `
+    "otro-formato": `Ese bloque es de otra versión de las instrucciones. Descarga las de ahora y vuelve a pedírselo a ${NOMBRE_DE_LA_IA}.`,
+    "sin-subcapacidades": `Ninguna subcapacidad de la respuesta es de ${dominio.label}. Comprueba que en ${NOMBRE_DE_LA_IA} `
       + "se adjuntaron las instrucciones de este dominio.",
   };
 
@@ -426,7 +429,7 @@ function pintarRevision() {
     ...propuesta.lectura.ausentes.map((id) => state.items.find((item) => item.id === id)).filter(Boolean),
   ].sort((a, b) => state.items.indexOf(a) - state.items.indexOf(b));
 
-  parte("#rellenarTitulo").textContent = `Lo que propone Copilot para ${dominio.label}`;
+  parte("#rellenarTitulo").textContent = `Lo que propone ${NOMBRE_DE_LA_IA} para ${dominio.label}`;
   parte("#rellenarSubtitulo").textContent = `${conInformacion.length} de ${state.items.length} subcapacidades con información`
     + (sinInformacion.length ? ` · ${sinInformacion.length} sin información, que se quedan como están` : "");
 
@@ -452,7 +455,7 @@ function pintarRevision() {
 
   parte("#rellenarPie").textContent = "Nada se guarda hasta que lo aceptas. Lo aceptado se guarda como cualquier "
     + `puntuación, con su nota del taller${enEscenarioCompartido ? ", y lo ve todo el equipo del escenario" : ""}. `
-    + "En ámbar, lo que señala Copilot; en azul, lo que detectan las reglas de la herramienta.";
+    + `En ámbar, lo que señala ${NOMBRE_DE_LA_IA}; en azul, lo que detectan las reglas de la herramienta.`;
 
   restaurarFoco(foco);
 }
@@ -593,7 +596,7 @@ function incoherenciaHtml(incoherencia) {
 
   return `
     <div class="rellenar-aviso">
-      <b>${escapeHtml(TIPOS_DE_INCOHERENCIA[incoherencia.tipo] || "Aviso de Copilot")}.</b>
+      <b>${escapeHtml(TIPOS_DE_INCOHERENCIA[incoherencia.tipo] || `Aviso de ${NOMBRE_DE_LA_IA}`)}.</b>
       ${escapeHtml(detalle)}
     </div>
   `;
@@ -653,7 +656,7 @@ function filaHtml(entrada) {
           : `<span class="rellenar-confianza">Sin decir</span>`}
       </td>
       <td class="rellenar-sesion">
-        ${primera ? citaHtml(primera) : `<p class="rellenar-sin-cita">Copilot no ha dado ninguna cita.</p>`}
+        ${primera ? citaHtml(primera) : `<p class="rellenar-sin-cita">${escapeHtml(NOMBRE_DE_LA_IA)} no ha dado ninguna cita.</p>`}
         ${resto.length
           ? `<details class="rellenar-mas-citas"><summary>${resto.length === 1 ? "Otra cita" : `${resto.length} citas más`}</summary>${resto.map(citaHtml).join("")}</details>`
           : ""}
@@ -798,8 +801,8 @@ function descartar() {
 
 const ACCIONES = {
   descargar: descargarInstrucciones,
-  "copiar-instrucciones": () => copiar(instrucciones(), "Instrucciones copiadas. Si Copilot no las admite pegadas, descárgalas y adjúntalas."),
-  "copiar-mensaje": () => copiar(mensajeParaCopilot(getActiveDomainConfig()), "Mensaje copiado. Pégalo en Copilot con los tres archivos adjuntos."),
+  "copiar-instrucciones": () => copiar(instrucciones(), `Instrucciones copiadas. Si ${NOMBRE_DE_LA_IA} no las admite pegadas, descárgalas y adjúntalas.`),
+  "copiar-mensaje": () => copiar(mensajeParaLaIa(getActiveDomainConfig()), `Mensaje copiado. Pégalo en ${NOMBRE_DE_LA_IA} con los tres archivos adjuntos.`),
   revisar,
   "abrir-dominio": abrirOtroDominio,
   aceptar: aceptarUna,

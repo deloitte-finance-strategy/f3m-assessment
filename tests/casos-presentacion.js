@@ -19,7 +19,7 @@ import {
   formatMedia,
   formatNumber,
   losDominios,
-} from "../core/presentacion.js?v=39";
+} from "../core/presentacion.js?v=40";
 
 
 export const casos = [

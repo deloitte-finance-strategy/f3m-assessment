@@ -6,21 +6,21 @@
  * que el comentario tambien se escribe desde el Assessment.
  */
 
-import { ordenarPorPrioridadYGap } from "../../core/calculo.js?v=39";
-import { LIMITES_DE_TEXTO } from "../../core/escenario.js?v=39";
-import { escapeAttr, escapeHtml, formatMedia } from "../../core/presentacion.js?v=39";
-import { buildFilteredEmptyState, pintarResponsablesConocidos, priorityBadge } from "../celdas.js?v=39";
-import { STATUS_OPTIONS, els, state } from "../estado.js?v=39";
-import { getVisibleItems } from "../filtros.js?v=39";
-import { getUsuarioActual } from "../identidad.js?v=39";
-import { calculate } from "../metricas.js?v=39";
+import { ordenarPorPrioridadYGap } from "../../core/calculo.js?v=40";
+import { LIMITES_DE_TEXTO } from "../../core/escenario.js?v=40";
+import { escapeAttr, escapeHtml, formatMedia } from "../../core/presentacion.js?v=40";
+import { buildFilteredEmptyState, pintarResponsablesConocidos, priorityBadge } from "../celdas.js?v=40";
+import { STATUS_OPTIONS, els, state } from "../estado.js?v=40";
+import { getVisibleItems } from "../filtros.js?v=40";
+import { getUsuarioActual } from "../identidad.js?v=40";
+import { calculate } from "../metricas.js?v=40";
 import {
   actualizarContadorDeComentario,
   contadorDeComentario,
   guardarCampoAhora,
   programarGuardado,
-} from "../edicion.js?v=39";
-import { getAiDataForItem } from "../subcapacidad.js?v=39";
+} from "../edicion.js?v=40";
+import { getAiDataForItem } from "../subcapacidad.js?v=40";
 
 
 export function renderRoadmap() {

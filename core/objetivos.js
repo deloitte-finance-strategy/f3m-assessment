@@ -15,9 +15,9 @@ import {
   DEFAULT_TARGET_MATURITY,
   normalizeTargetValue,
   unique,
-} from "./calculo.js?v=39";
+} from "./calculo.js?v=40";
 
-import { capacidadVigente, normalizeMatchKey } from "./coincidencias.js?v=39";
+import { capacidadVigente, normalizeMatchKey } from "./coincidencias.js?v=40";
 
 
 /** Una entrada por capacidad, las tres palancas al objetivo por defecto. */

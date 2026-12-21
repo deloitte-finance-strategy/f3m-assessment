@@ -21,7 +21,7 @@
  * Sin filtros, como la parte global del informe, que es lo que resume.
  */
 
-import { normalizarLogo } from "../core/escenario.js?v=39";
+import { normalizarLogo } from "../core/escenario.js?v=40";
 import {
   COLOR_DE_PALANCA,
   MINIMO_DE_EJES_DE_UN_RADAR,
@@ -31,10 +31,10 @@ import {
   formatMedia,
   formatNumber,
   priorityColor,
-} from "../core/presentacion.js?v=39";
-import { PALETA, getEnhancedPdfReportStyles } from "./estilos.js?v=39";
-import { svgBullet } from "./graficos.js?v=39";
-import { kpisDeLaFuncionFinanciera, rejillaDeKpis, titularHtml } from "./secciones.js?v=39";
+} from "../core/presentacion.js?v=40";
+import { PALETA, getEnhancedPdfReportStyles } from "./estilos.js?v=40";
+import { svgBullet } from "./graficos.js?v=40";
+import { kpisDeLaFuncionFinanciera, rejillaDeKpis, titularHtml } from "./secciones.js?v=40";
 
 
 /** Cinco brechas: las que caben en la columna sin apretar la letra. */

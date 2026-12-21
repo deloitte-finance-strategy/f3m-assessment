@@ -33,7 +33,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 
 | Archivo | Rol | Líneas |
 |---|---|---|
-| `index.html` | Maquetación, `<template>` de la tarjeta de assessment, modales | 1.722 |
+| `index.html` | Maquetación, `<template>` de la tarjeta de assessment, modales | 1.723 |
 | `tema.js` | Resuelve tema y densidad **antes del primer pintado**. Síncrono en `<head>` | 59 |
 | `arranque.js` | Pide ya los tres JSON del arranque y **dice en pantalla si la aplicación no llega a arrancar**. Síncrono en `<head>` | 111 |
 | `sw.js` | **El service worker**: guarda la herramienta en el navegador para abrirla sin red | 172 |
@@ -72,7 +72,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `app/cierre.js` | **El cierre del taller**: la última pantalla del modo taller, con las cifras del acta | 224 |
 | `app/biblioteca.js` | **La biblioteca de IA**: la carga y el visor que abre «Más información» | 436 |
 | `app/coherencia.js` | **Los avisos de coherencia**: la franja de la tarjeta y la lista «Revisar antes del acta» | 257 |
-| `app/rellenar.js` | **Rellenar desde la grabación**: las instrucciones para Copilot y la revisión fila a fila | 858 |
+| `app/rellenar.js` | **Rellenar desde la grabación**: las instrucciones para la IA y la revisión fila a fila | 861 |
 | `app/vistas/overview.js` | Los nueve dominios a la vez. **La vista que no aplica filtros** | 421 |
 | `app/vistas/dashboard.js` | El dominio abierto: KPIs, titulares y tabla resumen | 228 |
 | `app/vistas/assessment.js` | Puntuar, con la captura y restauración de foco | 1.543 |
@@ -90,7 +90,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `core/busqueda.js` | Qué subcapacidades casan con lo que se escribe, y qué resaltar | 152 |
 | `core/biblioteca.js` | **Dónde está cada caso.** Referencias comprobadas, etiquetas y filtros | 510 |
 | `core/coherencia.js` | **Las reglas de coherencia** de una subcapacidad y sus umbrales | 220 |
-| `core/propuesta.js` | **Leer lo que contesta Copilot**: el bloque `f3m-propuesta-1`, compararlo y la nota | 595 |
+| `core/propuesta.js` | **Leer lo que contesta la IA**: el bloque `f3m-propuesta-1`, compararlo y la nota | 604 |
 | `informe/pdf.js` | **El informe.** Orquestador: qué diapositivas y en qué orden | 504 |
 | `informe/secciones.js` | Una función por diapositiva | 1.472 |
 | `informe/graficos.js` | Primitivas SVG puras: bullet, anillo, escala de madurez | 316 |
@@ -99,7 +99,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `informe/preparacion.js` | **La preparación del taller**: el documento que el cliente recibe antes | 664 |
 | `informe/acta.js` | **El acta del taller**: lo que el cliente recibe después, con lo puntuado y las notas | 798 |
 | `informe/resumen.js` | **El resumen de una página**: la función financiera en una diapositiva, para el comité | 573 |
-| `informe/instrucciones.js` | **Las instrucciones para Copilot** de un dominio, en Markdown | 210 |
+| `informe/instrucciones.js` | **Las instrucciones para la IA** de un dominio, en Markdown | 212 |
 | `tests/` | Pruebas de `core/`, de `informe/` y del espejo con las reglas | — |
 | `.github/workflows/` | CI: las pruebas y `check_domains_sync.py` en cada PR | — |
 | `data/domains.json` | **Fuente única de la lista de dominios** | — |
@@ -827,7 +827,7 @@ Un SVG con `viewBox` y `height: auto` mide lo que diga su proporción **por anch
 ocupa 4mm en una celda de tabla y 20mm en una tarjeta. Cada uso fija su altura en `estilos.js`; si
 se añade un gráfico nuevo, hay que fijársela también.
 
-### Rellenar desde la grabación, con Copilot
+### Rellenar desde la grabación, con Deloitte AI
 
 La idea de los socios: grabar la sesión en Teams y que, con la transcripción y el acta del
 facilitador, la herramienta se rellene sola. **Sin servidor y sin claves**: la IA es Copilot, con la
@@ -836,7 +836,7 @@ transcripción **nunca pasa por la herramienta**: es del cliente y va solo a Cop
 **Sesión → Rellenar desde la grabación** (`app/rellenar.js`), en dos pasos:
 
 - **Preparar.** «Descargar las instrucciones» baja `F3M-instrucciones-<dominio>.md`
-  (`instruccionesParaCopilot()` de `informe/instrucciones.js`): las subcapacidades del dominio
+  (`instruccionesParaLaIa()` de `informe/instrucciones.js`): las subcapacidades del dominio
   abierto con sus niveles, preguntas y documentación, la escala de `RUBRICA_GENERAL`, lo ya
   puntuado con sus notas y el formato de la respuesta. **Va como archivo y no para pegar**: el chat
   de Copilot corta lo largo, y FP&A son unos 31 KB. Se adjunta a Copilot con la transcripción en
@@ -858,6 +858,13 @@ nunca las sustituye, y si no cabe en el límite del campo no se toca nada (`nota
 puntuada** y sin ningún aviso, ni de Copilot ni de las reglas. Lo demás, una a una. Lo aceptado
 pasa por `aplicarCambiosDeSubcapacidades()` de `app/vistas/assessment.js`, que apunta cada
 palanca para Ctrl+Z y respeta la retención del filtro de prioridad, como puntuar a mano.
+
+**En pantalla la IA se llama «Deloitte AI»**, y el nombre vive en un solo sitio:
+`NOMBRE_DE_LA_IA` de `core/propuesta.js`, del que tiran la pantalla y las instrucciones. Ha
+cambiado dos veces —«IA de Deloitte», «Copilot» y ahora «Deloitte AI»—, y por debajo sigue siendo
+Copilot con la cuenta de Deloitte. `index.html` lo lleva en sus `<span data-nombre-de-la-ia>`, y
+`tests/casos-propuesta.js` comprueba que digan lo mismo y que fuera de los comentarios no quede
+ningún nombre de antes: cambiarlo es esa constante y esos `span`.
 
 **La propuesta vive solo en memoria**, por dominio, mientras la pestaña esté abierta: ni en
 `localStorage` ni en Firebase. Cerrar el diálogo y volver a abrirlo la conserva; recargar la
@@ -1191,7 +1198,7 @@ con `database.rules.json`, el formato de presentación, la exportación a CSV y 
 primitivas SVG y la lectura de las medidas de desborde—, la preparación del taller, con su rúbrica
 comparada con la de `index.html`, el acta, con sus cifras comparadas con las del Dashboard, el
 resumen de una página, con las suyas comparadas con las del panorama del informe, las reglas de
-coherencia a un lado y otro de cada umbral, y la lectura de la respuesta de Copilot —lo que se
+coherencia a un lado y otro de cada umbral, y la lectura de la respuesta de la IA —lo que se
 tolera, lo que se rechaza y que el ejemplo de las propias instrucciones se lee sin un problema—.
 
 - **En el navegador**: con el servidor en marcha, abrir `http://localhost:8000/tests/`. Es la forma

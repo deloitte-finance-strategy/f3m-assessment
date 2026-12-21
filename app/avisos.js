@@ -8,9 +8,9 @@
  * palabra antes de borrar el trabajo de nueve dominios.
  */
 
-import { els } from "./estado.js?v=39";
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=39";
-import { ocultarConSalida } from "./movimiento.js?v=39";
+import { els } from "./estado.js?v=40";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=40";
+import { ocultarConSalida } from "./movimiento.js?v=40";
 
 
 /**

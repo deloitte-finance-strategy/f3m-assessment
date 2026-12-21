@@ -16,10 +16,10 @@
  * hoistean las funciones es una trampa para quien lo toque manana.
  */
 
-import { COLOR_DE_PALANCA } from "../core/presentacion.js?v=39";
-import { MODO_PRESENTACION_KEY, TEMA_KEY, els } from "./estado.js?v=39";
-import { escribirAlmacenamiento, leerAlmacenamiento } from "./almacenamiento.js?v=39";
-import { repintarTodo } from "./repintado.js?v=39";
+import { COLOR_DE_PALANCA } from "../core/presentacion.js?v=40";
+import { MODO_PRESENTACION_KEY, TEMA_KEY, els } from "./estado.js?v=40";
+import { escribirAlmacenamiento, leerAlmacenamiento } from "./almacenamiento.js?v=40";
+import { repintarTodo } from "./repintado.js?v=40";
 
 
 

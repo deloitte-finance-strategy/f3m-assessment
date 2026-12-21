@@ -16,7 +16,7 @@ import {
   normalizeMatchKey,
   subcapacidadVigente,
   toSavedItemsArray,
-} from "../core/coincidencias.js?v=39";
+} from "../core/coincidencias.js?v=40";
 
 
 const CARGADOS = [

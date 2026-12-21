@@ -11,13 +11,13 @@
  * existe para impedir.
  */
 
-import { escapeAttr, escapeHtml, formatMedia, formatNumber } from "../../core/presentacion.js?v=39";
+import { escapeAttr, escapeHtml, formatMedia, formatNumber } from "../../core/presentacion.js?v=40";
 
-import { LEVERS, els, expandedHeatmapCapabilities, state } from "../estado.js?v=39";
-import { agregarPorCapacidad } from "../metricas.js?v=39";
-import { getScopedItems } from "../filtros.js?v=39";
-import { buildFilteredEmptyState, gapClass, heatScoreCell, priorityBadge } from "../celdas.js?v=39";
-import { entrar, sinMovimiento } from "../movimiento.js?v=39";
+import { LEVERS, els, expandedHeatmapCapabilities, state } from "../estado.js?v=40";
+import { agregarPorCapacidad } from "../metricas.js?v=40";
+import { getScopedItems } from "../filtros.js?v=40";
+import { buildFilteredEmptyState, gapClass, heatScoreCell, priorityBadge } from "../celdas.js?v=40";
+import { entrar, sinMovimiento } from "../movimiento.js?v=40";
 
 
 /**

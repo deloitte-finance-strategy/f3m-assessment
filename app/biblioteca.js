@@ -24,15 +24,15 @@ import {
   normalizarBiblioteca,
   ubicacionDeFuente,
   urlDeDocumento,
-} from "../core/biblioteca.js?v=39";
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=39";
+} from "../core/biblioteca.js?v=40";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=40";
 import {
   SELECTOR_DE_MODAL_ABIERTO,
   atraparFoco,
   showNotice,
   updateModalOpenState,
-} from "./avisos.js?v=39";
-import { BIBLIOTECA, BIBLIOTECA_URL, CASOS_DE_IA, els, pedirDatosDelArranque } from "./estado.js?v=39";
+} from "./avisos.js?v=40";
+import { BIBLIOTECA, BIBLIOTECA_URL, CASOS_DE_IA, els, pedirDatosDelArranque } from "./estado.js?v=40";
 
 
 /**

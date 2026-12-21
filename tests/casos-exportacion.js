@@ -17,7 +17,7 @@ import {
   hojaDePortada,
   hojasDeDatos,
   toCsv,
-} from "../core/exportacion.js?v=39";
+} from "../core/exportacion.js?v=40";
 
 
 /** Una capacidad agregada, en la forma que devuelve agregarPorCapacidad(). */

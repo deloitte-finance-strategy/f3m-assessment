@@ -22,8 +22,8 @@
  * para lo que es geometria de verdad.
  */
 
-import { colorDeCalor, escapeHtml, formatMedia, formatNumber } from "../core/presentacion.js?v=39";
-import { PALETA } from "./estilos.js?v=39";
+import { colorDeCalor, escapeHtml, formatMedia, formatNumber } from "../core/presentacion.js?v=40";
+import { PALETA } from "./estilos.js?v=40";
 
 
 /** Coordenada legible: 2 decimales bastan y evitan cadenas de 17 cifras. */

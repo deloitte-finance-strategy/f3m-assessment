@@ -19,9 +19,9 @@ import {
   calcularMetricas,
   normalizeTargetValue,
   unique,
-} from "../core/calculo.js?v=39";
+} from "../core/calculo.js?v=40";
 
-import { DOMAINS, LEVERS, state } from "./estado.js?v=39";
+import { DOMAINS, LEVERS, state } from "./estado.js?v=40";
 
 
 /**

@@ -17,8 +17,8 @@
  * UMBRALES_DE_COHERENCIA, para que cambiarlos sea tocar un numero.
  */
 
-import { PALANCAS, average, toScore } from "./calculo.js?v=39";
-import { formatMedia } from "./presentacion.js?v=39";
+import { PALANCAS, average, toScore } from "./calculo.js?v=40";
+import { formatMedia } from "./presentacion.js?v=40";
 
 
 export const UMBRALES_DE_COHERENCIA = Object.freeze({

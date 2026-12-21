@@ -1,6 +1,8 @@
 /**
- * Las instrucciones para Copilot: lo que se le adjunta junto con la
- * transcripcion de la sesion y el acta del facilitador.
+ * Las instrucciones para la IA: lo que se le adjunta junto con la
+ * transcripcion de la sesion y el acta del facilitador. En pantalla se llama
+ * NOMBRE_DE_LA_IA («Deloitte AI»); por debajo es Copilot con la cuenta de
+ * Deloitte.
  *
  * Es el otro lado de core/propuesta.js. Aqui se le explica a la IA que tiene
  * que hacer y en que formato contestar; alli se lee lo que contesta. Los dos
@@ -20,19 +22,19 @@
  * «Criterios F3M», la preparacion y la guia del modo taller.
  */
 
-import { PALANCAS, toScore } from "../core/calculo.js?v=39";
-import { CONFIANZAS, FORMATO_DE_PROPUESTA, TIPOS_DE_INCOHERENCIA } from "../core/propuesta.js?v=39";
-import { QUE_MIDE, RUBRICA_GENERAL } from "./preparacion.js?v=39";
+import { PALANCAS, toScore } from "../core/calculo.js?v=40";
+import { CONFIANZAS, FORMATO_DE_PROPUESTA, NOMBRE_DE_LA_IA, TIPOS_DE_INCOHERENCIA } from "../core/propuesta.js?v=40";
+import { QUE_MIDE, RUBRICA_GENERAL } from "./preparacion.js?v=40";
 
 
-/** El nombre del archivo que se descarga y que se nombra en el mensaje para Copilot. */
+/** El nombre del archivo que se descarga y que se nombra en el mensaje para la IA. */
 export function nombreDeLasInstrucciones(dominio) {
   return `F3M-instrucciones-${dominio.id}.md`;
 }
 
 
-/** Lo que se escribe en Copilot junto a los tres adjuntos. */
-export function mensajeParaCopilot(dominio) {
+/** Lo que se escribe en la IA junto a los tres adjuntos. */
+export function mensajeParaLaIa(dominio) {
   return `Sigue las instrucciones del archivo ${nombreDeLasInstrucciones(dominio)} con la transcripción y el acta que adjunto.`;
 }
 
@@ -138,16 +140,16 @@ export function ejemploDeRespuesta(dominio, items) {
  * con sus campos ya leidos: objetivo, preguntas (lista), evidencias (texto),
  * maturity, scores y comentario.
  */
-export function instruccionesParaCopilot({ dominio, items }) {
+export function instruccionesParaLaIa({ dominio, items }) {
   const n = items.length;
   const tipos = Object.keys(TIPOS_DE_INCOHERENCIA);
   const ejemplo = JSON.stringify(ejemploDeRespuesta(dominio, items), null, 2);
 
-  return `# F3M · Instrucciones para Copilot · ${dominio.label}
+  return `# F3M · Instrucciones para ${NOMBRE_DE_LA_IA} · ${dominio.label}
 
-> **Cómo se usa.** En Copilot, con la cuenta de Deloitte (nunca con una personal), abre una conversación nueva y adjunta tres archivos:
+> **Cómo se usa.** En ${NOMBRE_DE_LA_IA}, con la cuenta de Deloitte (nunca con una personal), abre una conversación nueva y adjunta tres archivos:
 > este, la transcripción de la sesión en Word (en Teams, la grabación de la reunión → Transcripción → Descargar como .docx) y el acta o las notas del facilitador.
-> Después escribe: «${mensajeParaCopilot(dominio)}».
+> Después escribe: «${mensajeParaLaIa(dominio)}».
 > Lo que conteste se pega en la herramienta, en «Sesión → Rellenar desde la grabación». Nada se guarda hasta que el equipo lo acepta.
 
 ## Tu papel

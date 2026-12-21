@@ -14,23 +14,23 @@
  * rama intacta en vez de desaparecer para todo el equipo.
  */
 
-import { DEFAULT_TARGET_MATURITY, normalizeTargetValue } from "../core/calculo.js?v=39";
-import { serializeTargetsForFirebase } from "../core/objetivos.js?v=39";
-import { dominiosExcluidosParaGuardar } from "../core/escenario.js?v=39";
+import { DEFAULT_TARGET_MATURITY, normalizeTargetValue } from "../core/calculo.js?v=40";
+import { serializeTargetsForFirebase } from "../core/objetivos.js?v=40";
+import { dominiosExcluidosParaGuardar } from "../core/escenario.js?v=40";
 
-import { STORAGE_KEY, state, syncActiveDomainState } from "./estado.js?v=39";
-import { escribirAlmacenamiento } from "./almacenamiento.js?v=39";
-import { ocultarAviso, showNotice } from "./avisos.js?v=39";
+import { STORAGE_KEY, state, syncActiveDomainState } from "./estado.js?v=40";
+import { escribirAlmacenamiento } from "./almacenamiento.js?v=40";
+import { ocultarAviso, showNotice } from "./avisos.js?v=40";
 import {
   conLimiteDeEspera,
   conectarFirebase,
   enEscenarioCompartido,
   getConexion,
-} from "./firebase.js?v=39";
-import { getUsuarioActual, inicializarIdentidad, marcaDeAutoria } from "./identidad.js?v=39";
-import { repintarTodo } from "./repintado.js?v=39";
-import { populateCapacityFilter } from "./filtros.js?v=39";
-import { anotarCambioLocal } from "./copias.js?v=39";
+} from "./firebase.js?v=40";
+import { getUsuarioActual, inicializarIdentidad, marcaDeAutoria } from "./identidad.js?v=40";
+import { repintarTodo } from "./repintado.js?v=40";
+import { populateCapacityFilter } from "./filtros.js?v=40";
+import { anotarCambioLocal } from "./copias.js?v=40";
 
 import {
   hayCanalDeVuelta,
@@ -38,14 +38,14 @@ import {
   marcarEscrituraCorrecta,
   marcarFalloDeSincronia,
   updateSaveStatus,
-} from "./indicador.js?v=39";
+} from "./indicador.js?v=40";
 
 import {
   applyScenarioPayload,
   buildScenarioPayload,
   getStoredScenario,
   sanitizeScenarioForFirebase,
-} from "./escenario.js?v=39";
+} from "./escenario.js?v=40";
 
 
 

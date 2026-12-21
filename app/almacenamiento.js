@@ -11,8 +11,8 @@
  * ignorar.
  */
 
-import { scenarioId } from "./estado.js?v=39";
-import { showNotice } from "./avisos.js?v=39";
+import { scenarioId } from "./estado.js?v=40";
+import { showNotice } from "./avisos.js?v=40";
 
 
 /**

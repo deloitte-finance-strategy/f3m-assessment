@@ -24,9 +24,18 @@
  * guarda la aplicacion por el camino de siempre.
  */
 
-import { PALANCAS, toScore } from "./calculo.js?v=39";
-import { LIMITES_DE_TEXTO } from "./escenario.js?v=39";
+import { PALANCAS, toScore } from "./calculo.js?v=40";
+import { LIMITES_DE_TEXTO } from "./escenario.js?v=40";
 
+
+/**
+ * Como se llama la IA en pantalla y en las instrucciones. Por debajo es
+ * Copilot con la cuenta de Deloitte, pero el nombre ha cambiado dos veces
+ * («IA de Deloitte», «Copilot» y ahora «Deloitte AI»), asi que vive aqui y en
+ * nada mas: index.html lo lleva en sus [data-nombre-de-la-ia], y
+ * tests/casos-propuesta.js comprueba que digan lo mismo.
+ */
+export const NOMBRE_DE_LA_IA = "Deloitte AI";
 
 export const FORMATO_DE_PROPUESTA = "f3m-propuesta-1";
 
