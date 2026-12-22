@@ -11,16 +11,16 @@
  * getUsuarioActual(), que ademas deja claro que puede ser null.
  */
 
-import { NOMBRE_STORAGE_KEY, els } from "./estado.js?v=39";
+import { NOMBRE_STORAGE_KEY, els } from "./estado.js?v=40";
 import {
   borrarDeAlmacenamiento,
   escribirAlmacenamiento,
   leerAlmacenamiento,
-} from "./almacenamiento.js?v=39";
-import { abrirDialogo, showNotice } from "./avisos.js?v=39";
-import { conLimiteDeEspera, conectarFirebase, enEscenarioCompartido } from "./firebase.js?v=39";
-import { marcarFalloDeSincronia } from "./indicador.js?v=39";
-import { repintarTodo } from "./repintado.js?v=39";
+} from "./almacenamiento.js?v=40";
+import { abrirDialogo, showNotice } from "./avisos.js?v=40";
+import { conLimiteDeEspera, conectarFirebase, enEscenarioCompartido } from "./firebase.js?v=40";
+import { marcarFalloDeSincronia } from "./indicador.js?v=40";
+import { repintarTodo } from "./repintado.js?v=40";
 
 
 // Identidad de quien edita. Queda a null si la autenticación no está disponible:

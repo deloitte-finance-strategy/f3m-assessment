@@ -10,10 +10,10 @@
  * Por eso se reduce antes: una foto de 4 MB no puede viajar en cada escritura.
  */
 
-import { FORMATOS_DE_LOGO, LIMITE_DE_LOGO, normalizarLogo } from "../core/escenario.js?v=39";
-import { showNotice } from "./avisos.js?v=39";
-import { persistLogo } from "./persistencia.js?v=39";
-import { state } from "./estado.js?v=39";
+import { FORMATOS_DE_LOGO, LIMITE_DE_LOGO, normalizarLogo } from "../core/escenario.js?v=40";
+import { showNotice } from "./avisos.js?v=40";
+import { persistLogo } from "./persistencia.js?v=40";
+import { state } from "./estado.js?v=40";
 
 
 /** Lo mas grande que hace falta: en la portada ocupa unos 50 x 20 mm. */

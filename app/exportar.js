@@ -10,12 +10,12 @@
  * Vivia en app.js. Salio de ahi al nacer el Excel, porque lo nuevo nace en app/.
  */
 
-import { agregarPorCapacidad, agregarPorDominio, calculate } from "./metricas.js?v=39";
-import { els, state } from "./estado.js?v=39";
-import { getActiveDomainConfig } from "./dominios.js?v=39";
-import { getActiveFilters, getScopeSummary, getScopedItems } from "./filtros.js?v=39";
-import { getDominiosDelOverview } from "./vistas/overview.js?v=39";
-import { showNotice } from "./avisos.js?v=39";
+import { agregarPorCapacidad, agregarPorDominio, calculate } from "./metricas.js?v=40";
+import { els, state } from "./estado.js?v=40";
+import { getActiveDomainConfig } from "./dominios.js?v=40";
+import { getActiveFilters, getScopeSummary, getScopedItems } from "./filtros.js?v=40";
+import { getDominiosDelOverview } from "./vistas/overview.js?v=40";
+import { showNotice } from "./avisos.js?v=40";
 
 import {
   filasDeResumen,
@@ -24,10 +24,10 @@ import {
   hojaDePortada,
   hojasDeDatos,
   toCsv,
-} from "../core/exportacion.js?v=39";
+} from "../core/exportacion.js?v=40";
 
-import { crearLibro } from "../core/xlsx.js?v=39";
-import { enLetra, fechaLegible, fechaParaArchivo, losDominios } from "../core/presentacion.js?v=39";
+import { crearLibro } from "../core/xlsx.js?v=40";
+import { enLetra, fechaLegible, fechaParaArchivo, losDominios } from "../core/presentacion.js?v=40";
 
 
 const TIPO_XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";

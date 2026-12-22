@@ -21,9 +21,9 @@ import {
   DEFAULT_TARGET_MATURITY,
   normalizeTargetValue,
   toScore,
-} from "./calculo.js?v=39";
+} from "./calculo.js?v=40";
 
-import { serializeTargetsForFirebase } from "./objetivos.js?v=39";
+import { serializeTargetsForFirebase } from "./objetivos.js?v=40";
 
 
 

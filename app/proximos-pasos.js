@@ -13,12 +13,12 @@
  * Pinta y guarda. Cuando se enseña lo decide app/taller.js.
  */
 
-import { LIMITES_DE_PASO, MAXIMO_DE_PASOS, normalizarPaso } from "../core/escenario.js?v=39";
-import { escapeAttr, escapeHtml, formatNumber } from "../core/presentacion.js?v=39";
-import { pintarResponsablesConocidos } from "./celdas.js?v=39";
-import { guardarYaLoPendienteDe, programarGuardadoDe } from "./edicion.js?v=39";
-import { state } from "./estado.js?v=39";
-import { persistProximosPasos } from "./persistencia.js?v=39";
+import { LIMITES_DE_PASO, MAXIMO_DE_PASOS, normalizarPaso } from "../core/escenario.js?v=40";
+import { escapeAttr, escapeHtml, formatNumber } from "../core/presentacion.js?v=40";
+import { pintarResponsablesConocidos } from "./celdas.js?v=40";
+import { guardarYaLoPendienteDe, programarGuardadoDe } from "./edicion.js?v=40";
+import { state } from "./estado.js?v=40";
+import { persistProximosPasos } from "./persistencia.js?v=40";
 
 
 const CAMPOS = [

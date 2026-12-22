@@ -6,9 +6,9 @@
  * las dos vistas lo dicen en pantalla.
  */
 
-import { rankingDeBrechas, rankingDePalancas, resumenGlobal } from "../../core/calculo.js?v=39";
-import { filasDeResumen } from "../../core/exportacion.js?v=39";
-import { escapeAttr, escapeHtml, formatMedia } from "../../core/presentacion.js?v=39";
+import { rankingDeBrechas, rankingDePalancas, resumenGlobal } from "../../core/calculo.js?v=40";
+import { filasDeResumen } from "../../core/exportacion.js?v=40";
+import { escapeAttr, escapeHtml, formatMedia } from "../../core/presentacion.js?v=40";
 import {
   buildFilteredEmptyState,
   celdaDeAvance,
@@ -16,12 +16,12 @@ import {
   priorityBadge,
   renderLeverBars,
   renderPriorityBars,
-} from "../celdas.js?v=39";
-import { repintarConMovimiento } from "../movimiento.js?v=39";
-import { els, state } from "../estado.js?v=39";
-import { getScopedItems } from "../filtros.js?v=39";
-import { renderCapabilityRadar } from "../graficos.js?v=39";
-import { agregarPorCapacidad, calculate } from "../metricas.js?v=39";
+} from "../celdas.js?v=40";
+import { repintarConMovimiento } from "../movimiento.js?v=40";
+import { els, state } from "../estado.js?v=40";
+import { getScopedItems } from "../filtros.js?v=40";
+import { renderCapabilityRadar } from "../graficos.js?v=40";
+import { agregarPorCapacidad, calculate } from "../metricas.js?v=40";
 
 
 export function renderDashboard() {

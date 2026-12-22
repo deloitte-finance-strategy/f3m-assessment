@@ -11,12 +11,12 @@
  * cosa del orquestador, que lo inyecta. Importarlo cerraria un ciclo con el.
  */
 
-import { buscarSubcapacidades, trozosResaltados } from "../core/busqueda.js?v=39";
-import { escapeAttr, escapeHtml, formatMedia, losDominios } from "../core/presentacion.js?v=39";
-import { SELECTOR_DE_MODAL_ABIERTO } from "./avisos.js?v=39";
-import { dominiosQueAplican } from "./estado.js?v=39";
-import { calculate } from "./metricas.js?v=39";
-import { getDominiosDelOverview } from "./vistas/overview.js?v=39";
+import { buscarSubcapacidades, trozosResaltados } from "../core/busqueda.js?v=40";
+import { escapeAttr, escapeHtml, formatMedia, losDominios } from "../core/presentacion.js?v=40";
+import { SELECTOR_DE_MODAL_ABIERTO } from "./avisos.js?v=40";
+import { dominiosQueAplican } from "./estado.js?v=40";
+import { calculate } from "./metricas.js?v=40";
+import { getDominiosDelOverview } from "./vistas/overview.js?v=40";
 
 
 let dialogo = null;
