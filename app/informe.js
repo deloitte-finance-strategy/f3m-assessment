@@ -15,43 +15,43 @@ import {
   rankingDeBrechas,
   rankingDePalancas,
   resumenGlobal,
-} from "../core/calculo.js?v=40";
-import { brechasDeCasos, ordenarPorBrechas } from "../core/biblioteca.js?v=40";
-import { filasDeResumen } from "../core/exportacion.js?v=40";
-import { medirDiapositivas, resumenDeDesbordes } from "../informe/desbordes.js?v=40";
-import { MINIMO_DE_EJES_DE_UN_RADAR, diaLegible, fechaLegible, fechaParaArchivo } from "../core/presentacion.js?v=40";
-import { documentoDeActa, textoDelCorreo } from "../informe/acta.js?v=40";
-import { buildEnhancedPdfReportHtml } from "../informe/pdf.js?v=40";
-import { BRECHAS_EN_EL_RESUMEN, documentoDelResumen } from "../informe/resumen.js?v=40";
-import { documentoDePreparacion } from "../informe/preparacion.js?v=40";
-import { leerAlmacenamiento, escribirAlmacenamiento } from "./almacenamiento.js?v=40";
-import { abrirDialogo, showNotice } from "./avisos.js?v=40";
-import { abrirListaDeCoherencia, contarAvisosDeCoherencia } from "./coherencia.js?v=40";
-import { getActiveDomainConfig } from "./dominios.js?v=40";
-import { DOMAINS, dominiosQueAplican, els, scenarioId, state } from "./estado.js?v=40";
-import { getVisibleItems } from "./filtros.js?v=40";
+} from "../core/calculo.js?v=41";
+import { brechasDeCasos, ordenarPorBrechas } from "../core/biblioteca.js?v=41";
+import { filasDeResumen } from "../core/exportacion.js?v=41";
+import { medirDiapositivas, resumenDeDesbordes } from "../informe/desbordes.js?v=41";
+import { MINIMO_DE_EJES_DE_UN_RADAR, diaLegible, fechaLegible, fechaParaArchivo } from "../core/presentacion.js?v=41";
+import { documentoDeActa, textoDelCorreo } from "../informe/acta.js?v=41";
+import { buildEnhancedPdfReportHtml } from "../informe/pdf.js?v=41";
+import { BRECHAS_EN_EL_RESUMEN, documentoDelResumen } from "../informe/resumen.js?v=41";
+import { documentoDePreparacion } from "../informe/preparacion.js?v=41";
+import { leerAlmacenamiento, escribirAlmacenamiento } from "./almacenamiento.js?v=41";
+import { abrirDialogo, showNotice } from "./avisos.js?v=41";
+import { abrirListaDeCoherencia, contarAvisosDeCoherencia } from "./coherencia.js?v=41";
+import { getActiveDomainConfig } from "./dominios.js?v=41";
+import { DOMAINS, dominiosQueAplican, els, scenarioId, state } from "./estado.js?v=41";
+import { getVisibleItems } from "./filtros.js?v=41";
 import {
   capturarRadarDelResumen,
   getOverviewRadarImagesForPdf,
   getRadarImagesForPdf,
   redimensionarRadares,
   renderCapabilityRadar,
-} from "./graficos.js?v=40";
+} from "./graficos.js?v=41";
 import {
   agregarPorCapacidad,
   agregarPorDominio,
   calculate,
   objetivosDistintos,
-} from "./metricas.js?v=40";
+} from "./metricas.js?v=41";
 import {
   getAiDataForItem,
   getItemEvidenceText,
   getItemObjective,
   getItemQuestions,
-} from "./subcapacidad.js?v=40";
-import { renderDashboard } from "./vistas/dashboard.js?v=40";
-import { getOrdenDeCasosDeIa } from "./vistas/ia.js?v=40";
-import { getDominiosDelOverview, renderOverview } from "./vistas/overview.js?v=40";
+} from "./subcapacidad.js?v=41";
+import { renderDashboard } from "./vistas/dashboard.js?v=41";
+import { getOrdenDeCasosDeIa } from "./vistas/ia.js?v=41";
+import { getDominiosDelOverview, renderOverview } from "./vistas/overview.js?v=41";
 
 
 /**

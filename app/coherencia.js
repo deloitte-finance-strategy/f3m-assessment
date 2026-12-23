@@ -17,12 +17,12 @@
 import {
   avisosDelDominio,
   avisosParaLaTarjeta,
-} from "../core/coherencia.js?v=40";
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=40";
+} from "../core/coherencia.js?v=41";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=41";
 
-import { atraparFoco, updateModalOpenState } from "./avisos.js?v=40";
-import { DOMAINS, state } from "./estado.js?v=40";
-import { getVisibleItems } from "./filtros.js?v=40";
+import { atraparFoco, updateModalOpenState } from "./avisos.js?v=41";
+import { DOMAINS, state } from "./estado.js?v=41";
+import { getVisibleItems } from "./filtros.js?v=41";
 
 
 /**

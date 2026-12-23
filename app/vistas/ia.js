@@ -26,15 +26,15 @@ import {
   resumenDeFuentes,
   textoDeBrechas,
   titulosDeCasos,
-} from "../../core/biblioteca.js?v=40";
-import { escapeAttr, escapeHtml, losDominios } from "../../core/presentacion.js?v=40";
-import { fuentesDelCaso } from "../biblioteca.js?v=40";
+} from "../../core/biblioteca.js?v=41";
+import { escapeAttr, escapeHtml, losDominios } from "../../core/presentacion.js?v=41";
+import { fuentesDelCaso } from "../biblioteca.js?v=41";
 import {
   CLASES_DE_TIPO_DE_VALOR,
   aiCaseCards,
   clasesDeTipoDeIa,
   kpiCard,
-} from "../celdas.js?v=40";
+} from "../celdas.js?v=41";
 import {
   BIBLIOTECA,
   CASOS_DE_IA,
@@ -43,10 +43,10 @@ import {
   dominiosQueAplican,
   els,
   state,
-} from "../estado.js?v=40";
-import { calculate } from "../metricas.js?v=40";
-import { comportamientoDeDesplazamiento } from "../preferencias.js?v=40";
-import { getDominiosDelOverview } from "./overview.js?v=40";
+} from "../estado.js?v=41";
+import { calculate } from "../metricas.js?v=41";
+import { comportamientoDeDesplazamiento } from "../preferencias.js?v=41";
+import { getDominiosDelOverview } from "./overview.js?v=41";
 
 
 const FILTROS_VACIOS = { texto: "", dominio: "", tipoValor: "", tipoIa: "", documento: "" };

@@ -11,14 +11,14 @@
  * la sala, y a veces la combinacion es justo la realidad del cliente. Por eso
  * se dicen y no se corrigen, y no se proyectan: salen en la tarjeta del
  * Assessment, en la lista de antes del acta y en la revision de lo que propone
- * Copilot.
+ * Deloitte AI.
  *
  * Los umbrales son una propuesta para acordar con los socios. Viven aqui, en
  * UMBRALES_DE_COHERENCIA, para que cambiarlos sea tocar un numero.
  */
 
-import { PALANCAS, average, toScore } from "./calculo.js?v=40";
-import { formatMedia } from "./presentacion.js?v=40";
+import { PALANCAS, average, toScore } from "./calculo.js?v=41";
+import { formatMedia } from "./presentacion.js?v=41";
 
 
 export const UMBRALES_DE_COHERENCIA = Object.freeze({

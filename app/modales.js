@@ -6,13 +6,13 @@
  * recorrer la pagina entera para volver a donde estaba.
  */
 
-import { getMaturityLevelNumber } from "../core/calculo.js?v=40";
-import { escapeHtml } from "../core/presentacion.js?v=40";
-import { atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=40";
-import { els, state } from "./estado.js?v=40";
-import { calculate } from "./metricas.js?v=40";
-import { getAiDataForItem } from "./subcapacidad.js?v=40";
-import { aiCaseCards, pintarContadorDeCasos } from "./celdas.js?v=40";
+import { getMaturityLevelNumber } from "../core/calculo.js?v=41";
+import { escapeHtml } from "../core/presentacion.js?v=41";
+import { atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=41";
+import { els, state } from "./estado.js?v=41";
+import { calculate } from "./metricas.js?v=41";
+import { getAiDataForItem } from "./subcapacidad.js?v=41";
+import { aiCaseCards, pintarContadorDeCasos } from "./celdas.js?v=41";
 
 
 let scoringCriteriaTrigger = null;

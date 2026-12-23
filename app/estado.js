@@ -13,9 +13,9 @@
  * una funcion de lectura.
  */
 
-import { PALANCAS } from "../core/calculo.js?v=40";
-import { ESTADOS_VALIDOS } from "../core/escenario.js?v=40";
-import { COLOR_DE_PALANCA } from "../core/presentacion.js?v=40";
+import { PALANCAS } from "../core/calculo.js?v=41";
+import { ESTADOS_VALIDOS } from "../core/escenario.js?v=41";
+import { COLOR_DE_PALANCA } from "../core/presentacion.js?v=41";
 
 
 export const DEFAULT_DOMAIN_ID = "fpa";

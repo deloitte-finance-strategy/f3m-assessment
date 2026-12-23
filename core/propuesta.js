@@ -1,18 +1,29 @@
 /**
- * La propuesta de Copilot: leer lo que se pega y compararlo con lo puntuado.
+ * La propuesta de la IA: leer lo que se pega y compararlo con lo puntuado.
  *
- * «Sesion → Rellenar desde la grabacion» no llama a ninguna IA. La herramienta
- * prepara unas instrucciones (informe/instrucciones.js), el consultor las lleva
- * a Copilot con su cuenta de Deloitte junto con la transcripcion de Teams y el
- * acta, y pega aqui lo que contesta. Asi la transcripcion no pasa por esta web,
- * ni por GitHub ni por Firebase, y no hace falta servidor ni clave.
+ * La herramienta no llama a ninguna IA. Prepara unas instrucciones
+ * (informe/instrucciones.js), el consultor las lleva a la IA con su cuenta de
+ * Deloitte, y pega aqui lo que contesta. Asi lo
+ * que es del cliente no pasa por esta web, ni por GitHub ni por Firebase, y no
+ * hace falta servidor ni clave.
+ *
+ * Hay dos momentos, con el mismo formato y la misma revision:
+ *
+ * - **Antes de la sesion** («Preparar con la documentacion»): con los
+ *   documentos del cliente, una hipotesis de puntuacion. Cada evidencia es un
+ *   documento y su pagina.
+ * - **Despues** («Rellenar desde la grabacion»): con la transcripcion de Teams
+ *   y el acta. Cada evidencia es un minuto y quien lo dijo.
+ *
+ * El bloque dice de cual es en `origen`, y lo que se pega manda: una hipotesis
+ * pegada en la ventana de la grabacion se revisa como hipotesis.
  *
  * Lo que vuelve es texto escrito por una IA y copiado de un chat, y eso manda
  * en como se lee:
  *
  * - **Se busca el bloque, no se exige.** Puede llegar la respuesta entera, solo
- *   el bloque, con o sin las tres comillas, partido en dos bloques si Copilot
- *   no lo saco de una vez, o con las comillas «tipograficas» que mete un
+ *   el bloque, con o sin las tres comillas, partido en varios bloques si la IA
+ *   contesto por capacidades, o con las comillas «tipograficas» que mete un
  *   procesador de textos. Lo que se puede leer se lee.
  * - **Nada se corrige en silencio.** Un score que no es del 1 al 5, una
  *   subcapacidad que no es de este dominio o un id repetido se quedan fuera y
@@ -24,8 +35,8 @@
  * guarda la aplicacion por el camino de siempre.
  */
 
-import { PALANCAS, toScore } from "./calculo.js?v=40";
-import { LIMITES_DE_TEXTO } from "./escenario.js?v=40";
+import { PALANCAS, toScore } from "./calculo.js?v=41";
+import { LIMITES_DE_TEXTO } from "./escenario.js?v=41";
 
 
 /**
@@ -37,21 +48,53 @@ import { LIMITES_DE_TEXTO } from "./escenario.js?v=40";
  */
 export const NOMBRE_DE_LA_IA = "Deloitte AI";
 
+/**
+ * El agente de Copilot que el equipo monta una vez, con el modelo F3M como
+ * conocimiento y sin datos de ningun cliente. Las instrucciones lo nombran
+ * para que se abra ese y no una conversacion cualquiera; sin el, funcionan
+ * igual en una conversacion nueva.
+ */
+export const NOMBRE_DEL_AGENTE = `F3M ${NOMBRE_DE_LA_IA}`;
+
 export const FORMATO_DE_PROPUESTA = "f3m-propuesta-1";
+
+/** De donde sale una propuesta: de la sesion, despues, o de la documentacion, antes. */
+export const ORIGENES = {
+  sesion: "la sesión",
+  documentacion: "la documentación",
+};
 
 export const CONFIANZAS = ["alta", "media", "baja"];
 
 export const FUENTES = {
   transcripcion: "transcripción",
   acta: "acta",
+  documento: "documento",
 };
 
-/** Las cuatro que solo puede ver quien sabe lo que se dijo, con su titular. */
+/**
+ * Lo que solo puede ver quien ha leido la sesion o los documentos, con su
+ * titular. Las reglas de la herramienta (core/coherencia.js) no lo ven.
+ */
 export const TIPOS_DE_INCOHERENCIA = {
   "puntuacion-vs-sesion": "No cuadra con lo puntuado",
   "acta-vs-transcripcion": "El acta y la grabación no coinciden",
   "contradiccion-entre-personas": "Dos personas dicen lo contrario",
+  "puntuacion-vs-documentacion": "No cuadra con lo puntuado",
+  "contradiccion-entre-documentos": "Dos documentos dicen lo contrario",
+  "documentacion-antigua": "Documentación antigua o sin fecha",
   "palancas-separadas": "Palancas muy separadas",
+};
+
+/** Los que se le piden a la IA en cada momento: las instrucciones los enumeran. */
+export const INCOHERENCIAS_POR_ORIGEN = {
+  sesion: ["puntuacion-vs-sesion", "acta-vs-transcripcion", "contradiccion-entre-personas", "palancas-separadas"],
+  documentacion: [
+    "puntuacion-vs-documentacion",
+    "contradiccion-entre-documentos",
+    "documentacion-antigua",
+    "palancas-separadas",
+  ],
 };
 
 /**
@@ -63,6 +106,8 @@ export const LIMITES_DE_PROPUESTA = {
   cita: 600,
   quien: 80,
   minuto: 16,
+  documento: 120,
+  pagina: 40,
   detalle: 500,
   evidencias: 6,
   incoherencias: 6,
@@ -227,14 +272,37 @@ function confianzaDe(valor) {
 }
 
 
-function palancaDe(valor) {
-  const texto = String(valor ?? "")
+/** «Transcripción», «ACTA» o « documento » valen lo mismo que la clave. */
+function clave(valor) {
+  return String(valor ?? "")
     .trim()
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
+}
+
+
+function palancaDe(valor) {
+  const texto = clave(valor);
 
   return PALANCAS.find(({ key }) => key === texto)?.key || null;
+}
+
+
+function fuenteDe(valor) {
+  const texto = clave(valor);
+
+  return tiene(FUENTES, texto) ? texto : null;
+}
+
+
+/**
+ * De que momento es un bloque. Sin `origen`, de la sesion: es lo que habia
+ * antes de que existiera la preparacion, y lo que siguen contestando las
+ * instrucciones de la grabacion.
+ */
+function origenDe(bloque) {
+  return /^document/.test(clave(bloque?.origen)) ? "documentacion" : "sesion";
 }
 
 
@@ -249,9 +317,10 @@ function evidenciasDe(lista) {
       palanca: palancaDe(evidencia.palanca),
       minuto: textoLimpio(evidencia.minuto, LIMITES_DE_PROPUESTA.minuto),
       quien: textoLimpio(evidencia.quien, LIMITES_DE_PROPUESTA.quien),
-      fuente: tiene(FUENTES, String(evidencia.fuente ?? "").trim().toLowerCase())
-        ? String(evidencia.fuente).trim().toLowerCase()
-        : null,
+      documento: textoLimpio(evidencia.documento, LIMITES_DE_PROPUESTA.documento),
+      // «página» con tilde tambien: es como lo escribiria cualquiera.
+      pagina: textoLimpio(evidencia.pagina ?? evidencia["página"], LIMITES_DE_PROPUESTA.pagina),
+      fuente: fuenteDe(evidencia.fuente) || (evidencia.documento ? "documento" : null),
       cita: textoLimpio(evidencia.cita, LIMITES_DE_PROPUESTA.cita),
     }))
     .filter((evidencia) => evidencia.cita)
@@ -267,7 +336,7 @@ function incoherenciasDe(lista) {
   return lista
     .filter((incoherencia) => incoherencia && typeof incoherencia === "object")
     .map((incoherencia) => {
-      const tipo = String(incoherencia.tipo ?? "").trim().toLowerCase();
+      const tipo = clave(incoherencia.tipo);
 
       return {
         tipo: tiene(TIPOS_DE_INCOHERENCIA, tipo) ? tipo : "otra",
@@ -342,9 +411,10 @@ function decirLista(codigos) {
  * - "otro-dominio": es de otro dominio, que va en `dominio`.
  * - "sin-subcapacidades": se lee, pero ninguna es de este dominio.
  *
- * Si se puede, { ok: true, filas, ausentes, problemas }: una fila por
- * subcapacidad que viene, en el orden del dominio; los ids de las que no
- * vienen, y lo que se ha dejado fuera, dicho en frases.
+ * Si se puede, { ok: true, origen, filas, ausentes, problemas }: de que
+ * momento es ("sesion" o "documentacion"), una fila por subcapacidad que
+ * viene, en el orden del dominio; los ids de las que no vienen, y lo que se ha
+ * dejado fuera, dicho en frases.
  */
 export function leerPropuesta(texto, { dominio, items }) {
   if (!String(texto ?? "").trim()) {
@@ -384,12 +454,25 @@ export function leerPropuesta(texto, { dominio, items }) {
     );
   }
 
+  // Una hipotesis de la documentacion y una propuesta de la grabacion no se
+  // mezclan: se lee la del primer bloque, y lo otro se dice.
+  const origen = origenDe(deEsteDominio[0]);
+  const deEsteOrigen = deEsteDominio.filter((bloque) => origenDe(bloque) === origen);
+
+  if (deEsteOrigen.length < deEsteDominio.length) {
+    const otro = origen === "sesion" ? "documentacion" : "sesion";
+
+    problemas.push(
+      `Venían también bloques de ${ORIGENES[otro]}, y se han dejado fuera: pégalos por separado.`,
+    );
+  }
+
   const ajenas = [];
   const repetidas = [];
   const scoresRaros = [];
   const filasPorId = new Map();
 
-  deEsteDominio
+  deEsteOrigen
     .flatMap((bloque) => bloque.subcapacidades)
     .filter((entrada) => entrada && typeof entrada === "object")
     .forEach((entrada) => {
@@ -450,6 +533,7 @@ export function leerPropuesta(texto, { dominio, items }) {
 
   return {
     ok: true,
+    origen,
     filas: items.filter((item) => filasPorId.has(item.id)).map((item) => filasPorId.get(item.id)),
     ausentes: items.filter((item) => !filasPorId.has(item.id)).map((item) => item.id),
     problemas,
@@ -591,7 +675,7 @@ export function compararFila(fila, item, { limiteDeNota = LIMITES_DE_TEXTO.comen
  * Lo que «Aceptar las de confianza alta» acepta de golpe.
  *
  * Solo lo que no necesita que nadie lo mire: confianza alta, sin ningun aviso
- * —ni de Copilot ni de las reglas— y sin pisar nada que el equipo ya hubiera
+ * —ni de la IA ni de las reglas— y sin pisar nada que el equipo ya hubiera
  * puntuado. Lo que cambia un score puesto en la sala es justo lo que hay que
  * leer antes de aceptar, y va fila a fila.
  */

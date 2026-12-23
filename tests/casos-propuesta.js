@@ -1,6 +1,6 @@
 /**
  * Pruebas de core/propuesta.js y de informe/instrucciones.js: lo que se le
- * pide a la IA y como se lee lo que contesta.
+ * pide a la IA, antes y despues de la sesion, y como se lee lo que contesta.
  *
  * Lo que se pega viene de un chat, y llega como llega: con texto delante, sin
  * las comillas del bloque, partido en dos, con comillas tipograficas. Cada una
@@ -9,21 +9,27 @@
 
 import {
   FORMATO_DE_PROPUESTA,
+  INCOHERENCIAS_POR_ORIGEN,
   NOMBRE_DE_LA_IA,
+  NOMBRE_DEL_AGENTE,
   bloquesDePropuesta,
   codigoDe,
   compararFila,
   leerPropuesta,
   notaCombinada,
   seAceptaDeGolpe,
-} from "../core/propuesta.js?v=40";
+} from "../core/propuesta.js?v=41";
 import {
+  ejemploDePreparacion,
   ejemploDeRespuesta,
   instruccionesParaLaIa,
+  instruccionesParaLaPreparacion,
   mensajeParaLaIa,
+  mensajeParaLaPreparacion,
   nombreDeLasInstrucciones,
-} from "../informe/instrucciones.js?v=40";
-import { RUBRICA_GENERAL } from "../informe/preparacion.js?v=40";
+  nombreDeLasInstruccionesPrevias,
+} from "../informe/instrucciones.js?v=41";
+import { RUBRICA_GENERAL } from "../informe/preparacion.js?v=41";
 
 
 const RAIZ = new URL("../", import.meta.url);
@@ -322,6 +328,7 @@ export const casos = [
 
       t.igual(texto.startsWith(`# F3M · Instrucciones para ${NOMBRE_DE_LA_IA} · FP&A`), true, "el título");
       t.igual(texto.includes(`En ${NOMBRE_DE_LA_IA}, con la cuenta de Deloitte`), true, "con su nombre en cómo se usa");
+      t.igual(texto.includes(`abre el agente ${NOMBRE_DEL_AGENTE}`), true, "y el agente que se abre");
       t.igual(texto.includes("Copilot"), false, "y sin el nombre de antes");
       t.igual(texto.includes("#### `fpa-1-1` · 1.1 Gobierno del presupuesto"), true, "cada subcapacidad con su id");
       t.igual(texto.includes("- **Puntuación actual**: Procesos 2 · Tecnología 2 · Organización sin puntuar"), true, "lo puntuado");
@@ -333,6 +340,7 @@ export const casos = [
       t.igual(texto.includes("cuenta de Deloitte (nunca con una personal)"), true, "con qué cuenta");
       t.igual(nombreDeLasInstrucciones(DOMINIO), "F3M-instrucciones-fpa.md", "el nombre del archivo");
       t.igual(texto.includes(mensajeParaLaIa(DOMINIO)), true, "y el mensaje que se escribe en la IA");
+      t.igual(texto.includes("contradiccion-entre-documentos"), false, "sin los avisos de la documentación, que no son suyos");
     },
   },
   {
@@ -351,6 +359,89 @@ export const casos = [
       t.igual(ejemploDeRespuesta(DOMINIO, ITEMS).formato, FORMATO_DE_PROPUESTA, "el formato es el que se lee");
     },
   },
+
+  {
+    grupo: "Propuesta de la IA · antes de la sesión",
+    nombre: "las instrucciones previas llevan las reglas para puntuar con documentos y lo que tiene que devolver",
+    ejecutar: (t) => {
+      const texto = instruccionesParaLaPreparacion({ dominio: DOMINIO, items: ITEMS });
+
+      t.igual(texto.startsWith(`# F3M · Preparación de la sesión con ${NOMBRE_DE_LA_IA} · FP&A`), true, "el título");
+      t.igual(texto.includes("Procesos y Organización llegan como mucho a 3"), true, "documentado no es ejecutado");
+      t.igual(texto.includes("Que se nombre un sistema no prueba que se use"), true, "nombrar un sistema no basta");
+      t.igual(texto.includes("Empieza por «Según la documentación previa»"), true, "la nota dice de dónde sale");
+      t.igual(texto.includes("**Preguntas para la sesión**"), true, "las preguntas ajustadas");
+      t.igual(texto.includes("**Foco de la sesión**"), true, "el foco");
+      t.igual(texto.includes("**Lo que falta pedir**"), true, "lo que falta pedir");
+      t.igual(texto.includes("- **Puntuación actual**: Procesos 2 · Tecnología 2 · Organización sin puntuar"), true, "lo ya puntuado");
+      t.igual(texto.includes("cuenta de Deloitte (nunca con una personal)"), true, "con qué cuenta");
+      t.igual(texto.includes("«Sesión → Preparar con la documentación»"), true, "dónde se pega");
+      t.igual(texto.includes(mensajeParaLaPreparacion(DOMINIO)), true, "el mensaje que se escribe");
+      t.igual(nombreDeLasInstruccionesPrevias(DOMINIO), "F3M-instrucciones-previas-fpa.md", "otro nombre que las de la grabación");
+      INCOHERENCIAS_POR_ORIGEN.documentacion.forEach((tipo) => {
+        t.igual(texto.includes(`**${tipo}**`), true, `explica el aviso ${tipo}`);
+      });
+      t.igual(texto.includes("acta-vs-transcripcion"), false, "sin los avisos de la grabación");
+    },
+  },
+  {
+    grupo: "Propuesta de la IA · antes de la sesión",
+    nombre: "el ejemplo de las instrucciones previas se lee como hipótesis, sin un solo problema",
+    ejecutar: (t) => {
+      const leido = leer(instruccionesParaLaPreparacion({ dominio: DOMINIO, items: ITEMS }));
+      const [evidencia] = leido.filas[0].evidencias;
+
+      t.igual(leido.ok, true, "se lee");
+      t.igual(leido.origen, "documentacion", "como hipótesis de la documentación");
+      t.igual(leido.problemas.length, 0, "sin problemas");
+      t.igual(leido.filas[0].confianza, "media", "la confianza");
+      t.igual(evidencia.fuente, "documento", "la evidencia es un documento");
+      t.igual(evidencia.documento, "Nombre del archivo tal como se adjuntó.pdf", "con su nombre");
+      t.igual(evidencia.pagina, "4", "y su página");
+      t.igual(leido.filas[0].incoherencias[0].tipo, "contradiccion-entre-documentos", "el aviso");
+      t.igual(ejemploDePreparacion(DOMINIO, ITEMS).formato, FORMATO_DE_PROPUESTA, "el mismo formato que la grabación");
+    },
+  },
+  {
+    grupo: "Propuesta de la IA · antes de la sesión",
+    nombre: "sin origen es de la sesión, y una hipótesis no se mezcla con lo de la grabación",
+    ejecutar: (t) => {
+      const sesion = bloque([fila("fpa-1-1", { procesos: 2 })]);
+      const documentos = bloque([fila("fpa-2-1", { procesos: 3 })], { origen: "Documentación" });
+
+      t.igual(leer(sesion).origen, "sesion", "sin origen, de la sesión: lo de antes sigue valiendo");
+      t.igual(leer(documentos).origen, "documentacion", "«Documentación», con tilde y mayúscula");
+
+      const mezcla = leer(`${documentos}\n\n${sesion}`);
+
+      t.igual(mezcla.origen, "documentacion", "manda el primer bloque");
+      t.igual(mezcla.filas.map((f) => f.id).join(), "fpa-2-1", "y solo se leen los suyos");
+      t.igual(
+        mezcla.problemas[0],
+        "Venían también bloques de la sesión, y se han dejado fuera: pégalos por separado.",
+        "lo otro se dice",
+      );
+    },
+  },
+  {
+    grupo: "Propuesta de la IA · antes de la sesión",
+    nombre: "una evidencia de documento se lee con su nombre y su página, aunque falte la fuente",
+    ejecutar: (t) => {
+      const leido = leer(bloque([fila("fpa-1-2", { procesos: 3 }, {
+        evidencias: [
+          { palanca: "procesos", documento: "Manual de presupuestación 2026.pdf", "página": "diapositiva 7", cita: "El calendario se aprueba en septiembre." },
+          { palanca: "tecnologia", fuente: "Transcripción", minuto: "00:10:00", quien: "CFO", cita: "Usamos Excel." },
+        ],
+        incoherencias: [{ tipo: "Documentacion-antigua", detalle: "El manual es de 2019." }],
+      })], { origen: "documentacion" }));
+      const [documento, transcripcion] = leido.filas[0].evidencias;
+
+      t.igual(documento.fuente, "documento", "con documento y sin fuente, es un documento");
+      t.igual(documento.pagina, "diapositiva 7", "«página» con tilde también vale");
+      t.igual(transcripcion.fuente, "transcripcion", "«Transcripción» con tilde es la transcripción");
+      t.igual(leido.filas[0].incoherencias[0].tipo, "documentacion-antigua", "el tipo, sin importar las mayúsculas");
+    },
+  },
   {
     grupo: "Propuesta de la IA · su nombre",
     nombre: "index.html dice el mismo nombre que la herramienta, y ninguno anterior",
@@ -358,9 +449,10 @@ export const casos = [
       const nombres = [...indexHtml.matchAll(/<span data-nombre-de-la-ia>([^<]*)<\/span>/g)].map((m) => m[1]);
       const visible = indexHtml.replace(/<!--[\s\S]*?-->/g, "");
 
-      t.igual(nombres.length >= 4, true, "el menú, los dos pasos y la tabla llevan el nombre");
+      t.igual(nombres.length >= 5, true, "los dos botones del menú, los dos pasos y la tabla llevan el nombre");
       t.igual(nombres.every((nombre) => nombre === NOMBRE_DE_LA_IA), true, `todos dicen «${NOMBRE_DE_LA_IA}»`);
       t.igual(/Copilot|IA de Deloitte/.test(visible), false, "fuera de los comentarios no queda el nombre de antes");
+      t.igual(NOMBRE_DEL_AGENTE, `F3M ${NOMBRE_DE_LA_IA}`, "y el agente lleva el mismo nombre");
     },
   },
 ];

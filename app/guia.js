@@ -23,8 +23,8 @@ import {
   NIVELES_DE_LA_RUBRICA,
   QUE_MIDE,
   RUBRICA_GENERAL,
-} from "../informe/preparacion.js?v=40";
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=40";
+} from "../informe/preparacion.js?v=41";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=41";
 
 
 /** Oculta: la enseña el boton «Guía de scoring» de la banda. */

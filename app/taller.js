@@ -20,43 +20,43 @@
  * guardado diferido de edicion.js. Lo unico propio es como se enseña.
  */
 
-import { average, getMaturityLevel, getMaturityLevelNumber } from "../core/calculo.js?v=40";
-import { LIMITES_DE_TEXTO } from "../core/escenario.js?v=40";
-import { escapeAttr, escapeHtml, formatMedia } from "../core/presentacion.js?v=40";
-import { SELECTOR_DE_MODAL_ABIERTO, atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=40";
-import { nombreDeMasInformacion } from "./biblioteca.js?v=40";
-import { priorityBadge } from "./celdas.js?v=40";
-import { htmlDeLaApertura } from "./apertura.js?v=40";
-import { htmlDeLaGuia, pintarMarcasDeLaGuia } from "./guia.js?v=40";
-import { htmlDelCierre, revelarElCierre } from "./cierre.js?v=40";
-import { sinMovimiento } from "./movimiento.js?v=40";
+import { average, getMaturityLevel, getMaturityLevelNumber } from "../core/calculo.js?v=41";
+import { LIMITES_DE_TEXTO } from "../core/escenario.js?v=41";
+import { escapeAttr, escapeHtml, formatMedia } from "../core/presentacion.js?v=41";
+import { SELECTOR_DE_MODAL_ABIERTO, atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=41";
+import { nombreDeMasInformacion } from "./biblioteca.js?v=41";
+import { priorityBadge } from "./celdas.js?v=41";
+import { htmlDeLaApertura } from "./apertura.js?v=41";
+import { htmlDeLaGuia, pintarMarcasDeLaGuia } from "./guia.js?v=41";
+import { htmlDelCierre, revelarElCierre } from "./cierre.js?v=41";
+import { sinMovimiento } from "./movimiento.js?v=41";
 import {
   conectarLosPasos,
   guardarLosPasosPendientes,
   htmlDeLosPasos,
   pasosDelDominio,
   seEstaEscribiendoUnPaso,
-} from "./proximos-pasos.js?v=40";
-import { avanceDeDominio, getActiveDomainConfig, switchDomain } from "./dominios.js?v=40";
+} from "./proximos-pasos.js?v=41";
+import { avanceDeDominio, getActiveDomainConfig, switchDomain } from "./dominios.js?v=41";
 import {
   actualizarContadorDeComentario,
   guardarCampoAhora,
   programarGuardado,
-} from "./edicion.js?v=40";
-import { DOMAINS, GRUPOS_DE_DOMINIO, LEVERS, dominioAplica, state } from "./estado.js?v=40";
-import { capacidadesDePreparacion } from "../informe/preparacion.js?v=40";
-import { getVisibleItems } from "./filtros.js?v=40";
-import { copiarTextoDelCorreo, datosDelActa, exportarActa } from "./informe.js?v=40";
-import { calculate, getCapabilityTargets } from "./metricas.js?v=40";
-import { repintarTodo } from "./repintado.js?v=40";
-import { getAiDataForItem, getItemObjective, getItemQuestions } from "./subcapacidad.js?v=40";
+} from "./edicion.js?v=41";
+import { DOMAINS, GRUPOS_DE_DOMINIO, LEVERS, dominioAplica, state } from "./estado.js?v=41";
+import { capacidadesDePreparacion } from "../informe/preparacion.js?v=41";
+import { getVisibleItems } from "./filtros.js?v=41";
+import { copiarTextoDelCorreo, datosDelActa, exportarActa } from "./informe.js?v=41";
+import { calculate, getCapabilityTargets } from "./metricas.js?v=41";
+import { repintarTodo } from "./repintado.js?v=41";
+import { getAiDataForItem, getItemObjective, getItemQuestions } from "./subcapacidad.js?v=41";
 import {
   conectarPuntuacion,
   enfocarPalanca,
   idDeLaTarjetaEnCurso,
   llevarALasTarjetas,
   scoreControl,
-} from "./vistas/assessment.js?v=40";
+} from "./vistas/assessment.js?v=41";
 
 
 let panel = null;

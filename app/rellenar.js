@@ -1,12 +1,22 @@
 /**
- * «Sesión → Rellenar desde la grabación»: lo que propone la IA, fila a fila.
- * En pantalla se llama NOMBRE_DE_LA_IA («Deloitte AI»); por debajo es Copilot
- * con la cuenta de Deloitte.
+ * Lo que propone Deloitte AI, fila a fila, en los dos momentos del taller:
+ *
+ * - «Sesión → Preparar con la documentación», antes: con los documentos del
+ *   cliente, una hipótesis de puntuación.
+ * - «Sesión → Rellenar desde la grabación», después: con la transcripción de
+ *   Teams y el acta, lo que se puntuó y lo que no cuadra.
  *
  * La herramienta no graba ni llama a ninguna IA. Prepara las instrucciones del
- * dominio abierto (informe/instrucciones.js), el consultor las lleva a Copilot
- * con su cuenta de Deloitte junto con la transcripción de Teams y el acta, y
- * pega aquí lo que contesta. La transcripción nunca pasa por esta web.
+ * dominio abierto (informe/instrucciones.js), el consultor las lleva a la IA
+ * (Copilot con su cuenta de Deloitte, que en pantalla se llama
+ * NOMBRE_DE_LA_IA, «Deloitte AI»), junto con los
+ * documentos o la transcripción, y pega aquí lo que contesta. Lo que es del
+ * cliente nunca pasa por esta web.
+ *
+ * Es una sola ventana para los dos: cambian los textos del primer paso y lo
+ * que se descarga. La revisión es la misma, y la dice el bloque que se pega
+ * (`origen`), no el botón con el que se abrió: una hipótesis pegada en la
+ * ventana de la grabación se revisa como hipótesis.
  *
  * Lo que se pega se lee (core/propuesta.js) y se enseña junto a lo que hay
  * hoy: una fila por subcapacidad, con el score de antes y el propuesto en cada
@@ -15,46 +25,118 @@
  * que una puntuación de la tarjeta: se guarda en el escenario, se deshace y
  * sale en el acta y en los informes.
  *
- * La propuesta vive solo en la memoria de esta pestaña, por dominio. No va a
- * localStorage ni a Firebase: trae citas literales de la sesión, y lo único que
- * debe salir de aquí es lo que el equipo acepta. Cerrar el modal la conserva
- * —«Cerrar y seguir después»—; recargar la página la pierde, y se vuelve a
- * pegar desde Copilot.
+ * La propuesta vive solo en la memoria de esta pestaña, por dominio y momento.
+ * No va a localStorage ni a Firebase: trae citas literales de la sesión o de
+ * los documentos, y lo único que debe salir de aquí es lo que el equipo
+ * acepta. Cerrar el modal la conserva —«Cerrar y seguir después»—; recargar
+ * la página la pierde, y se vuelve a pegar lo que contestó la IA.
  */
 
-import { avisosDeCoherencia, avisosParaLaTarjeta } from "../core/coherencia.js?v=40";
-import { toScore } from "../core/calculo.js?v=40";
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=40";
+import { avisosDeCoherencia, avisosParaLaTarjeta } from "../core/coherencia.js?v=41";
+import { toScore } from "../core/calculo.js?v=41";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=41";
 import {
+  NOMBRE_DE_LA_IA,
+  NOMBRE_DEL_AGENTE,
   TIPOS_DE_INCOHERENCIA,
   codigoDe,
   compararFila,
   leerPropuesta,
-  NOMBRE_DE_LA_IA,
   seAceptaDeGolpe,
-} from "../core/propuesta.js?v=40";
+} from "../core/propuesta.js?v=41";
 import {
   instruccionesParaLaIa,
+  instruccionesParaLaPreparacion,
   mensajeParaLaIa,
+  mensajeParaLaPreparacion,
   nombreDeLasInstrucciones,
-} from "../informe/instrucciones.js?v=40";
+  nombreDeLasInstruccionesPrevias,
+} from "../informe/instrucciones.js?v=41";
 
-import { atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=40";
-import { getActiveDomainConfig, switchDomain } from "./dominios.js?v=40";
-import { DOMAINS, LEVERS, dominioAplica, state } from "./estado.js?v=40";
-import { descargarArchivo } from "./exportar.js?v=40";
-import { enEscenarioCompartido } from "./firebase.js?v=40";
-import { copiarAlPortapapeles } from "./informe.js?v=40";
-import { getItemEvidenceText, getItemObjective, getItemQuestions } from "./subcapacidad.js?v=40";
-import { aplicarCambiosDeSubcapacidades } from "./vistas/assessment.js?v=40";
+import { atraparFoco, showNotice, updateModalOpenState } from "./avisos.js?v=41";
+import { getActiveDomainConfig, switchDomain } from "./dominios.js?v=41";
+import { DOMAINS, LEVERS, dominioAplica, state } from "./estado.js?v=41";
+import { descargarArchivo } from "./exportar.js?v=41";
+import { enEscenarioCompartido } from "./firebase.js?v=41";
+import { copiarAlPortapapeles } from "./informe.js?v=41";
+import { getItemEvidenceText, getItemObjective, getItemQuestions } from "./subcapacidad.js?v=41";
+import { aplicarCambiosDeSubcapacidades } from "./vistas/assessment.js?v=41";
 
 
-/** domainId → { lectura, aceptadas: Map(itemId → { antes, despues }) } */
+/** "domainId|origen" → { lectura, aceptadas: Map(itemId → { antes, despues }) } */
 const propuestas = new Map();
 
 let dominioDelModal = null;
+/** "documentacion" (antes de la sesión) o "sesion" (después). */
+let momento = "sesion";
 let disparador = null;
 let cambiandoDeDominio = false;
+
+const IA = NOMBRE_DE_LA_IA;
+
+const clave = (dominio = dominioDelModal, origen = momento) => `${dominio}|${origen}`;
+
+
+/**
+ * Lo que cambia entre antes y después. Todo lo demás —leer, comparar,
+ * aceptar, deshacer— es lo mismo.
+ */
+const MOMENTOS = {
+  documentacion: {
+    eyebrow: "Sesión · Preparar con la documentación",
+    titulo: (dominio) => `Preparar ${dominio.label} con la documentación del cliente`,
+    contraste: (n) => `${n} ya puntuadas: ${IA} las contrasta con los documentos`,
+    sinPuntuar: "ninguna puntuada todavía: es el momento de la hipótesis",
+    paso1: "Descarga las instrucciones previas",
+    queLlevan: (n, dominio) => `Llevan las ${n} subcapacidades de ${dominio.label} con sus niveles, preguntas y `
+      + "documentación, la escala de las tres palancas, las reglas para puntuar con documentos y lo que "
+      + `${IA} tiene que devolver: la hipótesis, las preguntas ajustadas y el foco de la sesión.`,
+    paso2: `Llévalas a ${IA} con los documentos del cliente`,
+    adjuntos: `Abre el agente ${NOMBRE_DEL_AGENTE} con tu cuenta de Deloitte, o una conversación nueva de ${IA} si `
+      + "no lo tienes. Adjunta las instrucciones y los documentos del cliente desde la carpeta del proyecto. Después escribe:",
+    advertencia: "Nunca con una cuenta personal: los documentos son del cliente.",
+    respuesta: `Pega la respuesta entera de ${IA}, con el bloque de código del final. Si contestó por capacidades, pega todas las respuestas juntas.`,
+    pie: `Los documentos no pasan por esta herramienta: van solo a ${IA}. Aquí llega lo que pegues, y se guarda solo lo que aceptes.`,
+    archivo: nombreDeLasInstruccionesPrevias,
+    instrucciones: instruccionesParaLaPreparacion,
+    mensaje: mensajeParaLaPreparacion,
+    mensajeCopiado: `Mensaje copiado. Pégalo en ${IA} con las instrucciones y los documentos adjuntos.`,
+    // La revisión
+    propone: (dominio) => `La hipótesis de ${IA} para ${dominio.label}`,
+    conInformacion: "con evidencia en los documentos",
+    sinInformacion: "sin evidencia",
+    columna: "Lo que dicen los documentos",
+    sinInformacionLista: (codigos) => `Sin evidencia en la documentación: ${codigos}. Se quedan como están, y son `
+      + "las que más conviene preguntar en la sala.",
+  },
+  sesion: {
+    eyebrow: "Sesión · Rellenar desde la grabación",
+    titulo: (dominio) => `Rellenar ${dominio.label} desde la sesión`,
+    contraste: (n) => `${n} ya puntuadas: ${IA} las contrasta con lo que se dijo`,
+    sinPuntuar: "ninguna puntuada todavía",
+    paso1: `Descarga las instrucciones para ${IA}`,
+    queLlevan: (n, dominio) => `Llevan las ${n} subcapacidades de ${dominio.label} con sus niveles y preguntas, la `
+      + `escala de las tres palancas, lo ya puntuado con sus notas y el formato en que ${IA} tiene que contestar.`,
+    paso2: `Llévalas a ${IA}, con tu cuenta de Deloitte`,
+    adjuntos: `Abre el agente ${NOMBRE_DEL_AGENTE}, o una conversación nueva de ${IA} si no lo tienes, y adjunta tres `
+      + "archivos: las instrucciones, la transcripción de la reunión de Teams en Word y el acta o las notas del "
+      + "facilitador. Después escribe:",
+    advertencia: "Nunca con una cuenta personal: la transcripción es del cliente.",
+    respuesta: `Pega la respuesta entera de ${IA}, con el bloque de código del final.`,
+    pie: `La transcripción no pasa por esta herramienta: va solo a ${IA}. Aquí llega lo que pegues, y se guarda solo lo que aceptes.`,
+    archivo: nombreDeLasInstrucciones,
+    instrucciones: instruccionesParaLaIa,
+    mensaje: mensajeParaLaIa,
+    mensajeCopiado: `Mensaje copiado. Pégalo en ${IA} con los tres archivos adjuntos.`,
+    propone: (dominio) => `Lo que propone ${IA} para ${dominio.label}`,
+    conInformacion: "con información",
+    sinInformacion: "sin información",
+    columna: "Lo que se dijo en la sesión",
+    sinInformacionLista: (codigos) => `Sin información en la sesión: ${codigos}. Se quedan como están.`,
+  },
+};
+
+const textos = () => MOMENTOS[momento];
 
 
 const ROTULO_DE_CLASE = {
@@ -146,7 +228,8 @@ export function setupRellenar() {
 }
 
 
-export function abrirRellenar() {
+/** `origen`: "documentacion" desde «Preparar con la documentación», "sesion" desde la grabación. */
+export function abrirRellenar(origen = "sesion") {
   const elemento = modal();
 
   if (!elemento) {
@@ -160,11 +243,12 @@ export function abrirRellenar() {
 
   disparador = quienLoAbrio();
   dominioDelModal = state.activeDomainId;
+  momento = origen === "documentacion" ? "documentacion" : "sesion";
 
   elemento.hidden = false;
   updateModalOpenState();
 
-  if (propuestas.has(dominioDelModal)) {
+  if (propuestas.has(clave())) {
     mostrarRevision();
     parte("#rellenarTitulo")?.focus();
   } else {
@@ -209,7 +293,7 @@ export function refrescarRellenar() {
     return;
   }
 
-  if (!parte("[data-rellenar-paso='revisar']")?.hidden && propuestas.has(dominioDelModal)) {
+  if (!parte("[data-rellenar-paso='revisar']")?.hidden && propuestas.has(clave())) {
     pintarRevision();
   }
 }
@@ -229,19 +313,24 @@ function mostrarPreparacion() {
   const dominio = getActiveDomainConfig();
   const puntuadas = state.items.filter((item) => LEVERS.some((lever) => toScore(item.scores?.[lever.key]) !== null)).length;
 
+  const t = textos();
+
   mostrarPaso("preparar");
 
-  parte("#rellenarTitulo").textContent = `Rellenar ${dominio.label} desde la sesión`;
+  parte("#rellenarEyebrow").textContent = t.eyebrow;
+  parte("#rellenarTitulo").textContent = t.titulo(dominio);
   parte("#rellenarSubtitulo").textContent = `${state.items.length} subcapacidades · `
-    + (puntuadas ? `${puntuadas} ya puntuadas: ${NOMBRE_DE_LA_IA} las contrasta con lo que se dijo` : "ninguna puntuada todavía");
+    + (puntuadas ? t.contraste(puntuadas) : t.sinPuntuar);
 
-  parte("[data-rellenar-instrucciones]").textContent = `Llevan las ${state.items.length} subcapacidades de ${dominio.label} `
-    + "con sus niveles y preguntas, la escala de las tres palancas, lo ya puntuado con sus notas y el formato en que "
-    + `${NOMBRE_DE_LA_IA} tiene que contestar.`;
+  parte("#rellenarPaso1").textContent = t.paso1;
+  parte("[data-rellenar-instrucciones]").textContent = t.queLlevan(state.items.length, dominio);
+  parte("#rellenarPaso2").textContent = t.paso2;
+  parte("#rellenarAdjuntos").textContent = t.adjuntos;
+  parte("#rellenarAdvertencia").textContent = t.advertencia;
+  parte("#rellenarRespuesta").placeholder = t.respuesta;
 
-  parte("#rellenarMensaje").textContent = mensajeParaLaIa(dominio);
-  parte("#rellenarPie").textContent = `La transcripción no pasa por esta herramienta: va solo a ${NOMBRE_DE_LA_IA}. `
-    + "Aquí llega lo que pegues, y se guarda solo lo que aceptes.";
+  parte("#rellenarMensaje").textContent = t.mensaje(dominio);
+  parte("#rellenarPie").textContent = t.pie;
   parte("[data-rellenar='descartar']").hidden = true;
 
   mostrarError("");
@@ -260,7 +349,7 @@ function subcapacidadesParaLasInstrucciones() {
 
 
 function instrucciones() {
-  return instruccionesParaLaIa({
+  return textos().instrucciones({
     dominio: getActiveDomainConfig(),
     items: subcapacidadesParaLasInstrucciones(),
   });
@@ -268,10 +357,10 @@ function instrucciones() {
 
 
 function descargarInstrucciones() {
-  const dominio = getActiveDomainConfig();
+  const nombre = textos().archivo(getActiveDomainConfig());
 
-  descargarArchivo(nombreDeLasInstrucciones(dominio), instrucciones(), "text/markdown;charset=utf-8");
-  anunciar(`Instrucciones descargadas: ${nombreDeLasInstrucciones(dominio)}. Adjúntalas en ${NOMBRE_DE_LA_IA}.`);
+  descargarArchivo(nombre, instrucciones(), "text/markdown;charset=utf-8");
+  anunciar(`Instrucciones descargadas: ${nombre}. Adjúntalas en ${IA}.`);
 }
 
 
@@ -312,7 +401,10 @@ function revisar() {
     return;
   }
 
-  propuestas.set(state.activeDomainId, { lectura, aceptadas: new Map() });
+  // Lo pegado manda: una hipótesis de la documentación se revisa como tal
+  // aunque la ventana se abriera desde la grabación, y al revés.
+  momento = lectura.origen;
+  propuestas.set(clave(state.activeDomainId, lectura.origen), { lectura, aceptadas: new Map() });
   mostrarRevision();
   parte("#rellenarTitulo")?.focus();
 }
@@ -332,14 +424,14 @@ function explicarPorQueNo(lectura, dominio) {
   }
 
   const motivos = {
-    vacio: `Pega primero la respuesta de ${NOMBRE_DE_LA_IA}.`,
+    vacio: `Pega primero la respuesta de ${IA}.`,
     "sin-bloque": "No encuentro el bloque para la herramienta en lo que has pegado. Copia la respuesta entera de "
-      + `${NOMBRE_DE_LA_IA}, con el bloque de código del final, y vuelve a pegarla.`,
-    roto: `El bloque del final está incompleto: a veces ${NOMBRE_DE_LA_IA} corta las respuestas largas. Pídele «Repite solo el `
+      + `${IA}, con el bloque de código del final, y vuelve a pegarla.`,
+    roto: `El bloque del final está incompleto: a veces ${IA} corta las respuestas largas. Pídele «Repite solo el `
       + "bloque json, completo» y pega lo que conteste.",
-    "otro-formato": `Ese bloque es de otra versión de las instrucciones. Descarga las de ahora y vuelve a pedírselo a ${NOMBRE_DE_LA_IA}.`,
-    "sin-subcapacidades": `Ninguna subcapacidad de la respuesta es de ${dominio.label}. Comprueba que en ${NOMBRE_DE_LA_IA} `
-      + "se adjuntaron las instrucciones de este dominio.",
+    "otro-formato": `Ese bloque es de otra versión de las instrucciones. Descarga las de ahora y vuelve a pedírselo a ${IA}.`,
+    "sin-subcapacidades": `Ninguna subcapacidad de la respuesta es de ${dominio.label}. Comprueba que se adjuntaron `
+      + "las instrucciones de este dominio.",
   };
 
   mostrarError(motivos[lectura.motivo] || motivos["sin-bloque"]);
@@ -413,7 +505,7 @@ function mostrarRevision() {
 
 
 function pintarRevision() {
-  const propuesta = propuestas.get(dominioDelModal);
+  const propuesta = propuestas.get(clave());
 
   if (!propuesta) {
     mostrarPreparacion();
@@ -429,9 +521,15 @@ function pintarRevision() {
     ...propuesta.lectura.ausentes.map((id) => state.items.find((item) => item.id === id)).filter(Boolean),
   ].sort((a, b) => state.items.indexOf(a) - state.items.indexOf(b));
 
-  parte("#rellenarTitulo").textContent = `Lo que propone ${NOMBRE_DE_LA_IA} para ${dominio.label}`;
-  parte("#rellenarSubtitulo").textContent = `${conInformacion.length} de ${state.items.length} subcapacidades con información`
-    + (sinInformacion.length ? ` · ${sinInformacion.length} sin información, que se quedan como están` : "");
+  const t = textos();
+
+  parte("#rellenarEyebrow").textContent = t.eyebrow;
+  parte("#rellenarTitulo").textContent = t.propone(dominio);
+  parte("#rellenarSubtitulo").textContent = `${conInformacion.length} de ${state.items.length} subcapacidades ${t.conInformacion}`
+    + (sinInformacion.length ? ` · ${sinInformacion.length} ${t.sinInformacion}, que se quedan como están` : "");
+  parte("#rellenarColumnaFuente").textContent = t.columna;
+  parte("#rellenarLeyenda").textContent = `${momento === "documentacion" ? "Hipótesis" : "Propuesta"} de ${IA} `
+    + "por subcapacidad, frente a lo puntuado hoy";
 
   pintarResumen(conInformacion);
 
@@ -449,13 +547,11 @@ function pintarRevision() {
   const sin = parte("#rellenarSinInformacion");
 
   sin.hidden = !sinInformacion.length;
-  sin.textContent = sinInformacion.length
-    ? `Sin información en la sesión: ${enumerarCodigos(sinInformacion)}. Se quedan como están.`
-    : "";
+  sin.textContent = sinInformacion.length ? t.sinInformacionLista(enumerarCodigos(sinInformacion)) : "";
 
   parte("#rellenarPie").textContent = "Nada se guarda hasta que lo aceptas. Lo aceptado se guarda como cualquier "
     + `puntuación, con su nota del taller${enEscenarioCompartido ? ", y lo ve todo el equipo del escenario" : ""}. `
-    + `En ámbar, lo que señala ${NOMBRE_DE_LA_IA}; en azul, lo que detectan las reglas de la herramienta.`;
+    + `En ámbar, lo que señala ${IA}; en azul, lo que detectan las reglas de la herramienta.`;
 
   restaurarFoco(foco);
 }
@@ -545,13 +641,23 @@ function celdaDePalanca(key, palanca) {
 }
 
 
+/** «4» es una página; «diapositiva 7» u «hoja Supuestos» se dicen tal cual. */
+function dondeEnElDocumento(pagina) {
+  return /^\d+(\s*[-–]\s*\d+)?$/.test(pagina) ? `p. ${pagina}` : pagina;
+}
+
+
 function citaHtml(evidencia) {
-  const datos = [
-    evidencia.quien,
-    evidencia.minuto ? `minuto ${evidencia.minuto}` : "",
-    evidencia.fuente === "acta" ? "en el acta" : "",
-    evidencia.palanca ? etiquetaDePalanca(evidencia.palanca) : "",
-  ].filter(Boolean).join(" · ");
+  const datos = (evidencia.fuente === "documento"
+    ? [evidencia.documento, evidencia.pagina ? dondeEnElDocumento(evidencia.pagina) : ""]
+    : [
+      evidencia.quien,
+      evidencia.minuto ? `minuto ${evidencia.minuto}` : "",
+      evidencia.fuente === "acta" ? "en el acta" : "",
+    ])
+    .concat(evidencia.palanca ? etiquetaDePalanca(evidencia.palanca) : "")
+    .filter(Boolean)
+    .join(" · ");
 
   return `
     <p class="rellenar-cita">
@@ -596,7 +702,7 @@ function incoherenciaHtml(incoherencia) {
 
   return `
     <div class="rellenar-aviso">
-      <b>${escapeHtml(TIPOS_DE_INCOHERENCIA[incoherencia.tipo] || `Aviso de ${NOMBRE_DE_LA_IA}`)}.</b>
+      <b>${escapeHtml(TIPOS_DE_INCOHERENCIA[incoherencia.tipo] || `Aviso de ${IA}`)}.</b>
       ${escapeHtml(detalle)}
     </div>
   `;
@@ -656,7 +762,7 @@ function filaHtml(entrada) {
           : `<span class="rellenar-confianza">Sin decir</span>`}
       </td>
       <td class="rellenar-sesion">
-        ${primera ? citaHtml(primera) : `<p class="rellenar-sin-cita">${escapeHtml(NOMBRE_DE_LA_IA)} no ha dado ninguna cita.</p>`}
+        ${primera ? citaHtml(primera) : `<p class="rellenar-sin-cita">${escapeHtml(IA)} no ha dado ninguna cita.</p>`}
         ${resto.length
           ? `<details class="rellenar-mas-citas"><summary>${resto.length === 1 ? "Otra cita" : `${resto.length} citas más`}</summary>${resto.map(citaHtml).join("")}</details>`
           : ""}
@@ -674,7 +780,7 @@ function filaHtml(entrada) {
 
 
 function aceptar(entradas) {
-  const propuesta = propuestas.get(dominioDelModal);
+  const propuesta = propuestas.get(clave());
 
   if (!propuesta || !entradas.length) {
     return 0;
@@ -708,7 +814,7 @@ function aceptar(entradas) {
 
 
 function aceptarUna(boton) {
-  const propuesta = propuestas.get(dominioDelModal);
+  const propuesta = propuestas.get(clave());
   const entrada = propuesta && filasDeLaPropuesta(propuesta).find((fila) => fila.fila.id === boton.dataset.id);
 
   if (!entrada || entrada.aceptada || !entrada.comparacion.hayCambios) {
@@ -721,7 +827,7 @@ function aceptarUna(boton) {
 
 
 function aceptarDeGolpe() {
-  const propuesta = propuestas.get(dominioDelModal);
+  const propuesta = propuestas.get(clave());
   const entradas = propuesta ? filasDeLaPropuesta(propuesta).filter((entrada) => entrada.deGolpe) : [];
   const cuantas = aceptar(entradas);
 
@@ -748,7 +854,7 @@ function aceptarDeGolpe() {
  * persona del escenario—, deshacer borraria ese cambio y no el de la propuesta.
  */
 function deshacer(boton) {
-  const propuesta = propuestas.get(dominioDelModal);
+  const propuesta = propuestas.get(clave());
   const registro = propuesta?.aceptadas.get(boton.dataset.id);
   const item = state.items.find((entrada) => entrada.id === boton.dataset.id);
 
@@ -776,10 +882,10 @@ function deshacer(boton) {
 
 
 function descartar() {
-  const propuesta = propuestas.get(dominioDelModal);
+  const propuesta = propuestas.get(clave());
   const aceptadas = propuesta?.aceptadas.size || 0;
 
-  propuestas.delete(dominioDelModal);
+  propuestas.delete(clave());
 
   const respuesta = parte("#rellenarRespuesta");
 
@@ -801,8 +907,8 @@ function descartar() {
 
 const ACCIONES = {
   descargar: descargarInstrucciones,
-  "copiar-instrucciones": () => copiar(instrucciones(), `Instrucciones copiadas. Si ${NOMBRE_DE_LA_IA} no las admite pegadas, descárgalas y adjúntalas.`),
-  "copiar-mensaje": () => copiar(mensajeParaLaIa(getActiveDomainConfig()), `Mensaje copiado. Pégalo en ${NOMBRE_DE_LA_IA} con los tres archivos adjuntos.`),
+  "copiar-instrucciones": () => copiar(instrucciones(), `Instrucciones copiadas. Si ${IA} no las admite pegadas, descárgalas y adjúntalas.`),
+  "copiar-mensaje": () => copiar(textos().mensaje(getActiveDomainConfig()), textos().mensajeCopiado),
   revisar,
   "abrir-dominio": abrirOtroDominio,
   aceptar: aceptarUna,

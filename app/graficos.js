@@ -14,11 +14,11 @@
  * eso ataba el dibujo al estado.
  */
 
-import { formatMedia } from "../core/presentacion.js?v=40";
-import { els } from "./estado.js?v=40";
-import { showNotice } from "./avisos.js?v=40";
-import { paletaDeRadar, tamanoDeLetraDeGrafico } from "./preferencias.js?v=40";
-import { sinMovimiento } from "./movimiento.js?v=40";
+import { formatMedia } from "../core/presentacion.js?v=41";
+import { els } from "./estado.js?v=41";
+import { showNotice } from "./avisos.js?v=41";
+import { paletaDeRadar, tamanoDeLetraDeGrafico } from "./preferencias.js?v=41";
+import { sinMovimiento } from "./movimiento.js?v=41";
 
 
 

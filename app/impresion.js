@@ -21,11 +21,11 @@
  * de app.js cerraria un ciclo con el orquestador.
  */
 
-import { diaLegible } from "../core/presentacion.js?v=40";
+import { diaLegible } from "../core/presentacion.js?v=41";
 
-import { DOMAINS, state } from "./estado.js?v=40";
-import { redimensionarRadares } from "./graficos.js?v=40";
-import { repintarTodo } from "./repintado.js?v=40";
+import { DOMAINS, state } from "./estado.js?v=41";
+import { redimensionarRadares } from "./graficos.js?v=41";
+import { repintarTodo } from "./repintado.js?v=41";
 
 
 // Las dos vistas que hablan de la funcion financiera entera y no del dominio

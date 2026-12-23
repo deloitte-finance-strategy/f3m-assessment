@@ -30,7 +30,7 @@
  * la red cada vez que comprueba si hay uno nuevo, sin pasar por su cache.
  */
 
-const VERSION = "40";
+const VERSION = "41";
 const CACHE = `f3m-v${VERSION}`;
 const ESPERA_DE_LA_RED_MS = 4000;
 

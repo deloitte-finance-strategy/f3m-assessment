@@ -17,17 +17,17 @@ import {
   normalizeTargetValue,
   toScore,
   unique,
-} from "../../core/calculo.js?v=40";
-import { LIMITES_DE_TEXTO, recortarAlLimite } from "../../core/escenario.js?v=40";
-import { createDefaultTargets } from "../../core/objetivos.js?v=40";
-import { escapeAttr, escapeHtml, formatMedia, losDominios } from "../../core/presentacion.js?v=40";
-import { abrirDialogo, showNotice } from "../avisos.js?v=40";
+} from "../../core/calculo.js?v=41";
+import { LIMITES_DE_TEXTO, recortarAlLimite } from "../../core/escenario.js?v=41";
+import { createDefaultTargets } from "../../core/objetivos.js?v=41";
+import { escapeAttr, escapeHtml, formatMedia, losDominios } from "../../core/presentacion.js?v=41";
+import { abrirDialogo, showNotice } from "../avisos.js?v=41";
 import {
   aiCaseCards,
   buildFilteredEmptyState,
   pintarContadorDeCasos,
   priorityBadge,
-} from "../celdas.js?v=40";
+} from "../celdas.js?v=41";
 import {
   DOMAINS,
   LEVERS,
@@ -37,35 +37,35 @@ import {
   state,
   syncActiveDomainState,
   tarjetasConDetalleAbierto,
-} from "../estado.js?v=40";
+} from "../estado.js?v=41";
 import {
   actualizarContadorDeComentario,
   guardarCampoAhora,
   programarGuardado,
-} from "../edicion.js?v=40";
+} from "../edicion.js?v=41";
 import {
   describirObjetivos,
   getVisibleItems,
   prioridadQueYaNoCumple,
   retenerMientrasDureElFiltro,
-} from "../filtros.js?v=40";
-import { calculate, getCapabilityTargets } from "../metricas.js?v=40";
-import { pintarAvisosEnLasTarjetas } from "../coherencia.js?v=40";
+} from "../filtros.js?v=41";
+import { calculate, getCapabilityTargets } from "../metricas.js?v=41";
+import { pintarAvisosEnLasTarjetas } from "../coherencia.js?v=41";
 import {
   persistCambiosDeSubcapacidades,
   persistItemChange,
   persistTargetsDeDominios,
   persistTargetsDelDominioActivo,
-} from "../persistencia.js?v=40";
-import { comportamientoDeDesplazamiento } from "../preferencias.js?v=40";
-import { repintarTodo } from "../repintado.js?v=40";
-import { entrar, repintarConMovimiento, sinMovimiento } from "../movimiento.js?v=40";
+} from "../persistencia.js?v=41";
+import { comportamientoDeDesplazamiento } from "../preferencias.js?v=41";
+import { repintarTodo } from "../repintado.js?v=41";
+import { entrar, repintarConMovimiento, sinMovimiento } from "../movimiento.js?v=41";
 import {
   getAiDataForItem,
   getItemEvidenceText,
   getItemObjective,
   getItemQuestions,
-} from "../subcapacidad.js?v=40";
+} from "../subcapacidad.js?v=41";
 
 
 export function renderCapabilityTargets() {

@@ -12,7 +12,7 @@ import {
   avisosDelDominio,
   avisosParaLaTarjeta,
   enumerar,
-} from "../core/coherencia.js?v=40";
+} from "../core/coherencia.js?v=41";
 
 
 const sub = (id, capacidad, procesos, tecnologia, organizacion, comentario = "con nota") => ({

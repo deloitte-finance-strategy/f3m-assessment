@@ -10,10 +10,10 @@
  * decia "no se pudo cargar el JSON de datos" con los otros ocho perfectos.
  */
 
-import { DEFAULT_TARGET_MATURITY, normalizeTargetValue, unique } from "../core/calculo.js?v=40";
-import { normalizarItemCargado } from "../core/escenario.js?v=40";
-import { normalizeDomainTargets } from "../core/objetivos.js?v=40";
-import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=40";
+import { DEFAULT_TARGET_MATURITY, normalizeTargetValue, unique } from "../core/calculo.js?v=41";
+import { normalizarItemCargado } from "../core/escenario.js?v=41";
+import { normalizeDomainTargets } from "../core/objetivos.js?v=41";
+import { escapeAttr, escapeHtml } from "../core/presentacion.js?v=41";
 
 import {
   CASOS_DE_IA,
@@ -29,14 +29,14 @@ import {
   pedirDatosDelArranque,
   state,
   syncActiveDomainState,
-} from "./estado.js?v=40";
+} from "./estado.js?v=41";
 
-import { comportamientoDeDesplazamiento } from "./preferencias.js?v=40";
-import { repintarTodo } from "./repintado.js?v=40";
-import { conRadaresAnimados } from "./graficos.js?v=40";
-import { fundir } from "./movimiento.js?v=40";
-import { populateCapacityFilter } from "./filtros.js?v=40";
-import { escribirEnLaPestana, leerDeLaPestana } from "./almacenamiento.js?v=40";
+import { comportamientoDeDesplazamiento } from "./preferencias.js?v=41";
+import { repintarTodo } from "./repintado.js?v=41";
+import { conRadaresAnimados } from "./graficos.js?v=41";
+import { fundir } from "./movimiento.js?v=41";
+import { populateCapacityFilter } from "./filtros.js?v=41";
+import { escribirEnLaPestana, leerDeLaPestana } from "./almacenamiento.js?v=41";
 
 
 // Por pestana, no por navegador: ver leerDeLaPestana() en almacenamiento.js.

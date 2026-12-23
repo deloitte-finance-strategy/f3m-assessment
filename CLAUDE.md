@@ -33,11 +33,11 @@ navegador. Cualquier servidor estático equivalente sirve.
 
 | Archivo | Rol | Líneas |
 |---|---|---|
-| `index.html` | Maquetación, `<template>` de la tarjeta de assessment, modales | 1.723 |
+| `index.html` | Maquetación, `<template>` de la tarjeta de assessment, modales | 1.733 |
 | `tema.js` | Resuelve tema y densidad **antes del primer pintado**. Síncrono en `<head>` | 59 |
 | `arranque.js` | Pide ya los tres JSON del arranque y **dice en pantalla si la aplicación no llega a arrancar**. Síncrono en `<head>` | 111 |
 | `sw.js` | **El service worker**: guarda la herramienta en el navegador para abrirla sin red | 172 |
-| `app.js` | Raíz de composición: `init()`, el cableado y el escenario | 2.262 |
+| `app.js` | Raíz de composición: `init()`, el cableado y el escenario | 2.265 |
 | `app/estado.js` | El estado compartido y las constantes que lo describen | 249 |
 | `app/avisos.js` | El banner de avisos y el diálogo de confirmación | 552 |
 | `app/almacenamiento.js` | `localStorage`, que puede fallar y no es motivo para caerse | 111 |
@@ -72,7 +72,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `app/cierre.js` | **El cierre del taller**: la última pantalla del modo taller, con las cifras del acta | 224 |
 | `app/biblioteca.js` | **La biblioteca de IA**: la carga y el visor que abre «Más información» | 436 |
 | `app/coherencia.js` | **Los avisos de coherencia**: la franja de la tarjeta y la lista «Revisar antes del acta» | 257 |
-| `app/rellenar.js` | **Rellenar desde la grabación**: las instrucciones para la IA y la revisión fila a fila | 861 |
+| `app/rellenar.js` | **Preparar con la documentación y rellenar desde la grabación**: las instrucciones para la IA y la revisión fila a fila | 967 |
 | `app/vistas/overview.js` | Los nueve dominios a la vez. **La vista que no aplica filtros** | 421 |
 | `app/vistas/dashboard.js` | El dominio abierto: KPIs, titulares y tabla resumen | 228 |
 | `app/vistas/assessment.js` | Puntuar, con la captura y restauración de foco | 1.543 |
@@ -90,7 +90,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `core/busqueda.js` | Qué subcapacidades casan con lo que se escribe, y qué resaltar | 152 |
 | `core/biblioteca.js` | **Dónde está cada caso.** Referencias comprobadas, etiquetas y filtros | 510 |
 | `core/coherencia.js` | **Las reglas de coherencia** de una subcapacidad y sus umbrales | 220 |
-| `core/propuesta.js` | **Leer lo que contesta la IA**: el bloque `f3m-propuesta-1`, compararlo y la nota | 604 |
+| `core/propuesta.js` | **Leer lo que contesta la IA**, antes y después de la sesión: el bloque `f3m-propuesta-1`, compararlo y la nota | 688 |
 | `informe/pdf.js` | **El informe.** Orquestador: qué diapositivas y en qué orden | 504 |
 | `informe/secciones.js` | Una función por diapositiva | 1.472 |
 | `informe/graficos.js` | Primitivas SVG puras: bullet, anillo, escala de madurez | 316 |
@@ -99,7 +99,7 @@ navegador. Cualquier servidor estático equivalente sirve.
 | `informe/preparacion.js` | **La preparación del taller**: el documento que el cliente recibe antes | 664 |
 | `informe/acta.js` | **El acta del taller**: lo que el cliente recibe después, con lo puntuado y las notas | 798 |
 | `informe/resumen.js` | **El resumen de una página**: la función financiera en una diapositiva, para el comité | 573 |
-| `informe/instrucciones.js` | **Las instrucciones para la IA** de un dominio, en Markdown | 212 |
+| `informe/instrucciones.js` | **Las instrucciones para la IA** de un dominio, las previas y las de después, en Markdown | 386 |
 | `tests/` | Pruebas de `core/`, de `informe/` y del espejo con las reglas | — |
 | `.github/workflows/` | CI: las pruebas y `check_domains_sync.py` en cada PR | — |
 | `data/domains.json` | **Fuente única de la lista de dominios** | — |
@@ -866,9 +866,40 @@ Copilot con la cuenta de Deloitte. `index.html` lo lleva en sus `<span data-nomb
 `tests/casos-propuesta.js` comprueba que digan lo mismo y que fuera de los comentarios no quede
 ningún nombre de antes: cambiarlo es esa constante y esos `span`.
 
-**La propuesta vive solo en memoria**, por dominio, mientras la pestaña esté abierta: ni en
-`localStorage` ni en Firebase. Cerrar el diálogo y volver a abrirlo la conserva; recargar la
+**La propuesta vive solo en memoria**, por dominio y momento, mientras la pestaña esté abierta: ni
+en `localStorage` ni en Firebase. Cerrar el diálogo y volver a abrirlo la conserva; recargar la
 pierde, y basta con volver a pegar.
+
+### Preparar con la documentación, antes de la sesión
+
+Lo mismo, pero antes del taller y con los documentos que manda el cliente: **Sesión → Preparar con
+la documentación**. La IA lee los documentos y devuelve una **hipótesis** de puntuación, las
+**preguntas ajustadas** a lo que ha leído, lo que falta pedir y el foco de la sesión. Es la misma
+ventana (`abrirRellenar("documentacion")`) y la misma revisión: cambian los textos del primer paso
+(`MOMENTOS` en `app/rellenar.js`) y lo que se descarga, `F3M-instrucciones-previas-<dominio>.md`
+(`instruccionesParaLaPreparacion()`).
+
+- **El bloque dice de cuál es**, con `"origen": "documentacion"`. Lo que manda es lo que se pega, no
+  el botón: una hipótesis pegada en la ventana de la grabación se revisa como hipótesis. Un bloque
+  sin `origen` es de la sesión, como los de antes. Si se pegan bloques de los dos momentos, se lee
+  el del primero y se dice que el otro se ha dejado fuera (`leerPropuesta()` devuelve `origen`).
+- **Cada evidencia es un documento y su página** (`documento` y `pagina` en la cita), en vez de un
+  minuto y quién lo dijo. Los avisos de la IA son otros (`INCOHERENCIAS_POR_ORIGEN`): no cuadra con
+  lo puntuado, dos documentos que se contradicen y documentación antigua o sin fecha.
+- **Las reglas de puntuar con documentos van en las instrucciones**, no en el código: lo
+  documentado no es lo ejecutado (un manual o un diseño no pasan de 3 en Procesos ni en
+  Organización), un sistema nombrado no es un sistema usado, un plan no cuenta, cargos y no
+  nombres, y la nota empieza por «Según la documentación previa» para que en el acta se distinga de
+  lo dicho en la sala.
+- **Con más de 16 subcapacidades contesta por capacidades**, una respuesta cada vez y un bloque en
+  cada una, porque una respuesta larga se corta. Se pegan todas juntas: los bloques se juntan.
+
+**Las instrucciones nombran el agente `F3M Deloitte AI`** (`NOMBRE_DEL_AGENTE`): un agente de
+Copilot que el equipo monta una vez, con el modelo F3M de los nueve dominios como conocimiento y
+sin datos de ningún cliente. Los documentos del cliente se adjuntan en cada conversación. Sin el
+agente funciona igual en una conversación nueva, porque las instrucciones descargadas lo llevan
+todo. El agente, su configuración y su conocimiento no van en este repositorio, que es público:
+son un entregable del equipo.
 
 ### Los avisos de coherencia
 
@@ -1402,6 +1433,14 @@ pruebas no ven porque no cargan el navegador. No hay linter, y el resto se compr
    lo puntuado o tenga avisos. Escape cierra y deja el foco en «Sesión», y volver a abrir enseña
    la misma propuesta. En un escenario compartido, cada aceptación es **una** escritura y el chip
    se queda en verde. A 1366×768 con letra grande la tabla deja ver más de una fila.
+19. **Preparar con la documentación.** «Sesión → Preparar con la documentación», sin nada
+   puntuado: el título dice «Preparar … con la documentación del cliente», la descarga es
+   `F3M-instrucciones-previas-<dominio>.md` y en toda la ventana no sale «Copilot». Pegar el
+   ejemplo del final de esas instrucciones (o una respuesta escrita a mano con `"origen":
+   "documentacion"`): el título pasa a «La hipótesis de Deloitte AI para …», la columna dice «Lo que
+   dicen los documentos» y cada cita lleva el documento y su página. Aceptar una fila guarda sus
+   scores con la nota «Según la documentación previa…»; Deshacer la devuelve. Pegar ese mismo bloque
+   en «Rellenar desde la grabación» se revisa igual, como hipótesis.
 
 ### Comparación A/B, para refactorizaciones
 

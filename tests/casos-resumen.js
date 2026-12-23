@@ -16,8 +16,8 @@ import {
   documentoDelResumen,
   madurez,
   tituloDelResumen,
-} from "../informe/resumen.js?v=40";
-import { kpisDeLaFuncionFinanciera, panoramaGlobal, rejillaDeKpis } from "../informe/secciones.js?v=40";
+} from "../informe/resumen.js?v=41";
+import { kpisDeLaFuncionFinanciera, panoramaGlobal, rejillaDeKpis } from "../informe/secciones.js?v=41";
 
 
 const GLOBAL = {
